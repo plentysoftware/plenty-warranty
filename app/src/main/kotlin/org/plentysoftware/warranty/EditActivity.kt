@@ -287,7 +287,7 @@ class EditActivity : WarrantyBaseActivity() {
         }
 
         col.addView(Bits.button(this, getString(R.string.wr_save), true, org.fossify.commons.R.drawable.ic_check_vector) { save() },
-            LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = Bits.dp(this, 24) })
+            LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = Bits.dp(this@EditActivity, 24) })
 
         val y = scroll.scrollY
         scroll.removeAllViews()
@@ -479,15 +479,15 @@ class ClaimActivity : WarrantyBaseActivity() {
             col.addView(Bits.button(this, getString(R.string.wr_add_claim_file), false, org.fossify.commons.R.drawable.ic_attach_file_vector) {
                 c = read()
                 addFiles(Attachment.OTHER) { list -> c = read().let { x -> x.copy(files = x.files + list) }; draw() }
-            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = Bits.dp(this, 4) })
+            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = Bits.dp(this@ClaimActivity, 4) })
             col.addView(Bits.button(this, getString(R.string.wr_save), true, org.fossify.commons.R.drawable.ic_check_vector) { save() },
-                LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = Bits.dp(this, 24) })
+                LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = Bits.dp(this@ClaimActivity, 24) })
             if (!isNew) col.addView(Bits.button(this, getString(R.string.wr_delete_claim), false, org.fossify.commons.R.drawable.ic_delete_vector) {
                 PlentyDialogs.show(this, getString(R.string.wr_delete_claim_q), getString(R.string.wr_delete_claim_q_info), getString(R.string.wr_delete), {
                     store.get(warrantyId)?.let { w -> store.save(w.copy(claims = w.claims.filter { it.id != c.id })) }
                     finish()
                 }, getString(org.fossify.commons.R.string.cancel))
-            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = Bits.dp(this, 10) })
+            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = Bits.dp(this@ClaimActivity, 10) })
         }
         if (viewOnly) fields.values.forEach { it.isEnabled = false }
         val y = scroll.scrollY
