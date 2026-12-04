@@ -1,0 +1,96 @@
+package org.plentysoftware.warranty
+
+import android.content.Context
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+
+/** How things are said: dates, time left, how long a warranty is, its status. */
+object Words {
+    private val medium = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
+
+    fun date(d: LocalDate): String = d.format(medium)
+
+    fun dateOf(s: String): String = Dates.parse(s)?.let(::date).orEmpty()
+
+    /** "2 years", "1 year 6 months", "90 days", "For life". */
+    fun length(c: Context, w: Warranty): String {
+        if (w.lifetime) return c.getString(R.string.wr_lifetime)
+        if (w.years == 0 && w.months == 0 && w.days == 0) return if (w.expiresOn.isNotEmpty()) c.getString(R.string.wr_until, dateOf(w.expiresOn)) else ""
+        val r = c.resources
+        return listOfNotNull(
+            w.years.takeIf { it > 0 }?.let { r.getQuantityString(R.plurals.wr_years, it, it) },
+            w.months.takeIf { it > 0 }?.let { r.getQuantityString(R.plurals.wr_months, it, it) },
+            w.days.takeIf { it > 0 }?.let { r.getQuantityString(R.plurals.wr_days, it, it) },
+        ).joinToString(" ")
+    }
+
+    /** "Ends in 12 days", "Ends today", "Ended 3 months ago", "For life", "No end date". */
+    fun left(c: Context, w: Warranty, today: LocalDate = Dates.today()): String {
+        if (w.lifetime) return c.getString(R.string.wr_lifetime)
+        val d = w.daysLeft(today) ?: return c.getString(R.string.wr_no_end)
+        val r = c.resources
+        return when {
+            d == 0L -> c.getString(R.string.wr_ends_today)
+            d in 1L..59L -> r.getQuantityString(R.plurals.wr_ends_in_days, d.toInt(), d.toInt())
+            d in 60L..729L -> (d / 30).toInt().let { r.getQuantityString(R.plurals.wr_ends_in_months, it, it) }
+            d >= 730 -> (d / 365).toInt().let { r.getQuantityString(R.plurals.wr_ends_in_years, it, it) }
+            d in -59L..-1L -> (-d).toInt().let { r.getQuantityString(R.plurals.wr_ended_days, it, it) }
+            d in -729L..-60L -> (-d / 30).toInt().let { r.getQuantityString(R.plurals.wr_ended_months, it, it) }
+            else -> (-d / 365).toInt().let { r.getQuantityString(R.plurals.wr_ended_years, it, it) }
+        }
+    }
+
+    fun status(c: Context, s: Status): String = c.getString(when (s) {
+        Status.ACTIVE -> R.string.wr_status_active
+        Status.SOON -> R.string.wr_status_soon
+        Status.EXPIRED -> R.string.wr_status_expired
+        Status.LIFETIME -> R.string.wr_lifetime
+        Status.NO_DATE -> R.string.wr_status_no_date
+    })
+
+    /** Green while covered, amber when it's ending soon, red once it's ended, blue for life, grey without a date. */
+    fun colour(s: Status): Int = when (s) {
+        Status.ACTIVE -> 0xFF2E7D4F.toInt()
+        Status.SOON -> 0xFFB7791F.toInt()
+        Status.EXPIRED -> 0xFFC0392B.toInt()
+        Status.LIFETIME -> 0xFF2F6FB3.toInt()
+        Status.NO_DATE -> 0xFF7A7A7A.toInt()
+    }
+
+    fun claimStatus(c: Context, s: String): String = c.getString(when (s) {
+        Claim.SUBMITTED -> R.string.wr_claim_submitted
+        Claim.IN_PROGRESS -> R.string.wr_claim_in_progress
+        Claim.APPROVED -> R.string.wr_claim_approved
+        Claim.DENIED -> R.string.wr_claim_denied
+        Claim.RESOLVED -> R.string.wr_claim_resolved
+        else -> R.string.wr_claim_cancelled
+    })
+
+    fun claimColour(s: String): Int = when (s) {
+        Claim.SUBMITTED, Claim.IN_PROGRESS -> 0xFFB7791F.toInt()
+        Claim.APPROVED, Claim.RESOLVED -> 0xFF2E7D4F.toInt()
+        Claim.DENIED -> 0xFFC0392B.toInt()
+        else -> 0xFF7A7A7A.toInt()
+    }
+
+    fun fileKind(c: Context, k: String): String = c.getString(when (k) {
+        Attachment.RECEIPT -> R.string.wr_kind_receipt
+        Attachment.PHOTO -> R.string.wr_kind_photo
+        Attachment.MANUAL -> R.string.wr_kind_manual
+        else -> R.string.wr_kind_other
+    })
+
+    fun size(bytes: Long): String = when {
+        bytes < 1024 -> "$bytes B"
+        bytes < 1024 * 1024 -> "${bytes / 1024} KB"
+        else -> "%.1f MB".format(bytes / 1024.0 / 1024.0)
+    }
+
+    /** "Days before: 30, 7 and on the day". */
+    fun reminders(c: Context, days: List<Int>): String {
+        if (days.isEmpty()) return c.getString(R.string.wr_remind_none)
+        val parts = days.map { if (it == 0) c.getString(R.string.wr_remind_on_day) else c.resources.getQuantityString(R.plurals.wr_remind_days_before, it, it) }
+        return parts.joinToString(", ")
+    }
+}

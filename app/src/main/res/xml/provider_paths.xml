@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- the cache only (the camera's photo, a copy of a file being opened or sent); never the warranties or their files -->
+    <cache-path name="cache" path="." />
+</paths>

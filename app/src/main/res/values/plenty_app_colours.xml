@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="warranty_icon_background">#FFA9481F</color>
+    <color name="plenty_default_bar">#FFA9481F</color>
+    <color name="plenty_default_accent">#FF2F5D50</color>
+</resources>
