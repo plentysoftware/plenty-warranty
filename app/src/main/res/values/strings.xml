@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_home_name">Warranty</string>
+    <string name="app_launcher_name">Plenty Warranty</string>
+    <string name="wr_about">About Plenty Warranty</string>
+    <string name="wr_about_desc">Version, licence, source code and thanks</string>
+    <string name="wr_acl_note">In Australia, the Australian Consumer Law can cover a fault for longer than the maker\'s warranty. Keep the receipt even after the warranty ends.</string>
+    <string name="wr_add_bought_date">Add the date it was bought to work out when it ends</string>
+    <string name="wr_add_claim">Add a claim</string>
+    <string name="wr_add_claim_file">Add a document</string>
+    <string name="wr_add_file_x">Add a %1$s</string>
+    <string name="wr_add_receipt">Add a receipt</string>
+    <string name="wr_add_warranty">Add a warranty</string>
+    <string name="wr_add_warranty_first">Add a warranty first</string>
+    <string name="wr_add_x">+ %1$s</string>
+    <string name="wr_added_on">Added %1$s</string>
+    <string name="wr_added_to_warranty">Added to the warranty</string>
+    <string name="wr_android_notifications">Android\'s notification settings</string>
+    <string name="wr_android_notifications_info">Sounds, vibration and showing on the lock screen, for each kind of reminder.</string>
+    <string name="wr_archive">Archive</string>
+    <string name="wr_archive_info">Out of the list and its reminders (gone, sold, thrown out), kept with its receipts</string>
+    <string name="wr_archived">Archived</string>
+    <string name="wr_camera_needed">Plenty Warranty needs the camera to take a photo</string>
+    <string name="wr_change_kind">What is this file?</string>
+    <string name="wr_channel_claims">Claims</string>
+    <string name="wr_channel_claims_desc">A nudge about a claim that\'s been open a while</string>
+    <string name="wr_channel_ending">Warranties ending</string>
+    <string name="wr_channel_ending_desc">Before a warranty ends, and on the day it ends</string>
+    <string name="wr_chip_active">Covered</string>
+    <string name="wr_chip_all">All</string>
+    <string name="wr_chip_all_files">All files</string>
+    <string name="wr_chip_archived">Archived</string>
+    <string name="wr_chip_closed">Closed</string>
+    <string name="wr_chip_ended">Ended</string>
+    <string name="wr_chip_household">Household</string>
+    <string name="wr_chip_lifetime">For life</string>
+    <string name="wr_chip_manuals">Manuals</string>
+    <string name="wr_chip_open">Open</string>
+    <string name="wr_chip_photos">Photos</string>
+    <string name="wr_chip_receipts">Receipts</string>
+    <string name="wr_chip_soon">Ending soon</string>
+    <string name="wr_choose_file">Choose a file</string>
+    <string name="wr_choose_file_info">A PDF, a photo or a document already on the phone</string>
+    <string name="wr_claim">Claim</string>
+    <string name="wr_claim_approved">Approved</string>
+    <string name="wr_claim_cancelled">Cancelled</string>
+    <string name="wr_claim_denied">Denied</string>
+    <string name="wr_claim_for">A claim on which warranty?</string>
+    <string name="wr_claim_in_progress">In progress</string>
+    <string name="wr_claim_resolved">Resolved</string>
+    <string name="wr_claim_status">How it\'s going</string>
+    <string name="wr_claim_submitted">Submitted</string>
+    <string name="wr_claim_waiting_title">Any news on the %1$s claim?</string>
+    <string name="wr_claims">Claims</string>
+    <string name="wr_clear">Clear</string>
+    <string name="wr_copy">Make a copy</string>
+    <string name="wr_copy_info">Another one the same (bought two), without its serial numbers, files or claims</string>
+    <string name="wr_cover">How long it\'s covered</string>
+    <string name="wr_covered_for_life">Covered for life</string>
+    <string name="wr_credits">Plenty Warranty does what Warracker does (by sassanix, AGPL-3.0), written again for the Plenty apps: none of Warracker\'s code is in it. It\'s built on Fossify Commons (GPL-3.0) and the Plenty apps\' shared code. Thank you to everyone who works on them.</string>
+    <string name="wr_delete">Delete</string>
+    <string name="wr_delete_claim">Delete this claim</string>
+    <string name="wr_delete_claim_q">Delete this claim?</string>
+    <string name="wr_delete_claim_q_info">It goes from the warranty, with its documents.</string>
+    <string name="wr_delete_info">Into the recycle bin for 30 days, and off your other phones</string>
+    <string name="wr_delete_q">Delete %1$s?</string>
+    <string name="wr_delete_q_info">It goes to the recycle bin for 30 days, with its files and claims, and you can put it back from there.</string>
+    <string name="wr_delete_theirs_info">It\'s shared with you to change: deleting it deletes it for everyone</string>
+    <string name="wr_details">Details</string>
+    <string name="wr_discard">Don\'t save</string>
+    <string name="wr_edit">Change</string>
+    <string name="wr_edit_warranty">Change warranty</string>
+    <string name="wr_empty_text">Add the things you\'ve bought with their receipts, and Plenty Warranty reminds you before each warranty ends.</string>
+    <string name="wr_empty_title">No warranties yet</string>
+    <string name="wr_ended_text">Its warranty ended on %1$s. Archive it if it\'s gone, or keep it here with its receipt.</string>
+    <string name="wr_ended_title">%1$s: warranty ended</string>
+    <string name="wr_ends_on">Ends %1$s</string>
+    <string name="wr_ends_on_check">It ends on %1$s. If anything\'s wrong with it, now\'s the time to claim.</string>
+    <string name="wr_ends_today">Ends today</string>
+    <string name="wr_everything_note">Settings › Your data saves everything as one file too, with your settings, to move to another phone.</string>
+    <string name="wr_f_bought">Bought</string>
+    <string name="wr_f_brand">Brand</string>
+    <string name="wr_f_category">Category</string>
+    <string name="wr_f_claim_date">Claimed on</string>
+    <string name="wr_f_claim_number">Claim or case number</string>
+    <string name="wr_f_claim_number_hint">From the shop or the maker</string>
+    <string name="wr_f_claim_resolved">Finished on</string>
+    <string name="wr_f_claim_result">What happened</string>
+    <string name="wr_f_claim_result_hint">Repaired, replaced, refunded…</string>
+    <string name="wr_f_claim_what">What\'s wrong</string>
+    <string name="wr_f_claim_what_hint">What happened, and who you spoke to</string>
+    <string name="wr_f_currency">Currency</string>
+    <string name="wr_f_days">Days</string>
+    <string name="wr_f_ends">Ends on</string>
+    <string name="wr_f_length">Warranty</string>
+    <string name="wr_f_model">Model</string>
+    <string name="wr_f_months">Months</string>
+    <string name="wr_f_name">What is it?</string>
+    <string name="wr_f_name_hint">Washing machine, laptop, drill…</string>
+    <string name="wr_f_notes">Notes</string>
+    <string name="wr_f_price">Price</string>
+    <string name="wr_f_serials">Serial numbers</string>
+    <string name="wr_f_serials_hint">More than one? Put commas between them</string>
+    <string name="wr_f_store">Bought from</string>
+    <string name="wr_f_tags">Tags</string>
+    <string name="wr_f_tags_hint">Kitchen, work, gift…</string>
+    <string name="wr_f_type">Kind of warranty</string>
+    <string name="wr_f_type_hint">Manufacturer, extended…</string>
+    <string name="wr_f_url">Web page</string>
+    <string name="wr_f_years">Years</string>
+    <string name="wr_file_missing">That file isn\'t on this phone</string>
+    <string name="wr_file_not_here_yet">That file is still coming from the server. Try again in a moment.</string>
+    <string name="wr_file_too_big">That file is too big (50 MB at most)</string>
+    <string name="wr_file_unreadable">That file couldn\'t be read</string>
+    <string name="wr_files">Receipts and files</string>
+    <string name="wr_from_backup">A Plenty Warranty backup (.zip)</string>
+    <string name="wr_from_backup_info">Adds what isn\'t here already, with its files and claims</string>
+    <string name="wr_from_sheet">A spreadsheet (.csv)</string>
+    <string name="wr_from_sheet_info">Warracker\'s export, or any list of warranties: the columns are matched by their names</string>
+    <string name="wr_from_warracker">From a Warracker server</string>
+    <string name="wr_from_warracker_info">Every warranty, with its claims, receipts, photos, manuals and other documents</string>
+    <string name="wr_go_to_warranty">Go to the warranty</string>
+    <string name="wr_heading_covered">Covered</string>
+    <string name="wr_heading_ended">Ended</string>
+    <string name="wr_heading_soon">Ending soon</string>
+    <string name="wr_household">Household</string>
+    <string name="wr_household_not_saved">Couldn\'t save the household\'s reminder settings. Check you\'re still an admin.</string>
+    <string name="wr_household_note">You\'re an admin: these are everyone\'s reminder settings until they change their own.</string>
+    <string name="wr_household_place_info">Where everyone\'s new warranties go, unless they pick otherwise</string>
+    <string name="wr_household_saved">Saved for the household</string>
+    <string name="wr_household_saving">Saving for the household…</string>
+    <string name="wr_import_desc">Bring warranties in from Warracker or a spreadsheet, or save them out</string>
+    <string name="wr_import_not_backup">That isn\'t a Plenty Warranty backup</string>
+    <string name="wr_import_not_sheet">That spreadsheet doesn\'t look like a list of warranties (it needs a column of names, like ProductName or Item)</string>
+    <string name="wr_import_summary">Warracker, spreadsheets, backups, PDF</string>
+    <string name="wr_import_title">Import and export</string>
+    <string name="wr_importing">Bringing them in…</string>
+    <string name="wr_is_archived">Archived: not in the list or its reminders.</string>
+    <string name="wr_kept">Where it\'s kept</string>
+    <string name="wr_kept_info">Yours, the household\'s, or just some people\'s</string>
+    <string name="wr_kind_manual">Manual</string>
+    <string name="wr_kind_other">Document</string>
+    <string name="wr_kind_photo">Photo</string>
+    <string name="wr_kind_receipt">Receipt</string>
+    <string name="wr_length_custom">Other</string>
+    <string name="wr_length_date">Until a date</string>
+    <string name="wr_length_none">None</string>
+    <string name="wr_licence">Licence</string>
+    <string name="wr_lifetime">For life</string>
+    <string name="wr_more">More</string>
+    <string name="wr_more_details">More details</string>
+    <string name="wr_n_claims">Nudge about open claims</string>
+    <string name="wr_n_claims_info">A reminder to chase up a claim that\'s been open this long, and again after the same time.</string>
+    <string name="wr_n_days">Remind me</string>
+    <string name="wr_n_days_info">How long before a warranty ends to remind you. A warranty can have its own (open it, then Reminders).</string>
+    <string name="wr_n_expired">On the day it ends</string>
+    <string name="wr_n_expired_info">A reminder when a warranty has ended (or the first day after, if the phone was off).</string>
+    <string name="wr_n_hour">At about</string>
+    <string name="wr_n_hour_info">Reminders come once a day, a little after this time.</string>
+    <string name="wr_n_use_household">Use the household\'s settings</string>
+    <string name="wr_n_use_household_info">Go back to what the household\'s admins set for everyone</string>
+    <string name="wr_n_whose">Whose warranties</string>
+    <string name="wr_n_whose_all">Mine, and ones shared with me to change</string>
+    <string name="wr_n_whose_info">Household warranties remind everyone who can change them, if they pick this.</string>
+    <string name="wr_n_whose_mine">Just mine</string>
+    <string name="wr_name_needed">What is it? Give it a name</string>
+    <string name="wr_never">Never</string>
+    <string name="wr_new_warranty_from_file">A new warranty</string>
+    <string name="wr_new_warranty_from_file_info">With this file on it</string>
+    <string name="wr_no_app">No app on this phone can do that</string>
+    <string name="wr_no_camera">No camera app on this phone</string>
+    <string name="wr_no_category">No category</string>
+    <string name="wr_no_claims">No claims</string>
+    <string name="wr_no_claims_here">No claims on this one.</string>
+    <string name="wr_no_claims_text">Something broke while it was covered? Add a claim to keep track of it: the case number, who you spoke to and what happened.</string>
+    <string name="wr_no_details">Nothing more about it yet.</string>
+    <string name="wr_no_end">No end date</string>
+    <string name="wr_no_files">No receipt or files yet.</string>
+    <string name="wr_no_open_claims">No open claims</string>
+    <string name="wr_no_receipts">No receipts yet</string>
+    <string name="wr_no_receipts_text">Take a photo of a receipt, or add a PDF from an email, and put it with its warranty.</string>
+    <string name="wr_nothing_here">Nothing here</string>
+    <string name="wr_nothing_here_text">Nothing matches. Try another chip, or other words.</string>
+    <string name="wr_notification_settings">Notification settings</string>
+    <string name="wr_notify_desc">When Plenty Warranty reminds you, and about what</string>
+    <string name="wr_on_server">On the server</string>
+    <string name="wr_on_this_phone">On this phone</string>
+    <string name="wr_open">Open</string>
+    <string name="wr_paperless_soon">Paperless-ngx: keeping receipts and manuals in your Paperless-ngx is coming in a later version. For now, files are kept in Plenty Warranty (and on Plenty Connect, if you use it).</string>
+    <string name="wr_pdf_bought">Bought</string>
+    <string name="wr_pdf_ends">Ends</string>
+    <string name="wr_pdf_from">From</string>
+    <string name="wr_pdf_made">Made %1$s · %2$d warranties</string>
+    <string name="wr_pdf_price">Price</string>
+    <string name="wr_pdf_serial">Serial %1$s</string>
+    <string name="wr_pdf_title">Warranties</string>
+    <string name="wr_pdf_what">What</string>
+    <string name="wr_phone_only">This phone only</string>
+    <string name="wr_pick_date">Pick a date</string>
+    <string name="wr_privacy">Your warranties, receipts and claims are kept on this phone, and on your own Plenty Connect server if you join one. Nothing goes anywhere else: no account, no ads, no tracking. Warracker sign-in passwords are used once and never kept.</string>
+    <string name="wr_privacy_policy">Privacy policy</string>
+    <string name="wr_privacy_title">Your receipts stay yours</string>
+    <string name="wr_remind_lifetime">Covered for life: no reminders</string>
+    <string name="wr_remind_none">No reminders</string>
+    <string name="wr_remind_on_day">on the day</string>
+    <string name="wr_remind_this">Reminders for this one</string>
+    <string name="wr_remind_this_info">Instead of the usual ones in Notification settings.</string>
+    <string name="wr_remind_usual">The usual</string>
+    <string name="wr_reminders">Reminders</string>
+    <string name="wr_remove_file">Remove</string>
+    <string name="wr_s_currency">Currency</string>
+    <string name="wr_s_currency_bad">Use a three-letter code, like AUD or USD</string>
+    <string name="wr_s_currency_info">For prices, unless a warranty says otherwise.</string>
+    <string name="wr_s_day_first">Dates are day first</string>
+    <string name="wr_s_day_first_info">How dates in imported spreadsheets are read: 01/03/2026 is 1 March (on) or 3 January (off).</string>
+    <string name="wr_s_length">Usual warranty</string>
+    <string name="wr_s_length_info">What a new warranty starts with. Change it on each one as you add it.</string>
+    <string name="wr_s_list">The list</string>
+    <string name="wr_s_new">New warranties</string>
+    <string name="wr_s_place">New warranties go</string>
+    <string name="wr_s_place_info">Change it for any one as you add it, under Where it\'s kept.</string>
+    <string name="wr_s_place_mine">Just mine</string>
+    <string name="wr_s_soon">\"Ending soon\" means</string>
+    <string name="wr_s_soon_info">How close to its end a warranty moves to Ending soon.</string>
+    <string name="wr_s_sort">Order</string>
+    <string name="wr_s_warranties">Warranties</string>
+    <string name="wr_s_warranties_desc">New warranties, the list and dates</string>
+    <string name="wr_save">Save</string>
+    <string name="wr_saved_file">Saved</string>
+    <string name="wr_search">Search warranties</string>
+    <string name="wr_section_bring_in">Bring in</string>
+    <string name="wr_section_coming">Coming soon</string>
+    <string name="wr_section_household">For everyone (admins)</string>
+    <string name="wr_section_reminders">Reminders</string>
+    <string name="wr_section_save_out">Save out</string>
+    <string name="wr_section_thanks">Thanks</string>
+    <string name="wr_selected">selected</string>
+    <string name="wr_settings">Settings</string>
+    <string name="wr_settings_desc">Warranties, reminders, import and export</string>
+    <string name="wr_share">Share</string>
+    <string name="wr_share_details">Send its details</string>
+    <string name="wr_share_details_info">As words, for an email to the shop or the maker</string>
+    <string name="wr_share_family">Share in the household</string>
+    <string name="wr_share_files">Send its files</string>
+    <string name="wr_shared">Shared</string>
+    <string name="wr_someone">Someone</string>
+    <string name="wr_sort_added">Newest added first</string>
+    <string name="wr_sort_bought">Newest bought first</string>
+    <string name="wr_sort_ends">Ending soonest first</string>
+    <string name="wr_sort_name">A to Z</string>
+    <string name="wr_sort_price">Dearest first</string>
+    <string name="wr_source_code">Source code</string>
+    <string name="wr_stat_by_category">By category</string>
+    <string name="wr_stat_by_store">By shop</string>
+    <string name="wr_stat_by_whose">Whose</string>
+    <string name="wr_stat_claims">Claims</string>
+    <string name="wr_stat_covered">Covered</string>
+    <string name="wr_stat_ended">Ended</string>
+    <string name="wr_stat_ending_year">Ending in the next 12 months</string>
+    <string name="wr_stat_open_claims">Open claims</string>
+    <string name="wr_stat_soon">Ending soon</string>
+    <string name="wr_stat_worth">Still covered</string>
+    <string name="wr_stat_worth_info">What the things still under warranty cost, together.</string>
+    <string name="wr_stats_empty">Nothing to count yet</string>
+    <string name="wr_stats_empty_text">Add a few warranties and this page shows what\'s covered, what\'s ending, and what it\'s all worth.</string>
+    <string name="wr_status_active">Covered</string>
+    <string name="wr_status_expired">Ended</string>
+    <string name="wr_status_no_date">No end date</string>
+    <string name="wr_status_soon">Ending soon</string>
+    <string name="wr_sync_kind">Warranties with their receipts, photos and claims</string>
+    <string name="wr_tab_claims">Claims</string>
+    <string name="wr_tab_receipts">Receipts</string>
+    <string name="wr_tab_stats">Stats</string>
+    <string name="wr_tab_warranties">Warranties</string>
+    <string name="wr_take_photo">Take a photo</string>
+    <string name="wr_take_photo_info">Of the receipt, the thing, or its serial number label</string>
+    <string name="wr_to_backup">Backup (.zip)</string>
+    <string name="wr_to_backup_info">Everything, with every file: read back by Plenty Warranty on any phone</string>
+    <string name="wr_to_pdf">A list on paper (PDF)</string>
+    <string name="wr_to_pdf_info">For insurance, or to print: what, when, where from, when it ends, and the price</string>
+    <string name="wr_to_sheet">Spreadsheet (.csv)</string>
+    <string name="wr_to_sheet_info">In Warracker\'s columns, so Warracker can read it in too</string>
+    <string name="wr_unarchive">Back in the list</string>
+    <string name="wr_unarchive_info">Out of the archive, with its reminders</string>
+    <string name="wr_unsaved">Save the changes?</string>
+    <string name="wr_until">Until %1$s</string>
+    <string name="wr_untitled">Untitled</string>
+    <string name="wr_use_as_picture">Use as its picture</string>
+    <string name="wr_using_household">These are the household\'s settings, set by its admins. Change any of them to use your own.</string>
+    <string name="wr_version">Version</string>
+    <string name="wr_view_only">view only</string>
+    <string name="wr_warracker_fill">Fill in the address, your name and your password</string>
+    <string name="wr_warracker_go">Bring them across</string>
+    <string name="wr_warracker_intro">Signs in to your Warracker as you, and copies every warranty across with its files. Nothing on Warracker is changed. Your password is used once and never kept.</string>
+    <string name="wr_warracker_password">Password</string>
+    <string name="wr_warracker_progress">Copying %1$d of %2$d…</string>
+    <string name="wr_warracker_refused">Warracker didn\'t accept that name and password</string>
+    <string name="wr_warracker_signing_in">Signing in…</string>
+    <string name="wr_warracker_unreachable">Couldn\'t reach Warracker at that address. Check it, and that you\'re on the same network (http:// only works at home).</string>
+    <string name="wr_warracker_url">Warracker\'s address (https://warracker.example.com)</string>
+    <string name="wr_warracker_user">Name or email</string>
+    <string name="wr_went_wrong">Something went wrong</string>
+    <string name="wr_what">What</string>
+    <string name="wr_when_where">When and where</string>
+    <string name="wr_which_warranty">Which warranty?</string>
+    <string name="wr_whose">%1$s\'s</string>
+    <string name="wr_yours">Yours</string>
+    <plurals name="wr_claim_waiting_text">
+        <item quantity="one">It\'s been open %d day. Worth a call?</item>
+        <item quantity="other">It\'s been open %d days. Worth a call?</item>
+    </plurals>
+    <plurals name="wr_count">
+        <item quantity="one">%d warranty</item>
+        <item quantity="other">%d warranties</item>
+    </plurals>
+    <plurals name="wr_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <plurals name="wr_ended_days">
+        <item quantity="one">Ended %d day ago</item>
+        <item quantity="other">Ended %d days ago</item>
+    </plurals>
+    <plurals name="wr_ended_months">
+        <item quantity="one">Ended %d month ago</item>
+        <item quantity="other">Ended %d months ago</item>
+    </plurals>
+    <plurals name="wr_ended_years">
+        <item quantity="one">Ended %d year ago</item>
+        <item quantity="other">Ended %d years ago</item>
+    </plurals>
+    <plurals name="wr_ends_in">
+        <item quantity="one">%1$s: warranty ends tomorrow</item>
+        <item quantity="other">%1$s: warranty ends in %2$d days</item>
+    </plurals>
+    <plurals name="wr_ends_in_days">
+        <item quantity="one">Ends in %d day</item>
+        <item quantity="other">Ends in %d days</item>
+    </plurals>
+    <plurals name="wr_ends_in_months">
+        <item quantity="one">Ends in %d month</item>
+        <item quantity="other">Ends in %d months</item>
+    </plurals>
+    <plurals name="wr_ends_in_years">
+        <item quantity="one">Ends in %d year</item>
+        <item quantity="other">Ends in %d years</item>
+    </plurals>
+    <plurals name="wr_every_days">
+        <item quantity="one">Every %d day</item>
+        <item quantity="other">Every %d days</item>
+    </plurals>
+    <plurals name="wr_files">
+        <item quantity="one">%d file</item>
+        <item quantity="other">%d files</item>
+    </plurals>
+    <plurals name="wr_imported">
+        <item quantity="one">Added %d warranty</item>
+        <item quantity="other">Added %d warranties</item>
+    </plurals>
+    <plurals name="wr_months">
+        <item quantity="one">%d month</item>
+        <item quantity="other">%d months</item>
+    </plurals>
+    <plurals name="wr_open_claims">
+        <item quantity="one">%d open claim</item>
+        <item quantity="other">%d open claims</item>
+    </plurals>
+    <plurals name="wr_remind_days_before">
+        <item quantity="one">%d day before</item>
+        <item quantity="other">%d days before</item>
+    </plurals>
+    <plurals name="wr_stat_archived">
+        <item quantity="one">%d archived, not counted</item>
+        <item quantity="other">%d archived, not counted</item>
+    </plurals>
+    <plurals name="wr_years">
+        <item quantity="one">%d year</item>
+        <item quantity="other">%d years</item>
+    </plurals>
+    <string-array name="wr_categories">
+        <item>Kitchen</item>
+        <item>Laundry</item>
+        <item>Living room</item>
+        <item>Bedroom</item>
+        <item>Bathroom</item>
+        <item>Garage</item>
+        <item>Garden</item>
+        <item>Tools</item>
+        <item>Computers</item>
+        <item>Phones and tablets</item>
+        <item>TV and audio</item>
+        <item>Cameras</item>
+        <item>Gaming</item>
+        <item>Heating and cooling</item>
+        <item>Car</item>
+        <item>Baby and kids</item>
+        <item>Outdoor</item>
+        <item>Furniture</item>
+        <item>Health</item>
+        <item>Sport</item>
+    </string-array>
+    <string-array name="wr_types">
+        <item>Manufacturer</item>
+        <item>Extended</item>
+        <item>Store</item>
+        <item>Insurance</item>
+        <item>Lifetime</item>
+        <item>Repair</item>
+    </string-array>
+</resources>

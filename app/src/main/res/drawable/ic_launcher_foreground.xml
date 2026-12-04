@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plenty Warranty app icon. Written by plenty-fdroid/tools/make_icons.py. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:translateX="16.8" android:translateY="16.8" android:scaleX="0.62" android:scaleY="0.62">
+        <group android:scaleX="0.75" android:scaleY="0.75">
+            <path android:pathData="M44 28h64v104l-10-7-11 7-10-7-11 7-11-7-11 7z" android:fillColor="#FFFFF6EE" />
+            <group >
+                <path android:pathData="M56 48h40M56 62h40M56 76h22" android:fillColor="#FF000000" />
+            </group>
+            <path android:pathData="M104 78l26 9v18c0 16-11 25-26 30-15-5-26-14-26-30V87z" android:fillColor="#FF2F5D50" android:strokeColor="#FFA9481F" android:strokeWidth="4" />
+            <path android:pathData="M93 106l8 8 15-16" android:strokeColor="#FFFFFFFF" android:strokeWidth="6" android:strokeLineCap="round" android:strokeLineJoin="round" />
+        </group>
+    </group>
+</vector>
