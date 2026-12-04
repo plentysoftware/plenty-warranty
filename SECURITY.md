@@ -31,7 +31,7 @@ can check it against the code.
 - Your Plenty Connect server can read the household's data (that's how its web page shows it). It's encrypted on
   the server's disk, so a copied disk or backup can't be read without its key. See plenty-connect's SECURITY.md.
 
-Home Assistant tokens are kept only in the app's private storage and never go into settings files.
+Receipts and other files are kept in the app's private storage; opening or sending one hands another app a copy from the cache, never the original. A Warracker password is used once to bring warranties across and never kept, and nothing on the Warracker server is changed.
 
 ## Reporting a problem
 

@@ -263,11 +263,9 @@ object WarrantySync {
         Thread {
             val problem = try {
                 val client = Connect.client(app)
-                val cur = (client.call("GET", "/api/v1/sync?c=$KIND&since=0&limit=2000").jsonObject["changes"] as? JsonArray)
-                    ?.map { it.jsonObject }?.lastOrNull { it["id"]?.jsonPrimitive?.contentOrNull == Household.ID }
-                val base = cur?.get("rev")?.jsonPrimitive?.longOrNull ?: 0
+                // the last change wins: an admin's is the household's from now on
                 val r = send(client, listOf(buildJsonObject {
-                    put("c", KIND); put("id", Household.ID); put("base", base); put("owner", "household"); put("share", "household:view"); put("deleted", false)
+                    put("c", KIND); put("id", Household.ID); put("base", 0); put("owner", "household"); put("share", "household:view"); put("deleted", false)
                     put("data", json.parseToJsonElement(d.toJson().toString()))
                 })).firstOrNull()
                 if (r?.get("ok")?.jsonPrimitive?.booleanOrNull == true) {
