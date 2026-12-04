@@ -147,7 +147,7 @@ class WarrantyActivity : WarrantyBaseActivity() {
                 Bits.pill(this, Words.claimStatus(this, c.status), Words.claimColour(c.status))) { editClaim(c.id) })
         }
         if (!w.viewOnly) col.addView(Bits.button(this, getString(R.string.wr_add_claim), false, org.fossify.commons.R.drawable.ic_plus_vector) { editClaim(null) },
-            LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = Bits.dp(this, 6) })
+            LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = Bits.dp(this@WarrantyActivity, 6) })
 
         // where it's kept
         col.addView(PlentyUi.text(this, listOfNotNull(
