@@ -1,0 +1,169 @@
+result=failure branch=dev commit=b6feb918 key=false password=false alias=false
+
+> Task :app:compileFossDebugKotlin FAILED
+e: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/App.kt:65:45 Unresolved reference 'choose'.
+e: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/EditActivity.kt:290:141 Argument type mismatch: actual type is 'LinearLayout.LayoutParams', but 'Context' was expected.
+e: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/EditActivity.kt:482:144 Argument type mismatch: actual type is 'LinearLayout.LayoutParams', but 'Context' was expected.
+e: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/EditActivity.kt:484:145 Argument type mismatch: actual type is 'LinearLayout.LayoutParams', but 'Context' was expected.
+e: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/EditActivity.kt:490:144 Argument type mismatch: actual type is 'LinearLayout.LayoutParams', but 'Context' was expected.
+e: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/WarrantyActivity.kt:150:141 Argument type mismatch: actual type is 'LinearLayout.LayoutParams', but 'Context' was expected.
+e: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/App.kt:65:45 Unresolved reference 'choose'.
+e: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/EditActivity.kt:290:141 Argument type mismatch: actual type is 'LinearLayout.LayoutParams', but 'Context' was expected.
+e: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/EditActivity.kt:482:144 Argument type mismatch: actual type is 'LinearLayout.LayoutParams', but 'Context' was expected.
+e: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/EditActivity.kt:484:145 Argument type mismatch: actual type is 'LinearLayout.LayoutParams', but 'Context' was expected.
+e: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/EditActivity.kt:490:144 Argument type mismatch: actual type is 'LinearLayout.LayoutParams', but 'Context' was expected.
+e: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/WarrantyActivity.kt:150:141 Argument type mismatch: actual type is 'LinearLayout.LayoutParams', but 'Context' was expected.
+> Task :app:compileFossReleaseKotlin FAILED
+BUILD FAILED in 4m 33s
+
+---- last 120 lines ----
+      passing in a {@link StartActivityForResult} object for the {@link ActivityResultContract}.
+      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt
+      contracts for common intents available in
+      {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for
+      testing, and allow receiving results in separate, testable classes independent from your
+      activity. Use
+      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}
+      passing in a {@link StartActivityForResult} object for the {@link ActivityResultContract}.
+      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt
+      contracts for common intents available in
+      {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for
+      testing, and allow receiving results in separate, testable classes independent from your
+      activity. Use
+      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}
+      passing in a {@link StartActivityForResult} object for the {@link ActivityResultContract}.
+      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt
+      contracts for common intents available in
+      {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for
+      testing, and allow receiving results in separate, testable classes independent from your
+      activity. Use
+      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}
+      passing in a {@link StartActivityForResult} object for the {@link ActivityResultContract}.
+      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt
+      contracts for common intents available in
+      {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for
+      testing, and allow receiving results in separate, testable classes independent from your
+      activity. Use
+      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}
+      passing in a {@link StartActivityForResult} object for the {@link ActivityResultContract}.
+      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt
+      contracts for common intents available in
+      {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for
+      testing, and allow receiving results in separate, testable classes independent from your
+      activity. Use
+      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}
+      passing in a {@link StartActivityForResult} object for the {@link ActivityResultContract}.
+      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt
+      contracts for common intents available in
+      {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for
+      testing, and allow receiving results in separate, testable classes independent from your
+      activity. Use
+      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}
+      passing in a {@link StartActivityForResult} object for the {@link ActivityResultContract}.
+      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt
+      contracts for common intents available in
+      {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for
+      testing, and allow receiving results in separate, testable classes independent from your
+      activity. Use
+      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}
+      passing in a {@link StartActivityForResult} object for the {@link ActivityResultContract}.
+      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt
+      contracts for common intents available in
+      {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for
+      testing, and allow receiving results in separate, testable classes independent from your
+      activity. Use
+      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}
+      passing in a {@link StartActivityForResult} object for the {@link ActivityResultContract}.
+      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt
+      contracts for common intents available in
+      {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for
+      testing, and allow receiving results in separate, testable classes independent from your
+      activity. Use
+      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}
+      passing in a {@link StartActivityForResult} object for the {@link ActivityResultContract}.
+      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt
+      contracts for common intents available in
+      {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for
+      testing, and allow receiving results in separate, testable classes independent from your
+      activity. Use
+      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}
+      passing in a {@link StartActivityForResult} object for the {@link ActivityResultContract}.
+
+> Task :plenty-apps:commons:compileReleaseJavaWithJavac
+> Task :plenty-apps:commons:compileDebugJavaWithJavac
+> Task :plenty-apps:commons:compressDebugJavaRes
+> Task :plenty-apps:commons:mergeReleaseGeneratedProguardFiles
+> Task :plenty-apps:commons:bundleLibCompileToJarDebug
+> Task :plenty-apps:commons:exportReleaseConsumerProguardFiles
+> Task :plenty-apps:commons:bundleLibRuntimeToJarDebug
+> Task :plenty-apps:commons:bundleLibCompileToJarRelease
+> Task :plenty-apps:commons:compressReleaseJavaRes
+> Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
+> Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
+> Task :app:mergeLibDexFossDebug
+
+> Task :app:compileFossDebugKotlin FAILED
+e: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/App.kt:65:45 Unresolved reference 'choose'.
+e: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/EditActivity.kt:290:141 Argument type mismatch: actual type is 'LinearLayout.LayoutParams', but 'Context' was expected.
+e: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/EditActivity.kt:482:144 Argument type mismatch: actual type is 'LinearLayout.LayoutParams', but 'Context' was expected.
+e: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/EditActivity.kt:484:145 Argument type mismatch: actual type is 'LinearLayout.LayoutParams', but 'Context' was expected.
+e: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/EditActivity.kt:490:144 Argument type mismatch: actual type is 'LinearLayout.LayoutParams', but 'Context' was expected.
+e: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/WarrantyActivity.kt:150:141 Argument type mismatch: actual type is 'LinearLayout.LayoutParams', but 'Context' was expected.
+
+> Task :app:compileFossReleaseKotlin
+e: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/App.kt:65:45 Unresolved reference 'choose'.
+e: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/EditActivity.kt:290:141 Argument type mismatch: actual type is 'LinearLayout.LayoutParams', but 'Context' was expected.
+e: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/EditActivity.kt:482:144 Argument type mismatch: actual type is 'LinearLayout.LayoutParams', but 'Context' was expected.
+e: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/EditActivity.kt:484:145 Argument type mismatch: actual type is 'LinearLayout.LayoutParams', but 'Context' was expected.
+e: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/EditActivity.kt:490:144 Argument type mismatch: actual type is 'LinearLayout.LayoutParams', but 'Context' was expected.
+e: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/WarrantyActivity.kt:150:141 Argument type mismatch: actual type is 'LinearLayout.LayoutParams', but 'Context' was expected.
+
+> Task :app:compileFossReleaseKotlin FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1796411402415.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/plenty-warranty/plenty-warranty/build/reports/problems/problems-report.html
+
+FAILURE: Build completed with 2 failures.
+
+1: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':app:compileFossDebugKotlin' (registered by plugin 'com.android.internal.application').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Kotlin compiler: UNRESOLVED_REFERENCE
+       Kotlin compiler error
+         Unresolved reference 'choose'.
+         Location: /home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/App.kt:65
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+2: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':app:compileFossReleaseKotlin' (registered by plugin 'com.android.internal.application').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Kotlin compiler: UNRESOLVED_REFERENCE
+       Kotlin compiler error
+         Unresolved reference 'choose'.
+         Location: /home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/App.kt:65
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 4m 33s
+115 actionable tasks: 115 executed
