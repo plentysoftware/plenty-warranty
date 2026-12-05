@@ -1,15 +1,16 @@
 # household-release: success
 
-- commit: c62430749233eb610c20ffe25da944a2d2406721
+- commit: 040c0cdd658bf5219d9465849c98669f15605e6c
 - ref: main
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/47518959951
-- time: 2026-12-05T12:36:58Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/47521342746
+- time: 2026-12-05T13:14:54Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:385:22 'fun into(p0: Int, p1: Int): FutureTarget<Bitmap!>!' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:28 'static field PROTOCOL_AIM: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
@@ -78,7 +79,7 @@ w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-co
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796473359050.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796474962210.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -88,7 +89,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 3m 12s
+BUILD SUCCESSFUL in 3m 9s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 /home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
@@ -108,7 +109,6 @@ Screen: normal, 1080x2400
 ## light
 
 - light: main screen: opened From your old phone (warranty). Bosch. Covered. Ends in 21 months
-- light: main screen: opened From your other phone (warranty). Bosch. Covered. Ends in 21 months
 - light: tab Warranties, tab 1 of 4: opened From your old phone (warranty). Bosch. Covered. Ends in 21 months
 - Settings > Warranties, USD · 1 year: opened a new screen or dialog
 - Settings > Make it yours: opened a new screen or dialog
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_qGkdtmI0.", "removed", null], ["Work phone", "dev_q6mRnf-l.", "on", null], ["Google sdk_gphone64_x86_64", "dev_eqqWbmE8.", "on", null]], "records": {"warranties": {"dev_eqqWbmE8.": 1, "dev_q6mRnf-l.": 1}}}
-- uninstalled and installed again: {"devices": [["Old Pixel", "dev_qGkdtmI0.", "removed", null], ["Work phone", "dev_q6mRnf-l.", "on", null], ["Google sdk_gphone64_x86_64", "dev_eqqWbmE8.", "removed", "dev_a5vrQhENtMaL"], ["Google sdk_gphone64_x86_64", "dev_a5vrQhEN.", "on", null]], "records": {"warranties": {"dev_a5vrQhEN.": 1, "dev_q6mRnf-l.": 1}}}
-- left and joined again: {"devices": [["Old Pixel", "dev_qGkdtmI0.", "removed", null], ["Work phone", "dev_q6mRnf-l.", "on", null], ["Google sdk_gphone64_x86_64", "dev_eqqWbmE8.", "removed", "dev_a5vrQhENtMaL"], ["Google sdk_gphone64_x86_64", "dev_a5vrQhEN.", "on", null]], "records": {"warranties": {"dev_a5vrQhEN.": 1, "dev_q6mRnf-l.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_bHyinjZc.", "removed", null], ["Work phone", "dev_KA2Iz_mv.", "on", null], ["Google sdk_gphone64_x86_64", "dev_ep4z3MJl.", "on", null]], "records": {"warranties": {"dev_KA2Iz_mv.": 1, "dev_ep4z3MJl.": 1}}}
+- uninstalled and installed again: {"devices": [["Old Pixel", "dev_bHyinjZc.", "removed", null], ["Work phone", "dev_KA2Iz_mv.", "on", null], ["Google sdk_gphone64_x86_64", "dev_ep4z3MJl.", "removed", "dev_Lg57fhaUZ6wq"], ["Google sdk_gphone64_x86_64", "dev_Lg57fhaU.", "on", null]], "records": {"warranties": {"dev_KA2Iz_mv.": 1, "dev_Lg57fhaU.": 1}}}
+- left and joined again: {"devices": [["Old Pixel", "dev_bHyinjZc.", "removed", null], ["Work phone", "dev_KA2Iz_mv.", "on", null], ["Google sdk_gphone64_x86_64", "dev_ep4z3MJl.", "removed", "dev_Lg57fhaUZ6wq"], ["Google sdk_gphone64_x86_64", "dev_Lg57fhaU.", "on", null]], "records": {"warranties": {"dev_KA2Iz_mv.": 1, "dev_Lg57fhaU.": 1}}}
 0 problems
 ```

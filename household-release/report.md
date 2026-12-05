@@ -44,107 +44,93 @@ light: main screen: From your old phone (warranty). Bosch. Covered. Ends in 21 m
 ![light: main screen: From your old phone (warranty). Bosch. Covered. Ends in 21 months > More (changed)](shots/009-light-main-screen-from-your-old-phone-warranty-bosch-covered.png)  
 light: main screen: From your old phone (warranty). Bosch. Covered. Ends in 21 months > More (changed)
 
-![light: main screen: From your other phone (warranty). Bosch. Covered. Ends in 21 months](shots/010-light-main-screen-from-your-other-phone-warranty-bosch-cover.png)  
-light: main screen: From your other phone (warranty). Bosch. Covered. Ends in 21 months
-
-- light: main screen: opened From your other phone (warranty). Bosch. Covered. Ends in 21 months
-
-![light: main screen: From your other phone (warranty). Bosch. Covered. Ends in 21 months > Change](shots/011-light-main-screen-from-your-other-phone-warranty-bosch-cover.png)  
-light: main screen: From your other phone (warranty). Bosch. Covered. Ends in 21 months > Change
-
-![light: main screen: From your other phone (warranty). Bosch. Covered. Ends in 21 months > Share in the household (changed)](shots/012-light-main-screen-from-your-other-phone-warranty-bosch-cover.png)  
-light: main screen: From your other phone (warranty). Bosch. Covered. Ends in 21 months > Share in the household (changed)
-
-![light: main screen: From your other phone (warranty). Bosch. Covered. Ends in 21 months > More (changed)](shots/013-light-main-screen-from-your-other-phone-warranty-bosch-cover.png)  
-light: main screen: From your other phone (warranty). Bosch. Covered. Ends in 21 months > More (changed)
-
-![light: tab Warranties, tab 1 of 4](shots/014-light-tab-warranties-tab-1-of-4.png)  
+![light: tab Warranties, tab 1 of 4](shots/010-light-tab-warranties-tab-1-of-4.png)  
 light: tab Warranties, tab 1 of 4
 
-![light: tab Warranties, tab 1 of 4: From your old phone (warranty). Bosch. Covered. Ends in 21 months](shots/015-light-tab-warranties-tab-1-of-4-from-your-old-phone-warranty.png)  
+![light: tab Warranties, tab 1 of 4: From your old phone (warranty). Bosch. Covered. Ends in 21 months](shots/011-light-tab-warranties-tab-1-of-4-from-your-old-phone-warranty.png)  
 light: tab Warranties, tab 1 of 4: From your old phone (warranty). Bosch. Covered. Ends in 21 months
 
 - light: tab Warranties, tab 1 of 4: opened From your old phone (warranty). Bosch. Covered. Ends in 21 months
 
-![light: tab Warranties, tab 1 of 4: From your old phone (warranty). Bosch. Covered. Ends in 21 months > Change](shots/016-light-tab-warranties-tab-1-of-4-from-your-old-phone-warranty.png)  
+![light: tab Warranties, tab 1 of 4: From your old phone (warranty). Bosch. Covered. Ends in 21 months > Change](shots/012-light-tab-warranties-tab-1-of-4-from-your-old-phone-warranty.png)  
 light: tab Warranties, tab 1 of 4: From your old phone (warranty). Bosch. Covered. Ends in 21 months > Change
 
-![light: tab Warranties, tab 1 of 4: From your old phone (warranty). Bosch. Covered. Ends in 21 months > Share in the household (changed)](shots/017-light-tab-warranties-tab-1-of-4-from-your-old-phone-warranty.png)  
+![light: tab Warranties, tab 1 of 4: From your old phone (warranty). Bosch. Covered. Ends in 21 months > Share in the household (changed)](shots/013-light-tab-warranties-tab-1-of-4-from-your-old-phone-warranty.png)  
 light: tab Warranties, tab 1 of 4: From your old phone (warranty). Bosch. Covered. Ends in 21 months > Share in the household (changed)
 
-![light: tab Warranties, tab 1 of 4: From your old phone (warranty). Bosch. Covered. Ends in 21 months > More (changed)](shots/018-light-tab-warranties-tab-1-of-4-from-your-old-phone-warranty.png)  
+![light: tab Warranties, tab 1 of 4: From your old phone (warranty). Bosch. Covered. Ends in 21 months > More (changed)](shots/014-light-tab-warranties-tab-1-of-4-from-your-old-phone-warranty.png)  
 light: tab Warranties, tab 1 of 4: From your old phone (warranty). Bosch. Covered. Ends in 21 months > More (changed)
 
-![light: tab Claims, tab 2 of 4](shots/019-light-tab-claims-tab-2-of-4.png)  
+![light: tab Claims, tab 2 of 4](shots/015-light-tab-claims-tab-2-of-4.png)  
 light: tab Claims, tab 2 of 4
 
-![light: tab Receipts, tab 3 of 4](shots/020-light-tab-receipts-tab-3-of-4.png)  
+![light: tab Receipts, tab 3 of 4](shots/016-light-tab-receipts-tab-3-of-4.png)  
 light: tab Receipts, tab 3 of 4
 
-![light: tab Stats, tab 4 of 4](shots/021-light-tab-stats-tab-4-of-4.png)  
+![light: tab Stats, tab 4 of 4](shots/017-light-tab-stats-tab-4-of-4.png)  
 light: tab Stats, tab 4 of 4
 
-![light: settings](shots/022-light-settings.png)  
+![light: settings](shots/018-light-settings.png)  
 light: settings
 
-![Settings > Warranties, USD · 1 year](shots/023-settings-warranties-usd-1-year.png)  
+![Settings > Warranties, USD · 1 year](shots/019-settings-warranties-usd-1-year.png)  
 Settings > Warranties, USD · 1 year
 
 - Settings > Warranties, USD · 1 year: opened a new screen or dialog
 
-![Settings > Make it yours](shots/024-settings-make-it-yours.png)  
+![Settings > Make it yours](shots/020-settings-make-it-yours.png)  
 Settings > Make it yours
 
 - Settings > Make it yours: opened a new screen or dialog
 
-![Settings > Accessibility](shots/025-settings-accessibility.png)  
+![Settings > Accessibility](shots/021-settings-accessibility.png)  
 Settings > Accessibility
 
 - Settings > Accessibility: opened a new screen or dialog
 
-![Settings > Language and region](shots/026-settings-language-and-region.png)  
+![Settings > Language and region](shots/022-settings-language-and-region.png)  
 Settings > Language and region
 
 - Settings > Language and region: opened a new screen or dialog
 
-![Settings > Notification settings, 30 days before, 7 days before](shots/027-settings-notification-settings-30-days-before-7-days-before.png)  
+![Settings > Notification settings, 30 days before, 7 days before](shots/023-settings-notification-settings-30-days-before-7-days-before.png)  
 Settings > Notification settings, 30 days before, 7 days before
 
 - Settings > Notification settings, 30 days before, 7 days before: opened a new screen or dialog
 
-![Settings > Plenty Connect](shots/028-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/024-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen or dialog
 
-![Settings > Your data](shots/029-settings-your-data.png)  
+![Settings > Your data](shots/025-settings-your-data.png)  
 Settings > Your data
 
 - Settings > Your data: opened a new screen or dialog
 
-![Settings > Recycle bin](shots/030-settings-recycle-bin.png)  
+![Settings > Recycle bin](shots/026-settings-recycle-bin.png)  
 Settings > Recycle bin
 
 - Settings > Recycle bin: opened a new screen or dialog
 
-![Settings > About Recycle bin](shots/031-settings-about-recycle-bin.png)  
+![Settings > About Recycle bin](shots/027-settings-about-recycle-bin.png)  
 Settings > About Recycle bin
 
 - Settings > About Recycle bin: opened a new screen or dialog
 
-![Settings > Privacy and security](shots/032-settings-privacy-and-security.png)  
+![Settings > Privacy and security](shots/028-settings-privacy-and-security.png)  
 Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen or dialog
 
-![Settings > Advanced](shots/033-settings-advanced.png)  
+![Settings > Advanced](shots/029-settings-advanced.png)  
 Settings > Advanced
 
 - Settings > Advanced: opened a new screen or dialog
 
 - Settings > Help: opened another app (com.android.chrome)
 
-![Settings > About](shots/034-settings-about.png)  
+![Settings > About](shots/030-settings-about.png)  
 Settings > About
 
 - Settings > About: opened a new screen or dialog
@@ -153,32 +139,32 @@ Settings > About
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_qGkdtmI0.", "removed", null], ["Work phone", "dev_q6mRnf-l.", "on", null], ["Google sdk_gphone64_x86_64", "dev_eqqWbmE8.", "on", null]], "records": {"warranties": {"dev_eqqWbmE8.": 1, "dev_q6mRnf-l.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_bHyinjZc.", "removed", null], ["Work phone", "dev_KA2Iz_mv.", "on", null], ["Google sdk_gphone64_x86_64", "dev_ep4z3MJl.", "on", null]], "records": {"warranties": {"dev_KA2Iz_mv.": 1, "dev_ep4z3MJl.": 1}}}
 
-![reinstalled: first open 1](shots/035-reinstalled-first-open-1.png)  
+![reinstalled: first open 1](shots/031-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-![reinstalled: first open 2](shots/036-reinstalled-first-open-2.png)  
+![reinstalled: first open 2](shots/032-reinstalled-first-open-2.png)  
 reinstalled: first open 2
 
-![reinstalled: first open 3](shots/037-reinstalled-first-open-3.png)  
+![reinstalled: first open 3](shots/033-reinstalled-first-open-3.png)  
 reinstalled: first open 3
 
-![reinstalled: after Use Plenty Connect](shots/038-reinstalled-after-use-plenty-connect.png)  
+![reinstalled: after Use Plenty Connect](shots/034-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["Old Pixel", "dev_qGkdtmI0.", "removed", null], ["Work phone", "dev_q6mRnf-l.", "on", null], ["Google sdk_gphone64_x86_64", "dev_eqqWbmE8.", "removed", "dev_a5vrQhENtMaL"], ["Google sdk_gphone64_x86_64", "dev_a5vrQhEN.", "on", null]], "records": {"warranties": {"dev_a5vrQhEN.": 1, "dev_q6mRnf-l.": 1}}}
+- uninstalled and installed again: {"devices": [["Old Pixel", "dev_bHyinjZc.", "removed", null], ["Work phone", "dev_KA2Iz_mv.", "on", null], ["Google sdk_gphone64_x86_64", "dev_ep4z3MJl.", "removed", "dev_Lg57fhaUZ6wq"], ["Google sdk_gphone64_x86_64", "dev_Lg57fhaU.", "on", null]], "records": {"warranties": {"dev_KA2Iz_mv.": 1, "dev_Lg57fhaU.": 1}}}
 
-![reinstalled: main screen](shots/039-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/035-reinstalled-main-screen.png)  
 reinstalled: main screen
 
-![Plenty Connect page](shots/040-plenty-connect-page.png)  
+![Plenty Connect page](shots/036-plenty-connect-page.png)  
 Plenty Connect page
 
-![left Plenty Connect](shots/041-left-plenty-connect.png)  
+![left Plenty Connect](shots/037-left-plenty-connect.png)  
 left Plenty Connect
 
-- left and joined again: {"devices": [["Old Pixel", "dev_qGkdtmI0.", "removed", null], ["Work phone", "dev_q6mRnf-l.", "on", null], ["Google sdk_gphone64_x86_64", "dev_eqqWbmE8.", "removed", "dev_a5vrQhENtMaL"], ["Google sdk_gphone64_x86_64", "dev_a5vrQhEN.", "on", null]], "records": {"warranties": {"dev_a5vrQhEN.": 1, "dev_q6mRnf-l.": 1}}}
+- left and joined again: {"devices": [["Old Pixel", "dev_bHyinjZc.", "removed", null], ["Work phone", "dev_KA2Iz_mv.", "on", null], ["Google sdk_gphone64_x86_64", "dev_ep4z3MJl.", "removed", "dev_Lg57fhaUZ6wq"], ["Google sdk_gphone64_x86_64", "dev_Lg57fhaU.", "on", null]], "records": {"warranties": {"dev_KA2Iz_mv.": 1, "dev_Lg57fhaU.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -195,5 +181,5 @@ left Plenty Connect
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.16.0 on port 8787, data in /tmp/household-WcrBWC
+Plenty Connect 0.16.0 on port 8787, data in /tmp/household-dXhbIa
 ```
