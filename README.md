@@ -33,6 +33,13 @@
 </p>
 
 
+<p align="center">
+  <img src="https://apps.plentysoftware.org/warranty/shots/1.webp" width="200" alt="Plenty Warranty: main screen">
+  <img src="https://apps.plentysoftware.org/warranty/shots/2.webp" width="200" alt="Plenty Warranty: Air fryer. Philips Essential XL. Ended. Ended 5 months ago">
+  <img src="https://apps.plentysoftware.org/warranty/shots/3.webp" width="200" alt="Plenty Warranty: opened">
+  <img src="https://apps.plentysoftware.org/warranty/shots/4.webp" width="200" alt="Plenty Warranty: main screen, dark">
+</p>
+
 Plenty Warranty keeps what you've bought, when, where from and how long it's covered, with the receipt, a photo and the manual, and reminds you before each warranty ends. Share them with the household through Plenty Connect, keep track of claims, and bring everything across from Warracker.
 
 > **Testing.** Plenty Warranty is in testing (versions 0.x; the badge above shows the newest). It works, but expect rough edges, and back up anything important. Releases marked "(testing)" may not have been tried on a phone yet.
