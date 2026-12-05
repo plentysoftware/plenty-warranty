@@ -1,40 +1,15 @@
 # household-release: success
 
-- commit: 8582670422038ba1aa8aa697deb2e439e9d90ca9
+- commit: eb378b2d84122cb4cd18dc93dea8cf75528e2dfd
 - ref: main
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/47498275695
-- time: 2026-12-05T08:33:49Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/47501417255
+- time: 2026-12-05T09:25:53Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:28 'static field PROTOCOL_AIM: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:28 'static field PROTOCOL_YAHOO: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:28 'static field PROTOCOL_MSN: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:28 'static field PROTOCOL_ICQ: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:145:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:145:28 'static field PROTOCOL_SKYPE: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:146:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:146:28 'static field PROTOCOL_GOOGLE_TALK: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:147:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:147:28 'static field PROTOCOL_QQ: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:148:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:148:28 'static field PROTOCOL_JABBER: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:171:66 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/interfaces/ItemMoveCallback.kt:23:40 'val adapterPosition: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/interfaces/ItemMoveCallback.kt:23:64 'val adapterPosition: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/SimpleContact.kt:68:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/SimpleContact.kt:88:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/contacts/Contact.kt:242:34 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/contacts/Contact.kt:261:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/FingerprintTab.kt:22:35 'constructor(): Handler' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/MyRecyclerView.kt:20:37 'constructor(): Handler' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/MyRecyclerView.kt:232:23 'val adapterPosition: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/RenamePatternTab.kt:135:24 Java type mismatch: inferred type is 'Date?', but 'Date' was expected.
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuItemPopup.kt:124:35 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuItemPopup.kt:124:50 'val width: Int' is deprecated. Deprecated in Java.
@@ -59,8 +34,8 @@ w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-co
 > Task :plenty-apps:commons:mergeReleaseGeneratedProguardFiles
 > Task :plenty-apps:commons:exportReleaseConsumerProguardFiles
 > Task :plenty-apps:commons:compressReleaseJavaRes
-> Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
 > Task :plenty-apps:commons:bundleLibCompileToJarRelease
+> Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
 
 > Task :app:compileFossReleaseKotlin
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/SignInActivity.kt:35:50 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
@@ -77,7 +52,7 @@ w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-co
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796458815663.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796461720571.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -87,7 +62,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 45s
+BUILD SUCCESSFUL in 2m 49s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 /home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
@@ -98,6 +73,12 @@ Consider enabling configuration cache to speed up this build: https://docs.gradl
   n = find(name, clickable_only=True) or n
 /home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
   n = find(name, clickable_only=True) or n
+/home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-apps/tools/screens.py:349: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+  tap(find(name) or n)          # change it back
+/home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-apps/tools/screens.py:349: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+  tap(find(name) or n)          # change it back
+/home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-apps/tools/screens.py:349: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+  tap(find(name) or n)          # change it back
 Screen: normal, 1080x2400
 
 ## Plenty Connect app first
@@ -122,12 +103,31 @@ Screen: normal, 1080x2400
 - Settings > Privacy and security: opened a new screen or dialog
 - Settings > Advanced: opened a new screen or dialog
 - Settings > Help: opened another app (com.android.chrome)
-- Settings > About: opened a new screen or dialog
+- Settings > Settings: opened a new screen or dialog
+- Settings > Settings > Warranties, USD · 2 years: opened a new screen or dialog
+- Settings > Settings > Import and export: opened a new screen or dialog
+- Settings > Settings > Make it yours: opened a new screen or dialog
+- Settings > Settings > Accessibility: opened a new screen or dialog
+- Settings > Settings > Language and region: opened a new screen or dialog
+- Settings > Settings > Notification settings, 30 days before, 7 days before: opened a new screen or dialog
+- Settings > Settings > Plenty Connect: opened a new screen or dialog
+- Settings > Settings > Your data: opened a new screen or dialog
+- Settings > Settings > Recycle bin: opened a new screen or dialog
+- Settings > Settings > About Recycle bin: opened a new screen or dialog
+- Settings > Settings > Privacy and security: opened a new screen or dialog
+- Settings > Settings > Advanced: opened a new screen or dialog
+- Settings > Settings > Help: opened another app (com.android.chrome)
+- Settings > Settings > About: opened a new screen or dialog
+- Settings > by: **nothing happened**
+- Settings > Warranties, tab 1 of 4: **nothing happened**
+- Settings > Claims, tab 2 of 4: changed something on the page
+- Settings > Receipts, tab 3 of 4: changed something on the page
+- Settings > Stats, tab 4 of 4: changed something on the page
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_eIvG6C7Y.", "removed", null], ["Work phone", "dev_tVU5OSQX.", "on", null], ["Google sdk_gphone64_x86_64", "dev_UgCaEoox.", "on", null]], "records": {"warranties": {"dev_eIvG6C7Y.": 1, "dev_tVU5OSQX.": 1}}}
-- uninstalled and installed again: {"devices": [["Old Pixel", "dev_eIvG6C7Y.", "removed", null], ["Work phone", "dev_tVU5OSQX.", "on", null], ["Google sdk_gphone64_x86_64", "dev_UgCaEoox.", "removed", "dev_XwXBG7VjnKlE"], ["Google sdk_gphone64_x86_64", "dev_XwXBG7Vj.", "on", null]], "records": {"warranties": {"dev_eIvG6C7Y.": 1, "dev_tVU5OSQX.": 1}}}
-- left and joined again: {"devices": [["Old Pixel", "dev_eIvG6C7Y.", "removed", null], ["Work phone", "dev_tVU5OSQX.", "on", null], ["Google sdk_gphone64_x86_64", "dev_UgCaEoox.", "removed", "dev_XwXBG7VjnKlE"], ["Google sdk_gphone64_x86_64", "dev_XwXBG7Vj.", "on", null]], "records": {"warranties": {"dev_eIvG6C7Y.": 1, "dev_tVU5OSQX.": 1}}}
-1 problems
+- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_clDdbrAK.", "removed", null], ["Work phone", "dev_xHuDpj1U.", "on", null], ["Google sdk_gphone64_x86_64", "dev_rjmXUZeJ.", "on", null]], "records": {"warranties": {"dev_rjmXUZeJ.": 1, "dev_xHuDpj1U.": 1}}}
+- uninstalled and installed again: {"devices": [["Old Pixel", "dev_clDdbrAK.", "removed", null], ["Work phone", "dev_xHuDpj1U.", "on", null], ["Google sdk_gphone64_x86_64", "dev_rjmXUZeJ.", "removed", "dev_PU8W8pzZkfCG"], ["Google sdk_gphone64_x86_64", "dev_PU8W8pzZ.", "on", null]], "records": {"warranties": {"dev_PU8W8pzZ.": 1, "dev_xHuDpj1U.": 1}}}
+- left and joined again: {"devices": [["Old Pixel", "dev_clDdbrAK.", "removed", null], ["Work phone", "dev_xHuDpj1U.", "on", null], ["Google sdk_gphone64_x86_64", "dev_rjmXUZeJ.", "removed", "dev_PU8W8pzZkfCG"], ["Google sdk_gphone64_x86_64", "dev_PU8W8pzZ.", "on", null]], "records": {"warranties": {"dev_PU8W8pzZ.": 1, "dev_xHuDpj1U.": 1}}}
+2 problems
 ```

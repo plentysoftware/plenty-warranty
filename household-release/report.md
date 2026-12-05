@@ -2,7 +2,8 @@
 
 ## Problems
 
-- Fresh install: 1 things from Declan's old phone didn't come back (still on the old phone's name: the app doesn't take them over with ConnectRestore yet)
+- Nothing happened after tapping **Settings > by**
+- Nothing happened after tapping **Settings > Warranties, tab 1 of 4**
 Screen: normal, 1080x2400
 
 
@@ -149,41 +150,127 @@ Settings > Advanced
 
 - Settings > Help: opened another app (com.android.chrome)
 
-![Settings > About](shots/035-settings-about.png)  
-Settings > About
+![Settings > Settings](shots/035-settings-settings.png)  
+Settings > Settings
 
-- Settings > About: opened a new screen or dialog
+- Settings > Settings: opened a new screen or dialog
+
+![Settings > Settings > Warranties, USD · 2 years](shots/036-settings-settings-warranties-usd-2-years.png)  
+Settings > Settings > Warranties, USD · 2 years
+
+- Settings > Settings > Warranties, USD · 2 years: opened a new screen or dialog
+
+![Settings > Settings > Import and export](shots/037-settings-settings-import-and-export.png)  
+Settings > Settings > Import and export
+
+- Settings > Settings > Import and export: opened a new screen or dialog
+
+![Settings > Settings > Make it yours](shots/038-settings-settings-make-it-yours.png)  
+Settings > Settings > Make it yours
+
+- Settings > Settings > Make it yours: opened a new screen or dialog
+
+![Settings > Settings > Accessibility](shots/039-settings-settings-accessibility.png)  
+Settings > Settings > Accessibility
+
+- Settings > Settings > Accessibility: opened a new screen or dialog
+
+![Settings > Settings > Language and region](shots/040-settings-settings-language-and-region.png)  
+Settings > Settings > Language and region
+
+- Settings > Settings > Language and region: opened a new screen or dialog
+
+![Settings > Settings > Notification settings, 30 days before, 7 days before](shots/041-settings-settings-notification-settings-30-days-before-7-day.png)  
+Settings > Settings > Notification settings, 30 days before, 7 days before
+
+- Settings > Settings > Notification settings, 30 days before, 7 days before: opened a new screen or dialog
+
+![Settings > Settings > Plenty Connect](shots/042-settings-settings-plenty-connect.png)  
+Settings > Settings > Plenty Connect
+
+- Settings > Settings > Plenty Connect: opened a new screen or dialog
+
+![Settings > Settings > Your data](shots/043-settings-settings-your-data.png)  
+Settings > Settings > Your data
+
+- Settings > Settings > Your data: opened a new screen or dialog
+
+![Settings > Settings > Recycle bin](shots/044-settings-settings-recycle-bin.png)  
+Settings > Settings > Recycle bin
+
+- Settings > Settings > Recycle bin: opened a new screen or dialog
+
+![Settings > Settings > About Recycle bin](shots/045-settings-settings-about-recycle-bin.png)  
+Settings > Settings > About Recycle bin
+
+- Settings > Settings > About Recycle bin: opened a new screen or dialog
+
+![Settings > Settings > Privacy and security](shots/046-settings-settings-privacy-and-security.png)  
+Settings > Settings > Privacy and security
+
+- Settings > Settings > Privacy and security: opened a new screen or dialog
+
+![Settings > Settings > Advanced](shots/047-settings-settings-advanced.png)  
+Settings > Settings > Advanced
+
+- Settings > Settings > Advanced: opened a new screen or dialog
+
+- Settings > Settings > Help: opened another app (com.android.chrome)
+
+![Settings > Settings > About](shots/048-settings-settings-about.png)  
+Settings > Settings > About
+
+- Settings > Settings > About: opened a new screen or dialog
+
+- Settings > by: **nothing happened**
+
+- Settings > Warranties, tab 1 of 4: **nothing happened**
+
+- Settings > Claims, tab 2 of 4: changed something on the page
+
+![Settings > Claims, tab 2 of 4 (changed)](shots/049-settings-claims-tab-2-of-4-changed.png)  
+Settings > Claims, tab 2 of 4 (changed)
+
+- Settings > Receipts, tab 3 of 4: changed something on the page
+
+![Settings > Receipts, tab 3 of 4 (changed)](shots/050-settings-receipts-tab-3-of-4-changed.png)  
+Settings > Receipts, tab 3 of 4 (changed)
+
+- Settings > Stats, tab 4 of 4: changed something on the page
+
+![Settings > Stats, tab 4 of 4 (changed)](shots/051-settings-stats-tab-4-of-4-changed.png)  
+Settings > Stats, tab 4 of 4 (changed)
 
 
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_eIvG6C7Y.", "removed", null], ["Work phone", "dev_tVU5OSQX.", "on", null], ["Google sdk_gphone64_x86_64", "dev_UgCaEoox.", "on", null]], "records": {"warranties": {"dev_eIvG6C7Y.": 1, "dev_tVU5OSQX.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_clDdbrAK.", "removed", null], ["Work phone", "dev_xHuDpj1U.", "on", null], ["Google sdk_gphone64_x86_64", "dev_rjmXUZeJ.", "on", null]], "records": {"warranties": {"dev_rjmXUZeJ.": 1, "dev_xHuDpj1U.": 1}}}
 
-![reinstalled: first open 1](shots/036-reinstalled-first-open-1.png)  
+![reinstalled: first open 1](shots/052-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-![reinstalled: first open 2](shots/037-reinstalled-first-open-2.png)  
+![reinstalled: first open 2](shots/053-reinstalled-first-open-2.png)  
 reinstalled: first open 2
 
-![reinstalled: first open 3](shots/038-reinstalled-first-open-3.png)  
+![reinstalled: first open 3](shots/054-reinstalled-first-open-3.png)  
 reinstalled: first open 3
 
-![reinstalled: after Use Plenty Connect](shots/039-reinstalled-after-use-plenty-connect.png)  
+![reinstalled: after Use Plenty Connect](shots/055-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["Old Pixel", "dev_eIvG6C7Y.", "removed", null], ["Work phone", "dev_tVU5OSQX.", "on", null], ["Google sdk_gphone64_x86_64", "dev_UgCaEoox.", "removed", "dev_XwXBG7VjnKlE"], ["Google sdk_gphone64_x86_64", "dev_XwXBG7Vj.", "on", null]], "records": {"warranties": {"dev_eIvG6C7Y.": 1, "dev_tVU5OSQX.": 1}}}
+- uninstalled and installed again: {"devices": [["Old Pixel", "dev_clDdbrAK.", "removed", null], ["Work phone", "dev_xHuDpj1U.", "on", null], ["Google sdk_gphone64_x86_64", "dev_rjmXUZeJ.", "removed", "dev_PU8W8pzZkfCG"], ["Google sdk_gphone64_x86_64", "dev_PU8W8pzZ.", "on", null]], "records": {"warranties": {"dev_PU8W8pzZ.": 1, "dev_xHuDpj1U.": 1}}}
 
-![reinstalled: main screen](shots/040-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/056-reinstalled-main-screen.png)  
 reinstalled: main screen
 
-![Plenty Connect page](shots/041-plenty-connect-page.png)  
+![Plenty Connect page](shots/057-plenty-connect-page.png)  
 Plenty Connect page
 
-![left Plenty Connect](shots/042-left-plenty-connect.png)  
+![left Plenty Connect](shots/058-left-plenty-connect.png)  
 left Plenty Connect
 
-- left and joined again: {"devices": [["Old Pixel", "dev_eIvG6C7Y.", "removed", null], ["Work phone", "dev_tVU5OSQX.", "on", null], ["Google sdk_gphone64_x86_64", "dev_UgCaEoox.", "removed", "dev_XwXBG7VjnKlE"], ["Google sdk_gphone64_x86_64", "dev_XwXBG7Vj.", "on", null]], "records": {"warranties": {"dev_eIvG6C7Y.": 1, "dev_tVU5OSQX.": 1}}}
+- left and joined again: {"devices": [["Old Pixel", "dev_clDdbrAK.", "removed", null], ["Work phone", "dev_xHuDpj1U.", "on", null], ["Google sdk_gphone64_x86_64", "dev_rjmXUZeJ.", "removed", "dev_PU8W8pzZkfCG"], ["Google sdk_gphone64_x86_64", "dev_PU8W8pzZ.", "on", null]], "records": {"warranties": {"dev_PU8W8pzZ.": 1, "dev_xHuDpj1U.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -200,5 +287,5 @@ left Plenty Connect
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.16.0 on port 8787, data in /tmp/household-x3ExRt
+Plenty Connect 0.16.0 on port 8787, data in /tmp/household-bNbKX4
 ```
