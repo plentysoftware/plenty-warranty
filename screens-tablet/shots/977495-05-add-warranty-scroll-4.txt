@@ -1,11 +1,4 @@
 TextView: Add a warranty
-TextView: Serial numbers
-EditText: More than one? Put commas between them
-TextView: Category
-TextView: WHEN AND WHERE
-TextView: Bought
-TextView: Dec 5, 2026
-TextView: Bought from
 TextView: Price
 EditText: Price
 TextView: Currency
@@ -33,3 +26,11 @@ TextView: + document
 TextView: MORE DETAILS
 TextView: Tags
 EditText: Kitchen, work, gift…
+TextView: Web page
+EditText: https://
+TextView: Notes
+EditText: Notes
+TextView: WHERE IT'S KEPT
+TextView: On this phone
+TextView: Yours, the household's, or just some people's
+TextView: Save

@@ -1,6 +1,4 @@
 TextView: Add a warranty
-EditText: Model
-TextView: Serial numbers
 EditText: More than one? Put commas between them
 TextView: Category
 TextView: WHEN AND WHERE
@@ -34,3 +32,4 @@ TextView: + document
 TextView: MORE DETAILS
 TextView: Tags
 EditText: Kitchen, work, gift…
+TextView: Web page
