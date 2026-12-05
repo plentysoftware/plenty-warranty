@@ -47,7 +47,8 @@ class WarrantySettingsActivity : WarrantyBaseActivity() {
         PlentySettingsScreen.MAIN -> main()
         WARRANTIES -> warranties()
         NOTIFY -> notify()
-        IMPORT -> importExport()
+        // Your data: Move your data, then bringing warranties in and saving them out (every import and export together)
+        SharedPages.YOUR_DATA, IMPORT -> SharedPages.yourData(this, dataSections())
         ABOUT -> about()
         ConnectPage.ID -> ConnectPage.page(
             activity = this,
@@ -76,7 +77,6 @@ class WarrantySettingsActivity : WarrantyBaseActivity() {
                 SettingsSection(
                     s(R.string.wr_tab_warranties), listOf(
                         SettingsRow.Page(s(R.string.wr_s_warranties), R.drawable.wr_ic_shield, WARRANTIES, summary = { prefs.currency + " · " + lengthName(prefs.defaultMonths) }),
-                        SettingsRow.Page(s(R.string.wr_import_title), org.fossify.commons.R.drawable.plenty_ic_import, IMPORT, summary = { s(R.string.wr_import_summary) }),
                     )
                 ),
             ),
@@ -85,7 +85,7 @@ class WarrantySettingsActivity : WarrantyBaseActivity() {
             ),
             // Android's own notification settings are inside Notification settings, not here
             notifications = false,
-            helpUrl = "$REPO#readme",
+            helpUrl = "$REPO#help",
             aboutPage = ABOUT,
         )
     }
@@ -200,8 +200,7 @@ class WarrantySettingsActivity : WarrantyBaseActivity() {
 
     // ---------------------------------------------------------------------------------------------- import and export
 
-    private fun importExport() = SettingsPage(
-        IMPORT, s(R.string.wr_import_title), org.fossify.commons.R.drawable.plenty_ic_import, s(R.string.wr_import_desc), listOf(
+    private fun dataSections() = listOf(
             SettingsSection(
                 s(R.string.wr_section_bring_in), listOf(
                     SettingsRow.Action(s(R.string.wr_from_warracker), s(R.string.wr_from_warracker_info), icon = R.drawable.wr_ic_shield) { warracker() },
@@ -235,7 +234,6 @@ class WarrantySettingsActivity : WarrantyBaseActivity() {
                 )
             ),
         )
-    )
 
     private fun stamp() = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
 
@@ -357,7 +355,15 @@ class WarrantySettingsActivity : WarrantyBaseActivity() {
                     SettingsRow.Action(s(R.string.wr_privacy_policy)) { link(it, org.plentysoftware.welcome.PlentyWelcome.PRIVACY_URL) },
                 )
             ),
-            SettingsSection(s(R.string.wr_section_thanks), listOf(SettingsRow.Note(s(R.string.wr_credits)))),
+            SettingsSection(
+                s(R.string.wr_section_thanks), listOf(
+                    SettingsRow.Note(s(R.string.wr_credits)),
+                    SettingsRow.Action("Warracker", value = { s(R.string.wr_ideas) }) { link(it, "https://github.com/sassanix/Warracker") },
+                    SettingsRow.Action("Fossify Commons", value = { "GPL-3.0" }) { link(it, "https://github.com/FossifyOrg/Commons") },
+                    SettingsRow.Action("schema.org Product", value = { "CC BY-SA 3.0" }) { link(it, "https://schema.org/Product") },
+                    SettingsRow.Action(s(R.string.wr_every_library), value = { "apps.plentysoftware.org" }) { link(it, "https://apps.plentysoftware.org/credits/") },
+                )
+            ),
             SettingsSection(null, listOf(SettingsRow.Note(s(R.string.wr_privacy)))),
         )
     )

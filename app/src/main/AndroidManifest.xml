@@ -2,7 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- only to sync with your own Plenty Connect server, and to bring warranties across from your Warracker -->
+    <!-- only to sync with your own Plenty Connect server, to bring warranties across from your Warracker, and for Find
+         my product (the one shop page you give it, and its picture) -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- reminders before a warranty ends -->
@@ -40,6 +41,12 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="image/*" />
                 <data android:mimeType="application/pdf" />
+            </intent-filter>
+            <!-- a product's page shared from the browser: a new warranty, filled in by Find my product -->
+            <intent-filter android:label="@string/wr_add_from_link">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
             </intent-filter>
         </activity>
 

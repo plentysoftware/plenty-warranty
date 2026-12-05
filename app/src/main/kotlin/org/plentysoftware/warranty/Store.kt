@@ -208,9 +208,9 @@ class WarrantyPrefs(context: Context) {
             "AUD"
         }
         set(v) = p.edit().putString("currency", v).apply()
-    /** The usual length of a new warranty, in months (0: none). */
+    /** The usual length of a new warranty, in months (0: none). 1 year: the usual maker's warranty in Australia. */
     var defaultMonths: Int
-        get() = p.getInt("default_months", 24)
+        get() = p.getInt("default_months", 12)
         set(v) = p.edit().putInt("default_months", v).apply()
     var sort: String
         get() = p.getString("sort", "ends") ?: "ends"

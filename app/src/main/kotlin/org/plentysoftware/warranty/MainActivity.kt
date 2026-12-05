@@ -94,6 +94,14 @@ class MainActivity : WarrantyBaseActivity() {
     /** A receipt or photo shared from another app (the browser's PDF, the camera, an email): add it to a warranty. */
     private fun handleShared(i: Intent?) {
         if (i?.action != Intent.ACTION_SEND && i?.action != Intent.ACTION_SEND_MULTIPLE) return
+        // a product's page from the browser: a new warranty, with Find my product reading it
+        if (i.type?.startsWith("text/") == true) {
+            val link = ProductReader.findUrl(i.getStringExtra(Intent.EXTRA_TEXT))
+            i.action = null
+            if (link == null) toast(R.string.wr_find_nothing_shared)
+            else startActivity(Intent(this, EditActivity::class.java).putExtra(EditActivity.EXTRA_LINK, link))
+            return
+        }
         val uris = ArrayList<android.net.Uri>()
         @Suppress("DEPRECATION")
         (i.getParcelableExtra<android.net.Uri>(Intent.EXTRA_STREAM))?.let { uris.add(it) }
@@ -246,7 +254,7 @@ class MainActivity : WarrantyBaseActivity() {
         if (all.isEmpty()) {
             col.addView(Bits.empty(this, R.drawable.wr_ic_shield, getString(R.string.wr_empty_title), getString(R.string.wr_empty_text), getString(R.string.wr_add_warranty)) { add() })
             col.addView(Bits.button(this, getString(R.string.wr_import_title), false, org.fossify.commons.R.drawable.plenty_ic_import) {
-                startActivity(Intent(this, WarrantySettingsActivity::class.java).putExtra(org.plentysoftware.settings.PlentySettingsScreen.EXTRA_PAGE, WarrantySettingsActivity.IMPORT))
+                startActivity(Intent(this, WarrantySettingsActivity::class.java).putExtra(org.plentysoftware.settings.PlentySettingsScreen.EXTRA_PAGE, org.plentysoftware.settings.SharedPages.YOUR_DATA))
             }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { gravity = Gravity.CENTER_HORIZONTAL })
             return col
         }
