@@ -1,0 +1,23 @@
+TextView: Calendar
+TextView: Camera
+TextView: Chrome
+TextView: Clock
+TextView: Contacts
+TextView: Drive
+TextView: Files
+TextView: Gmail
+TextView: Google
+TextView: Maps
+TextView: Messages
+TextView: Phone
+TextView: Photos
+TextView: Settings
+TextView: TMoble
+TextView: Warranty
+TextView: YouTube
+TextView: YT Music
+TextView: YouTube
+TextView: Settings
+TextView: Photos
+TextView: Gmail
+EditText: Search apps, web and more

@@ -1,0 +1,8 @@
+TextView: Sat, Dec 5
+TextView: Gmail
+TextView: Photos
+TextView: YouTube
+TextView: Phone
+TextView: Messages
+TextView: Chrome
+TextView: Warranty
