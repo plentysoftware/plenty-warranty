@@ -14,3 +14,5 @@ EditText: https://
 TextView: Notes
 EditText: Notes
 TextView: WHERE IT'S KEPT
+TextView: On this phone
+TextView: Yours, the household's, or just some people's

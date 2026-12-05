@@ -1,4 +1,5 @@
 TextView: Add a warranty
+TextView: Only a name is needed. Everything else can be filled in now or later.
 TextView: WHAT
 TextView: What is it?
 EditText: Washing machine, laptop, drill…
@@ -12,7 +13,3 @@ TextView: WHEN AND WHERE
 TextView: Bought
 TextView: Dec 5, 2026
 TextView: Bought from
-TextView: Price
-EditText: Price
-TextView: Currency
-EditText: USD

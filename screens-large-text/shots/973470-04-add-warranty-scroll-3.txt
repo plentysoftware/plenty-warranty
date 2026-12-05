@@ -23,4 +23,3 @@ TextView: + receipt
 TextView: + photo
 TextView: + manual
 TextView: + document
-TextView: MORE DETAILS

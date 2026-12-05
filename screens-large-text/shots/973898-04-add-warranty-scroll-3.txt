@@ -1,8 +1,4 @@
 TextView: Add a warranty
-TextView: Price
-EditText: Price
-TextView: Currency
-EditText: USD
 TextView: HOW LONG IT'S COVERED
 TextView: 3 months
 TextView: 6 months
@@ -24,3 +20,4 @@ TextView: + photo
 TextView: + manual
 TextView: + document
 TextView: MORE DETAILS
+TextView: Tags
