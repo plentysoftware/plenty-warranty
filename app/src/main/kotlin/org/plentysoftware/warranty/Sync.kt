@@ -16,6 +16,7 @@ import org.plentysoftware.connect.Connect
 import org.plentysoftware.connect.ConnectClient
 import org.plentysoftware.connect.ConnectProtocol
 import org.plentysoftware.connect.ConnectPull
+import org.plentysoftware.connect.ConnectRestore
 import org.plentysoftware.connect.ConnectSync
 import org.plentysoftware.share.Sharing
 import java.io.File
@@ -79,12 +80,48 @@ object WarrantySync {
         val you = client.hello()["you"] as? JsonObject
         val admin = (you?.get("person") as? JsonObject)?.get("admin")?.jsonPrimitive?.booleanOrNull
         if (admin != null) prefs.isAdmin = admin
+        // your warranties from an old install or a phone that's off the server become this phone's own first
+        ConnectRestore.run(app, client, Restore(store, client))
         pull(app, store, prefs, client)
         pushFiles(app, store, client)
         push(app, store, prefs, client)
         pushDeletes(app, client)
         pullFiles(app, store, client)
         store.tidyFiles()
+    }
+
+    /**
+     * Your warranties from an old install or an old phone (off the server), taken over as this phone's own (see
+     * ConnectRestore): the copy already here (or a new one, on a fresh install) is named with this phone's prefix, and
+     * the server moves the record onto that name with its history and sharing. Receipts come down after (pullFiles).
+     * Your reminder settings and the household's aren't warranties: they're left where they are.
+     */
+    internal class Restore(private val store: WarrantyStore, private val client: ConnectClient) : ConnectRestore.App {
+        override val collections = listOf(KIND)
+        private val before = HashMap<String, Warranty?>() // local id -> what was here before, for discard()
+
+        override fun isHere(change: ConnectPull.Change, localId: String) = store.get(localId) != null
+
+        override fun restore(change: ConnectPull.Change): String? {
+            val own = client.prefix ?: return null
+            if (change.id == Household.ID || change.id.endsWith(".reminders")) return null
+            val data = change.data?.let { JSONObject(it.toString()) } ?: return null
+            if ((data.optString("kind").ifEmpty { "warranty" }) != "warranty") return null
+            val here = store.byRemote(change.id)
+            val localId = here?.id ?: localIdOf(change.id, own)
+            before[localId] = here
+            val w = (here ?: Warranty.fromJson(data).copy(id = localId)).copy(
+                remote = own + localId, rev = change.rev, dirty = false,
+                owner = "", ownerId = change.owner, share = change.share, viewOnly = false, phoneOnly = false,
+            )
+            store.save(w, touch = false)
+            return localId
+        }
+
+        override fun discard(change: ConnectPull.Change, localId: String) {
+            val was = before[localId]
+            if (was != null) store.save(was, touch = false) else store.forget(localId)
+        }
     }
 
     /** After leaving the server: what came from it goes; yours stay (from your other phones too, now this phone's). */
