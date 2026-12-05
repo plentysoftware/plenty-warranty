@@ -191,7 +191,8 @@ abstract class WarrantyBaseActivity : BaseSimpleActivity() {
         else Intent(Intent.ACTION_SEND_MULTIPLE).setType("*/*").putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris)
         i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         try {
-            startActivity(Intent.createChooser(i, title))
+            // sharing out: not back into Plenty Warranty itself
+            startActivity(Intent.createChooser(i, title).putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, arrayOf(android.content.ComponentName(this, MainActivity::class.java))))
         } catch (_: Exception) {
             toast(R.string.wr_no_app)
         }
