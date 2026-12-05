@@ -13,6 +13,13 @@ object Words {
 
     fun dateOf(s: String): String = Dates.parse(s)?.let(::date).orEmpty()
 
+    /** "name", "name and brand", "name, brand and price". */
+    fun list(c: Context, items: List<String>): String = when (items.size) {
+        0 -> ""
+        1 -> items[0]
+        else -> items.dropLast(1).joinToString(", ") + " " + c.getString(R.string.wr_and) + " " + items.last()
+    }
+
     /** "2 years", "1 year 6 months", "90 days", "For life". */
     fun length(c: Context, w: Warranty): String {
         if (w.lifetime) return c.getString(R.string.wr_lifetime)

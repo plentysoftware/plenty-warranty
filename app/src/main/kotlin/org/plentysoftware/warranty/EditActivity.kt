@@ -30,7 +30,8 @@ import java.time.LocalDate
 
 /** Form fields in the Plenty look: a label over a rounded box. */
 object Form {
-    fun field(a: WarrantyBaseActivity, label: String, value: String, type: Int = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES, lines: Int = 1, hint: String? = null, suggest: List<String> = emptyList()): Pair<View, EditText> {
+    /** [fill]: the box's colour (inside a card: the page's colour, so the box stands out). */
+    fun field(a: WarrantyBaseActivity, label: String, value: String, type: Int = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES, lines: Int = 1, hint: String? = null, suggest: List<String> = emptyList(), fill: Int = PlentyUi.cardColor(a)): Pair<View, EditText> {
         val box = LinearLayout(a).apply { orientation = LinearLayout.VERTICAL; setPadding(0, Bits.dp(a, 6), 0, Bits.dp(a, 6)) }
         box.addView(PlentyUi.text(a, label, 0.85f, bold = true).apply { setPadding(Bits.dp(a, 4), 0, 0, Bits.dp(a, 4)) })
         val e: EditText = if (suggest.isNotEmpty()) AutoCompleteTextView(a).apply {
@@ -46,8 +47,8 @@ object Form {
         e.hint = hint
         e.contentDescription = label
         e.setTextColor(a.getProperTextColor())
-        e.setHintTextColor(PlentyTheme.mix(a.getProperTextColor(), PlentyUi.cardColor(a), 0.45f))
-        e.background = PlentyUi.rounded(a, PlentyUi.cardColor(a), 14, stroke = PlentyTheme.mix(a.getProperTextColor(), PlentyUi.cardColor(a), 0.8f))
+        e.setHintTextColor(PlentyTheme.mix(a.getProperTextColor(), fill, 0.45f))
+        e.background = PlentyUi.rounded(a, fill, 14, stroke = PlentyTheme.mix(a.getProperTextColor(), fill, 0.8f))
         e.setPadding(Bits.dp(a, 14), Bits.dp(a, 12), Bits.dp(a, 14), Bits.dp(a, 12))
         e.minHeight = Bits.dp(a, 52)
         box.addView(e, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
@@ -55,7 +56,7 @@ object Form {
     }
 
     /** A date, picked from a calendar; tapping again clears it when [clearable]. */
-    fun date(a: WarrantyBaseActivity, label: String, initial: String, clearable: Boolean, onSet: (String) -> Unit): View {
+    fun date(a: WarrantyBaseActivity, label: String, initial: String, clearable: Boolean, fill: Int = PlentyUi.cardColor(a), onSet: (String) -> Unit): View {
         var value = initial
         val box = LinearLayout(a).apply { orientation = LinearLayout.VERTICAL; setPadding(0, Bits.dp(a, 6), 0, Bits.dp(a, 6)) }
         box.addView(PlentyUi.text(a, label, 0.85f, bold = true).apply { setPadding(Bits.dp(a, 4), 0, 0, Bits.dp(a, 4)) })
@@ -65,7 +66,7 @@ object Form {
             minHeight = Bits.dp(a, 52)
             gravity = Gravity.CENTER_VERTICAL
             setPadding(Bits.dp(a, 14), 0, Bits.dp(a, 14), 0)
-            background = PlentyUi.rounded(a, PlentyUi.cardColor(a), 14, stroke = PlentyTheme.mix(a.getProperTextColor(), PlentyUi.cardColor(a), 0.8f))
+            background = PlentyUi.rounded(a, fill, 14, stroke = PlentyTheme.mix(a.getProperTextColor(), fill, 0.8f))
         }
         fun show() {
             shown.text = Words.dateOf(value).ifEmpty { a.getString(R.string.wr_pick_date) }
@@ -110,6 +111,13 @@ class EditActivity : WarrantyBaseActivity() {
     private var place = ShareSheet.Place.ACCOUNT
     private val fields = HashMap<String, EditText>()
     private var lengthChoice = "12m"
+    /** Find my product: open (a new warranty) or folded away (changing one), the link, and how it went. */
+    private var findOpen = true
+    private var findLink = ""
+    private var findStatus = ""
+    private var finding = false
+    /** The length was picked by hand: Find my product leaves it alone. */
+    private var lengthTouched = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -125,6 +133,9 @@ class EditActivity : WarrantyBaseActivity() {
             files = intent.getStringExtra(EXTRA_FILES)?.let { s -> try { JSONArray(s).objects().map(Attachment::fromJson) } catch (_: Exception) { null } }.orEmpty(),
         )
         savedInstanceState?.getString("w")?.let { s -> try { w = Warranty.fromJson(org.json.JSONObject(s)) } catch (_: Exception) {} }
+        findOpen = savedInstanceState?.getBoolean("findOpen") ?: isNew
+        findLink = savedInstanceState?.getString("findLink") ?: intent.getStringExtra(EXTRA_LINK).orEmpty()
+        lengthTouched = savedInstanceState?.getBoolean("lengthTouched") ?: !isNew
         if (w.viewOnly) {
             finish()
             return
@@ -151,11 +162,16 @@ class EditActivity : WarrantyBaseActivity() {
             insets
         }
         draw()
+        // a product link shared from the browser: read it straight away
+        if (savedInstanceState == null && intent.getStringExtra(EXTRA_LINK) != null) scroll.post { findProduct() }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putString("w", read().toJson().toString())
+        outState.putBoolean("findOpen", findOpen)
+        outState.putString("findLink", currentLink())
+        outState.putBoolean("lengthTouched", lengthTouched)
     }
 
     override fun onResume() {
@@ -181,80 +197,97 @@ class EditActivity : WarrantyBaseActivity() {
 
     private fun all(): List<Warranty> = store.all()
 
+    /** A section of the form: its name, then its fields together on one card. */
+    private fun section(col: LinearLayout, title: String, build: LinearLayout.() -> Unit) {
+        col.addView(Bits.label(this, title))
+        col.addView(Bits.card(this, vertical = true) {
+            setPadding(Bits.dp(this@EditActivity, 14), Bits.dp(this@EditActivity, 8), Bits.dp(this@EditActivity, 14), Bits.dp(this@EditActivity, 12))
+            build()
+        })
+    }
+
     private fun draw() {
         val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         val others = all()
-        fun add(key: String, f: Pair<View, EditText>) {
-            fields[key] = f.second
-            col.addView(f.first)
-        }
+        val inCard = getProperBackgroundColor()
         val text = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
         val plain = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+        fun LinearLayout.add(key: String, f: Pair<View, EditText>) {
+            fields[key] = f.second
+            addView(f.first)
+        }
 
-        col.addView(Bits.label(this, getString(R.string.wr_what)))
-        add("name", Form.field(this, getString(R.string.wr_f_name), w.name, text or InputType.TYPE_TEXT_FLAG_CAP_WORDS, hint = getString(R.string.wr_f_name_hint)))
-        val brand = Form.field(this, getString(R.string.wr_f_brand), w.brand, text or InputType.TYPE_TEXT_FLAG_CAP_WORDS, suggest = others.map { it.brand }.filter { it.isNotEmpty() })
-        val model = Form.field(this, getString(R.string.wr_f_model), w.model, plain)
-        fields["brand"] = brand.second
-        fields["model"] = model.second
-        col.addView(Form.row(this, brand.first, model.first))
-        add("serials", Form.field(this, getString(R.string.wr_f_serials), w.serials.joinToString(", "), plain or InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS, hint = getString(R.string.wr_f_serials_hint)))
-        val cat = Form.field(this, getString(R.string.wr_f_category), w.category, text, suggest = others.map { it.category }.filter { it.isNotEmpty() } + resources.getStringArray(R.array.wr_categories).toList())
-        fields["category"] = cat.second
-        col.addView(cat.first)
-
-        col.addView(Bits.label(this, getString(R.string.wr_when_where)))
-        col.addView(Form.date(this, getString(R.string.wr_f_bought), w.purchaseDate, clearable = true) { w = read().copy(purchaseDate = it); drawEnds() })
-        val store = Form.field(this, getString(R.string.wr_f_store), w.vendor, text or InputType.TYPE_TEXT_FLAG_CAP_WORDS, suggest = others.map { it.vendor }.filter { it.isNotEmpty() })
-        fields["vendor"] = store.second
-        col.addView(store.first)
-        val price = Form.field(this, getString(R.string.wr_f_price), w.price?.let { "%.2f".format(it) }.orEmpty(), InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL)
-        val cur = Form.field(this, getString(R.string.wr_f_currency), w.currency.ifEmpty { prefs.currency }, InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS)
-        fields["price"] = price.second
-        fields["currency"] = cur.second
-        cur.second.filters = arrayOf(android.text.InputFilter.LengthFilter(3), android.text.InputFilter.AllCaps())
-        col.addView(LinearLayout(this).apply {
-            addView(price.first, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 2f))
-            addView(cur.first, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginStart = Bits.dp(this@EditActivity, 10) })
+        col.addView(findCard())
+        if (isNew) col.addView(PlentyUi.text(this, getString(R.string.wr_only_name), 0.85f).apply {
+            alpha = 0.75f
+            setPadding(Bits.dp(this@EditActivity, 6), Bits.dp(this@EditActivity, 10), Bits.dp(this@EditActivity, 6), 0)
         })
 
-        col.addView(Bits.label(this, getString(R.string.wr_cover)))
-        val lengths = listOf("3m", "6m", "12m", "24m", "36m", "60m", "life", "custom", "date", "none")
-        col.addView(Bits.flow(this, lengths.map { k ->
-            Bits.chip(this, lengthName(k), k == lengthChoice) {
-                w = read()
-                lengthChoice = k
-                w = when (k) {
-                    "life" -> w.copy(lifetime = true, expiresOn = "")
-                    "none" -> w.copy(lifetime = false, years = 0, months = 0, days = 0, expiresOn = "")
-                    "custom" -> w.copy(lifetime = false, expiresOn = "")
-                    "date" -> w.copy(lifetime = false, years = 0, months = 0, days = 0, expiresOn = w.expires()?.toString() ?: Dates.today().plusYears(1).toString())
-                    else -> k.removeSuffix("m").toInt().let { m -> w.copy(lifetime = false, years = m / 12, months = m % 12, days = 0, expiresOn = "") }
-                }
-                draw()
-            }
-        }))
-        if (lengthChoice == "custom") {
-            val y = Form.field(this, getString(R.string.wr_f_years), w.years.takeIf { it > 0 }?.toString().orEmpty(), InputType.TYPE_CLASS_NUMBER)
-            val m = Form.field(this, getString(R.string.wr_f_months), w.months.takeIf { it > 0 }?.toString().orEmpty(), InputType.TYPE_CLASS_NUMBER)
-            val d = Form.field(this, getString(R.string.wr_f_days), w.days.takeIf { it > 0 }?.toString().orEmpty(), InputType.TYPE_CLASS_NUMBER)
-            fields["years"] = y.second
-            fields["months"] = m.second
-            fields["days"] = d.second
-            col.addView(Form.row(this, y.first, m.first, d.first))
-        } else listOf("years", "months", "days").forEach { fields.remove(it) }
-        if (lengthChoice == "date") col.addView(Form.date(this, getString(R.string.wr_f_ends), w.expiresOn, clearable = false) { w = read().copy(expiresOn = it); drawEnds() })
-        endsLine = PlentyUi.text(this, "", 0.9f, bold = true).apply { setPadding(Bits.dp(this@EditActivity, 6), Bits.dp(this@EditActivity, 8), 0, 0) }
-        col.addView(endsLine)
-        add("type", Form.field(this, getString(R.string.wr_f_type), w.type, text, hint = getString(R.string.wr_f_type_hint), suggest = resources.getStringArray(R.array.wr_types).toList() + others.map { it.type }.filter { it.isNotEmpty() }))
-        col.addView(PlentyUi.text(this, getString(R.string.wr_acl_note), 0.8f).apply { alpha = 0.7f; setPadding(Bits.dp(this@EditActivity, 6), Bits.dp(this@EditActivity, 4), 0, 0) })
+        section(col, getString(R.string.wr_what)) {
+            add("name", Form.field(this@EditActivity, getString(R.string.wr_f_name), w.name, text or InputType.TYPE_TEXT_FLAG_CAP_WORDS, hint = getString(R.string.wr_f_name_hint), fill = inCard))
+            val brand = Form.field(this@EditActivity, getString(R.string.wr_f_brand), w.brand, text or InputType.TYPE_TEXT_FLAG_CAP_WORDS, suggest = others.map { it.brand }.filter { it.isNotEmpty() }, fill = inCard)
+            val model = Form.field(this@EditActivity, getString(R.string.wr_f_model), w.model, plain, fill = inCard)
+            fields["brand"] = brand.second
+            fields["model"] = model.second
+            addView(Form.row(this@EditActivity, brand.first, model.first))
+            add("serials", Form.field(this@EditActivity, getString(R.string.wr_f_serials), w.serials.joinToString(", "), plain or InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS, hint = getString(R.string.wr_f_serials_hint), fill = inCard))
+            add("category", Form.field(this@EditActivity, getString(R.string.wr_f_category), w.category, text, suggest = others.map { it.category }.filter { it.isNotEmpty() } + resources.getStringArray(R.array.wr_categories).toList(), fill = inCard))
+        }
 
+        section(col, getString(R.string.wr_when_where)) {
+            addView(Form.date(this@EditActivity, getString(R.string.wr_f_bought), w.purchaseDate, clearable = true, fill = inCard) { w = read().copy(purchaseDate = it); drawEnds() })
+            add("vendor", Form.field(this@EditActivity, getString(R.string.wr_f_store), w.vendor, text or InputType.TYPE_TEXT_FLAG_CAP_WORDS, suggest = others.map { it.vendor }.filter { it.isNotEmpty() }, fill = inCard))
+            val price = Form.field(this@EditActivity, getString(R.string.wr_f_price), w.price?.let { "%.2f".format(it) }.orEmpty(), InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL, fill = inCard)
+            val cur = Form.field(this@EditActivity, getString(R.string.wr_f_currency), w.currency.ifEmpty { prefs.currency }, InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS, fill = inCard)
+            fields["price"] = price.second
+            fields["currency"] = cur.second
+            cur.second.filters = arrayOf(android.text.InputFilter.LengthFilter(3), android.text.InputFilter.AllCaps())
+            addView(LinearLayout(this@EditActivity).apply {
+                addView(price.first, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 2f))
+                addView(cur.first, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginStart = Bits.dp(this@EditActivity, 10) })
+            })
+        }
+
+        section(col, getString(R.string.wr_cover)) {
+            val lengths = listOf("3m", "6m", "12m", "24m", "36m", "60m", "life", "custom", "date", "none")
+            addView(Bits.flow(this@EditActivity, lengths.map { k ->
+                Bits.chip(this@EditActivity, lengthName(k), k == lengthChoice) {
+                    w = read()
+                    lengthChoice = k
+                    lengthTouched = true
+                    w = when (k) {
+                        "life" -> w.copy(lifetime = true, expiresOn = "")
+                        "none" -> w.copy(lifetime = false, years = 0, months = 0, days = 0, expiresOn = "")
+                        "custom" -> w.copy(lifetime = false, expiresOn = "")
+                        "date" -> w.copy(lifetime = false, years = 0, months = 0, days = 0, expiresOn = w.expires()?.toString() ?: Dates.today().plusYears(1).toString())
+                        else -> k.removeSuffix("m").toInt().let { m -> w.copy(lifetime = false, years = m / 12, months = m % 12, days = 0, expiresOn = "") }
+                    }
+                    draw()
+                }
+            }).apply { setPadding(0, Bits.dp(this@EditActivity, 6), 0, Bits.dp(this@EditActivity, 2)) })
+            if (lengthChoice == "custom") {
+                val y = Form.field(this@EditActivity, getString(R.string.wr_f_years), w.years.takeIf { it > 0 }?.toString().orEmpty(), InputType.TYPE_CLASS_NUMBER, fill = inCard)
+                val m = Form.field(this@EditActivity, getString(R.string.wr_f_months), w.months.takeIf { it > 0 }?.toString().orEmpty(), InputType.TYPE_CLASS_NUMBER, fill = inCard)
+                val d = Form.field(this@EditActivity, getString(R.string.wr_f_days), w.days.takeIf { it > 0 }?.toString().orEmpty(), InputType.TYPE_CLASS_NUMBER, fill = inCard)
+                fields["years"] = y.second
+                fields["months"] = m.second
+                fields["days"] = d.second
+                addView(Form.row(this@EditActivity, y.first, m.first, d.first))
+            } else listOf("years", "months", "days").forEach { fields.remove(it) }
+            if (lengthChoice == "date") addView(Form.date(this@EditActivity, getString(R.string.wr_f_ends), w.expiresOn, clearable = false, fill = inCard) { w = read().copy(expiresOn = it); drawEnds() })
+            endsLine = PlentyUi.text(this@EditActivity, "", 0.9f, bold = true).apply { setPadding(Bits.dp(this@EditActivity, 4), Bits.dp(this@EditActivity, 8), 0, Bits.dp(this@EditActivity, 4)) }
+            addView(endsLine)
+            add("type", Form.field(this@EditActivity, getString(R.string.wr_f_type), w.type, text, hint = getString(R.string.wr_f_type_hint), suggest = resources.getStringArray(R.array.wr_types).toList() + others.map { it.type }.filter { it.isNotEmpty() }, fill = inCard))
+            addView(PlentyUi.text(this@EditActivity, getString(R.string.wr_acl_note), 0.8f).apply { alpha = 0.7f; setPadding(Bits.dp(this@EditActivity, 4), Bits.dp(this@EditActivity, 6), 0, 0) })
+        }
+
+        // files are cards of their own, so they sit straight under their heading
         col.addView(Bits.label(this, getString(R.string.wr_files)))
         w.files.forEach { a ->
             col.addView(Bits.row(this, if (a.isImage) org.fossify.commons.R.drawable.ic_file_jpg else if (a.isPdf) org.fossify.commons.R.drawable.ic_file_pdf else org.fossify.commons.R.drawable.ic_file_generic,
                 a.name, Words.fileKind(this, a.kind),
                 PlentyUi.iconButton(this, org.fossify.commons.R.drawable.ic_cross_vector, getString(R.string.wr_remove_file), getProperTextColor()) {
-                    w = read().let { x -> x.copy(files = x.files.filter { it.id != a.id }) }
+                    w = read().let { x -> x.copy(files = x.files.filter { it.id != a.id }, cover = if (x.cover == a.id) "" else x.cover) }
                     draw()
                 }) { openFile(a) })
         }
@@ -268,10 +301,11 @@ class EditActivity : WarrantyBaseActivity() {
             }
         }).apply { setPadding(0, Bits.dp(this@EditActivity, 6), 0, 0) })
 
-        col.addView(Bits.label(this, getString(R.string.wr_more_details)))
-        add("tags", Form.field(this, getString(R.string.wr_f_tags), w.tags.joinToString(", "), text, hint = getString(R.string.wr_f_tags_hint)))
-        add("url", Form.field(this, getString(R.string.wr_f_url), w.url, InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI, hint = "https://"))
-        add("notes", Form.field(this, getString(R.string.wr_f_notes), w.notes, text, lines = 3))
+        section(col, getString(R.string.wr_more_details)) {
+            add("tags", Form.field(this@EditActivity, getString(R.string.wr_f_tags), w.tags.joinToString(", "), text, hint = getString(R.string.wr_f_tags_hint), fill = inCard))
+            add("url", Form.field(this@EditActivity, getString(R.string.wr_f_url), w.url, InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI, hint = "https://", fill = inCard))
+            add("notes", Form.field(this@EditActivity, getString(R.string.wr_f_notes), w.notes, text, lines = 3, fill = inCard))
+        }
 
         // where it's kept (only the owner picks)
         if (w.isMine) {
@@ -294,7 +328,171 @@ class EditActivity : WarrantyBaseActivity() {
         scroll.addView(col)
         drawEnds()
         scroll.post { scroll.scrollTo(0, y) }
-        if (isNew && w.name.isEmpty() && y == 0) fields["name"]?.requestFocus()
+        // no box is picked for you: Find my product is at the top, the name just under it
+    }
+
+    // ---------------------------------------------------------------------------------------------- find my product
+
+    private var linkField: EditText? = null
+
+    private fun currentLink() = linkField?.text?.toString()?.trim() ?: findLink
+
+    /** Find my product: a shop's page for it, and the details read from it. Folded away when changing a warranty. */
+    private fun findCard(): View = Bits.card(this, vertical = true) {
+        val a = this@EditActivity
+        setPadding(Bits.dp(a, 14), Bits.dp(a, 12), Bits.dp(a, 14), Bits.dp(a, 14))
+        val head = LinearLayout(a).apply {
+            gravity = Gravity.CENTER_VERTICAL
+            addView(android.widget.ImageView(a).apply {
+                setImageResource(org.fossify.commons.R.drawable.ic_search_vector)
+                imageTintList = android.content.res.ColorStateList.valueOf(PlentyTheme.readableAccent(PlentyTheme.buttonColor(a), PlentyUi.cardColor(a), PlentyTheme.highContrast(a)))
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            }, LinearLayout.LayoutParams(Bits.dp(a, 24), Bits.dp(a, 24)).apply { marginEnd = Bits.dp(a, 12) })
+            val words = LinearLayout(a).apply { orientation = LinearLayout.VERTICAL }
+            words.addView(PlentyUi.text(a, getString(R.string.wr_find_title), 1.05f, bold = true))
+            words.addView(PlentyUi.text(a, getString(if (findOpen) R.string.wr_find_info else R.string.wr_find_folded), 0.85f).apply { alpha = 0.75f })
+            addView(words, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            if (!findOpen) addView(android.widget.ImageView(a).apply {
+                setImageResource(org.fossify.commons.R.drawable.ic_chevron_down_vector)
+                imageTintList = android.content.res.ColorStateList.valueOf(getProperTextColor())
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            }, LinearLayout.LayoutParams(Bits.dp(a, 24), Bits.dp(a, 24)))
+            ViewCompatHeading.set(this, getString(R.string.wr_find_title))
+        }
+        addView(head)
+        if (!findOpen) {
+            Bits.clickable(this) { w = read(); findOpen = true; draw() }
+            contentDescription = getString(R.string.wr_find_title) + ". " + getString(R.string.wr_find_folded)
+            return@card
+        }
+        val link = Form.field(a, getString(R.string.wr_find_link), findLink, InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI, hint = getString(R.string.wr_find_link_hint), fill = getProperBackgroundColor())
+        linkField = link.second
+        link.second.imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH
+        link.second.setOnEditorActionListener { _, action, _ ->
+            if (action == android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH) { findProduct(); true } else false
+        }
+        addView(link.first, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = Bits.dp(a, 6) })
+        val fill = Bits.button(a, getString(if (finding) R.string.wr_find_reading else R.string.wr_find_go), true, org.fossify.commons.R.drawable.ic_search_vector) { findProduct() }
+        fill.isEnabled = !finding
+        fill.alpha = if (finding) 0.6f else 1f
+        val paste = Bits.button(a, getString(R.string.wr_find_paste), false, org.fossify.commons.R.drawable.ic_copy_vector) { pasteLink() }
+        addView(Form.row(a, fill, paste), LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = Bits.dp(a, 8) })
+        if (findStatus.isNotEmpty()) addView(PlentyUi.text(a, findStatus, 0.9f).apply {
+            setPadding(Bits.dp(a, 4), Bits.dp(a, 10), Bits.dp(a, 4), 0)
+            accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+        })
+        addView(TextView(a).apply {
+            text = getString(R.string.wr_find_search)
+            textSize = 14f
+            setTextColor(PlentyTheme.readableAccent(PlentyTheme.buttonColor(a), PlentyUi.cardColor(a), PlentyTheme.highContrast(a)))
+            setTypeface(typeface, android.graphics.Typeface.BOLD)
+            minHeight = Bits.dp(a, 44)
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(Bits.dp(a, 4), Bits.dp(a, 4), Bits.dp(a, 4), 0)
+            Bits.clickable(this) { searchWeb() }
+        })
+    }
+
+    private fun pasteLink() {
+        val clip = (getSystemService(CLIPBOARD_SERVICE) as? android.content.ClipboardManager)?.primaryClip
+        val text = clip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(this)?.toString()
+        val url = ProductReader.findUrl(text)
+        if (url == null) {
+            toast(R.string.wr_find_nothing_copied)
+            return
+        }
+        w = read()
+        findLink = url
+        linkField?.setText(url)
+        findProduct()
+    }
+
+    /** No link yet: a web search for what's typed (the browser or search app you use), to share the page back here. */
+    private fun searchWeb() {
+        val x = read()
+        val typed = currentLink().takeIf { ProductReader.cleanUrl(it) == null }.orEmpty()
+        val q = listOf(x.brand, x.model, x.name).filter { it.isNotBlank() }.joinToString(" ").ifEmpty { typed }.trim()
+        if (q.isEmpty()) {
+            toast(R.string.wr_find_search_first)
+            fields["name"]?.requestFocus()
+            return
+        }
+        try {
+            startActivity(android.content.Intent(android.content.Intent.ACTION_WEB_SEARCH).putExtra(android.app.SearchManager.QUERY, q))
+        } catch (_: Exception) {
+            try {
+                startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("https://duckduckgo.com/?q=" + android.net.Uri.encode(q))))
+            } catch (_: Exception) {
+                toast(R.string.wr_no_app)
+            }
+        }
+        toast(R.string.wr_find_share_back)
+    }
+
+    private fun findProduct() {
+        if (finding) return
+        w = read()
+        val typed = currentLink()
+        val url = ProductReader.cleanUrl(typed)
+        if (url == null) {
+            findStatus = getString(if (typed.isEmpty()) R.string.wr_find_need_link else R.string.wr_find_not_link)
+            draw()
+            return
+        }
+        findLink = url
+        finding = true
+        findStatus = getString(R.string.wr_find_reading_info)
+        draw()
+        val wantPhoto = w.files.none { it.kind == Attachment.PHOTO }
+        background({
+            val f = ProductReader.read(this, url)
+            f to if (wantPhoto) ProductReader.photo(this, store, f) else null
+        }) { found, problem ->
+            finding = false
+            w = read()
+            if (w.url.isEmpty()) w = w.copy(url = url)
+            if (found == null) {
+                findStatus = (problem ?: getString(R.string.wr_went_wrong)) + " " + getString(R.string.wr_find_link_kept)
+                draw()
+                return@background
+            }
+            useFound(found.first, found.second)
+        }
+    }
+
+    /** What the page said goes into the empty boxes; nothing typed is written over. */
+    private fun useFound(f: ProductReader.Found, photo: Attachment?) {
+        val filled = ArrayList<String>()
+        var x = w
+        fun empty(v: String) = v.isBlank()
+        if (empty(x.name) && f.name.isNotEmpty()) { x = x.copy(name = f.name); filled += getString(R.string.wr_f_name) }
+        if (empty(x.brand) && f.brand.isNotEmpty()) { x = x.copy(brand = f.brand); filled += getString(R.string.wr_f_brand) }
+        if (empty(x.model) && f.model.isNotEmpty()) { x = x.copy(model = f.model); filled += getString(R.string.wr_f_model) }
+        if (empty(x.category) && f.category.isNotEmpty()) { x = x.copy(category = f.category); filled += getString(R.string.wr_f_category) }
+        if (empty(x.vendor) && f.vendor.isNotEmpty()) { x = x.copy(vendor = f.vendor); filled += getString(R.string.wr_f_store) }
+        if (x.price == null && f.price != null) {
+            x = x.copy(price = f.price, currency = f.currency.ifEmpty { x.currency })
+            filled += getString(R.string.wr_f_price)
+        }
+        if (!lengthTouched && (f.lifetime || f.months != null)) {
+            x = if (f.lifetime) x.copy(lifetime = true, expiresOn = "") else x.copy(lifetime = false, years = f.months!! / 12, months = f.months % 12, days = 0, expiresOn = "")
+            lengthChoice = lengthKey(x)
+            filled += getString(R.string.wr_find_length_word)
+        }
+        if (empty(x.type) && f.type.isNotEmpty()) x = x.copy(type = f.type)
+        if (f.url.isNotEmpty() && (x.url.isEmpty() || x.url == findLink)) x = x.copy(url = f.url)
+        if (photo != null) {
+            x = x.copy(files = x.files + photo, cover = x.cover.ifEmpty { photo.id })
+            filled += getString(R.string.wr_find_photo_word)
+        }
+        w = x
+        findStatus = when {
+            filled.isEmpty() && f.isEmpty -> getString(R.string.wr_find_none) + " " + getString(R.string.wr_find_link_kept)
+            filled.isEmpty() -> getString(R.string.wr_find_already)
+            else -> getString(R.string.wr_find_filled, Words.list(this, filled.map { it.lowercase() })) +
+                if (f.months != null || f.lifetime) " " + getString(R.string.wr_find_check_length) else " " + getString(R.string.wr_find_no_length)
+        }
+        draw()
     }
 
     private var endsLine: TextView? = null
@@ -385,6 +583,16 @@ class EditActivity : WarrantyBaseActivity() {
     companion object {
         const val EXTRA_ID = "id"
         const val EXTRA_FILES = "files"
+        /** A shop's page for the product (shared from the browser): Find my product reads it straight away. */
+        const val EXTRA_LINK = "link"
+    }
+}
+
+/** Marks a view as a heading for screen readers. */
+object ViewCompatHeading {
+    fun set(v: View, label: String) {
+        androidx.core.view.ViewCompat.setAccessibilityHeading(v, true)
+        v.contentDescription = label
     }
 }
 
