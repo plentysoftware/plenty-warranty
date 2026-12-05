@@ -1,0 +1,1 @@
+Starting: Intent { act=android.intent.action.SEND typ=text/plain cmp=org.plentysoftware.warranty.debug/org.plentysoftware.warranty.MainActivity (has extras) }

@@ -1,0 +1,20 @@
+TextView: Add a warranty
+TextView: What is it?
+EditText: Front Load Washing Machines | Buy a Quality Front Load Washer
+TextView: Brand
+TextView: Model
+EditText: Model
+TextView: Serial numbers
+EditText: More than one? Put commas between them
+TextView: Category
+AutoCompleteTextView: Laundry
+TextView: WHEN AND WHERE
+TextView: Bought
+TextView: Dec 5, 2026
+TextView: Bought from
+AutoCompleteTextView: thegoodguys.com.au
+TextView: Price
+EditText: Price
+TextView: Currency
+EditText: USD
+TextView: HOW LONG IT'S COVERED

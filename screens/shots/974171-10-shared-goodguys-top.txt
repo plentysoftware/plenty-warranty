@@ -1,0 +1,20 @@
+TextView: Add a warranty
+TextView: Find my product
+TextView: Paste the shop's page for it and the details fill themselves in. Check them over before you save.
+TextView: The product's web page
+EditText: https://www.thegoodguys.com.au/fisher-and-paykel-10kg-front-load-washer-wh1060sg1
+TextView: Fill in
+TextView: Paste link
+TextView: Filled in the what is it?, category and bought from. The page doesn't say how long it's covered, so that's left as it was.
+TextView: No link? Search the web for it
+TextView: Only a name is needed. Everything else can be filled in now or later.
+TextView: WHAT
+TextView: What is it?
+EditText: Front Load Washing Machines | Buy a Quality Front Load Washer
+TextView: Brand
+TextView: Model
+EditText: Model
+TextView: Serial numbers
+EditText: More than one? Put commas between them
+TextView: Category
+AutoCompleteTextView: Laundry

@@ -1,0 +1,20 @@
+TextView: Add a warranty
+TextView: Find my product
+TextView: Paste the shop's page for it and the details fill themselves in. Check them over before you save.
+TextView: The product's web page
+EditText: https://www.jbhifi.com.au/products/samsung-s800d-s-series-ultra-slim-soundbar-black-2024
+TextView: Fill in
+TextView: Paste link
+TextView: Filled in the what is it?, brand, model, category, bought from, price, how long it's covered and picture. How long it's covered is what the shop's page says: check it against the box or the receipt.
+TextView: No link? Search the web for it
+TextView: Only a name is needed. Everything else can be filled in now or later.
+TextView: WHAT
+TextView: What is it?
+EditText: Samsung S800D S-Series Ultra Slim Soundbar (Black) [2024]
+TextView: Brand
+AutoCompleteTextView: SAMSUNG
+TextView: Model
+EditText: HW-S800D/XY
+TextView: Serial numbers
+EditText: More than one? Put commas between them
+TextView: Category
