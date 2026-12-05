@@ -96,8 +96,9 @@ links = [] if os.environ.get("PLENTY_SCREEN_VARIANT", "normal") != "normal" else
 ]
 for name, url in links:
     adb("shell", "am", "force-stop", pkg)
-    adb("shell", "am", "start", "-a", "android.intent.action.SEND", "-t", "text/plain",
-        "--es", "android.intent.extra.TEXT", f"Look at this {url}", "-n", f"{pkg}/org.plentysoftware.warranty.MainActivity")
+    # one string for adb shell (it joins its words with spaces, so the text is quoted for the phone's shell)
+    said = adb("shell", f"am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT 'Look at this {url}' -n {pkg}/org.plentysoftware.warranty.MainActivity")
+    open(os.path.join(out, f"9{stamp}-shared-{name}-am.txt"), "w").write(said)
     time.sleep(25)
     shot(f"shared-{name}-top")
     scroll(); shot(f"shared-{name}-2")

@@ -46,13 +46,14 @@ Plenty Warranty keeps what you've bought, when, where from and how long it's cov
 
 ## What it does
 
-- **Warranties**: What it is, brand, model and serial numbers, where and when you bought it, the price, and how long it's covered (or for life). Ending soon, covered and ended, at a glance.
+- **Warranties**: What it is, brand, model and serial numbers, where and when you bought it, the price, and how long it's covered (1 year to start with, the usual maker's warranty in Australia, or anything up to life). Ending soon, covered and ended, at a glance.
+- **Find my product**: paste the shop's page for it (or share it from your browser) and the name, brand, model number, category, price, shop, picture and, when the page says, how long it's covered fill themselves in.
 - **Receipts and files**: Take a photo of the receipt or add the PDF from the email, with photos, manuals and other documents. Share a receipt to Plenty Warranty from any app.
 - **Reminders**: 30 and 7 days before a warranty ends, and on the day, or whenever you like. Each warranty can have its own. The household's admins set everyone's starting point.
 - **Claims**: When, the case number, how it's going and what happened, with its documents, and a nudge when one has been open a while.
 - **Stats**: What's covered and what it's worth, what ends in the next 12 months, and by category, shop and whose.
 - **Household sharing**: Keep one to yourself, share it with everyone, or with some people, each able to change it or only see it. Receipts come too.
-- **Moves both ways**: From a Warracker server (with every file), Warracker's spreadsheet or any other, and out as a spreadsheet Warracker reads, a backup, or a list on paper (PDF).
+- **Moves both ways**: From a Warracker server (with every file), Warracker's spreadsheet or any other, and out as a spreadsheet Warracker reads, a backup, or a list on paper (PDF). All of it in **Settings › Your data** (under Backups and moving).
 - **Plenty Connect**: sync and back up with your household's own server, over an encrypted link. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.
 - **Move your data**: back up to a folder you pick, or send it to another phone by QR code over Wi-Fi.
 - **Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any colour from a wheel, corners, spacing, date format, light, dark or true black, text size, contrast and more.
@@ -81,6 +82,71 @@ real thing (SHA-256):
 - F-Droid repo key: `DA:44:D6:58:27:E4:71:D6:0B:62:37:02:1C:0D:F3:62:D2:08:F9:90:46:6E:1C:71:A3:60:FD:CD:46:9E:2A:87`
 
 ## Help
+
+### Plenty Warranty
+
+<details>
+<summary><b>What's the quickest way to add a warranty?</b></summary>
+
+Open the shop's page for it in your browser and share it to Plenty Warranty (or copy the link, tap **+** and **Paste link**). **Find my product** fills in the name, brand, model number, category, price, shop and a picture, and how long it's covered when the page says. Add the serial number and the receipt, check it over and save. No link? Type its name and tap **No link? Search the web for it**.
+
+</details>
+
+<details>
+<summary><b>Find my product didn't fill everything in</b></summary>
+
+It reads what the shop's page says about the product. Some shops say a lot, some very little, and a few only let a web browser in (then it says so). Anything it couldn't find stays empty for you to fill in, and it never writes over something you've typed. How long it's covered comes from the shop's page: check it against the box or the receipt. Only the page you give it (and its picture) is opened, from your phone.
+
+</details>
+
+<details>
+<summary><b>Why does a new warranty start at 1 year?</b></summary>
+
+That's the usual maker's warranty in Australia. Change it for everything new in **Settings › Warranties › Usual warranty**, or for one warranty on its own page.
+
+</details>
+
+<details>
+<summary><b>How do I add a receipt or manual?</b></summary>
+
+On a warranty, tap **+ receipt**, **+ photo** or **+ manual**: take a photo or pick a file (a PDF from an email, say). Or share it from any app to Plenty Warranty and pick which warranty it's for. Every file is on the **Receipts** tab.
+
+</details>
+
+<details>
+<summary><b>When do reminders come?</b></summary>
+
+30 and 7 days before a warranty ends, at 9 in the morning, to start with. Change them in **Settings › Notification settings**, or for one warranty: open it and tap **Reminders**. If you're on a household server, its admins set everyone's starting point, and you can still pick your own.
+
+</details>
+
+<details>
+<summary><b>How do I keep track of a claim?</b></summary>
+
+Open the warranty and tap **Add a claim**: when you made it, the case number, what went wrong, and the emails or documents. Move it along (in progress, approved, resolved) as it goes. Open claims are on the **Claims** tab, and you get a nudge when one's been open a while.
+
+</details>
+
+<details>
+<summary><b>How do I bring my warranties across from Warracker?</b></summary>
+
+**Settings › Your data › From a Warracker server** (Your data is under Backups and moving): type its address and sign in, and every warranty comes across with its files and claims. The password is used once and never kept. A Warracker spreadsheet (or any other) works too: **A spreadsheet (.csv)**.
+
+</details>
+
+<details>
+<summary><b>Where are import and export?</b></summary>
+
+All together in **Settings › Backups and moving › Your data**: Move your data (everything, to a folder or another phone), then bringing warranties in (Warracker, a spreadsheet, a backup) and saving them out (a spreadsheet, a backup, a PDF list).
+
+</details>
+
+<details>
+<summary><b>Does the Australian Consumer Law cover me after the warranty ends?</b></summary>
+
+It can. Under the Australian Consumer Law a product has to last a reasonable time for what it cost, which can be longer than the maker's warranty. Keep the receipt even after the warranty ends. This isn't legal advice: the ACCC's website explains it.
+
+</details>
 
 ### Every Plenty app
 
@@ -290,7 +356,7 @@ And the libraries in every Plenty app (Android Jetpack, Material Components, Gli
 
 ## Privacy
 
-No ads, no account, no analytics, no tracking. Your data stays on your phone, and on your own Plenty Connect server if you join one.
+No ads, no account, no analytics, no tracking. Your data stays on your phone, and on your own Plenty Connect server if you join one. Find my product opens only the shop page you give it (and its picture), from your phone, the way a browser would.
 
 ## Part of Plenty Apps
 

@@ -287,9 +287,12 @@ class WarrantyActivity : WarrantyBaseActivity() {
             w.price?.let { getString(R.string.wr_f_price) + ": " + Money.format(it, w.currency.ifEmpty { prefs.currency }) },
             Words.length(this, w).takeIf { it.isNotEmpty() }?.let { getString(R.string.wr_f_length) + ": " + it },
             w.expires()?.let { getString(R.string.wr_ends_on, Words.date(it)) },
+            w.url.takeIf { it.isNotEmpty() },
         )
         try {
-            startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, w.name).putExtra(Intent.EXTRA_TEXT, lines.joinToString("\n")), w.name))
+            // not back to Plenty Warranty itself (it takes shared links for Find my product)
+            startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, w.name).putExtra(Intent.EXTRA_TEXT, lines.joinToString("\n")), w.name)
+                .putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, arrayOf(android.content.ComponentName(this, MainActivity::class.java))))
         } catch (_: Exception) {
             toast(R.string.wr_no_app)
         }
