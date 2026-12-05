@@ -21,4 +21,3 @@ TextView: + manual
 TextView: + document
 TextView: MORE DETAILS
 TextView: Tags
-EditText: Kitchen, work, gift…

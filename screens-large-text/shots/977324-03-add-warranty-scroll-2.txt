@@ -1,4 +1,10 @@
 TextView: Add a warranty
+TextView: 2 years
+TextView: 3 years
+TextView: 5 years
+TextView: For life
+TextView: Other
+TextView: Until a date
 TextView: None
 TextView: Ends Dec 5, 2027 · Ends in 12 months
 TextView: Kind of warranty
@@ -14,5 +20,3 @@ TextView: Tags
 EditText: Kitchen, work, gift…
 TextView: Web page
 EditText: https://
-TextView: Notes
-EditText: Notes
