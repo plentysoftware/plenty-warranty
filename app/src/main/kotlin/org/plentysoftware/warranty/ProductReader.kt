@@ -33,6 +33,8 @@ object ProductReader {
         val type: String = "",
         val imageUrl: String = "",
         val url: String = "",
+        /** The page describes a product (its product data, or a price): not just a page with a title. */
+        val isProduct: Boolean = false,
     ) {
         val isEmpty get() = name.isEmpty() && brand.isEmpty() && model.isEmpty() && price == null
     }
@@ -126,7 +128,17 @@ object ProductReader {
         }
         val charset = Regex("charset=([\\w-]+)", RegexOption.IGNORE_CASE).find(type)?.groupValues?.get(1)
             ?.let { try { charset(it) } catch (_: Exception) { null } } ?: Charsets.UTF_8
-        return fromHtml(String(bytes, charset), finalUrl)
+        val found = fromHtml(String(bytes, charset), finalUrl)
+        // the shop sent us somewhere else (a product it no longer sells goes to its category page): that page's
+        // title isn't the product's name, so nothing is filled in from it
+        if (!found.isProduct && pathOf(finalUrl) != pathOf(url)) throw Unreadable(context.getString(R.string.wr_find_moved))
+        return found
+    }
+
+    private fun pathOf(u: String): String = try {
+        URL(u).path.trimEnd('/').lowercase()
+    } catch (_: Exception) {
+        u
     }
 
     /** The product's picture, saved as a photo of it (null when there's none, or it isn't a picture). */
@@ -186,6 +198,7 @@ object ProductReader {
         val brand = clean(product?.let { text(it.opt("brand")).ifEmpty { text(it.opt("manufacturer")) } }.orEmpty())
             .ifEmpty { clean(m("product:brand", "og:brand", "brand")) }
             .ifEmpty { clean(micro(html, "brand")) }
+            .let(::brandCase)
         val model = clean(product?.let { text(it.opt("model")).ifEmpty { text(it.opt("mpn")) } }.orEmpty())
             .ifEmpty { clean(m("product:mfr_part_no", "product:model")) }
             .ifEmpty { clean(micro(html, "mpn").ifEmpty { micro(html, "model") }) }
@@ -225,8 +238,15 @@ object ProductReader {
             type = cover?.third.orEmpty(),
             imageUrl = if (image.isEmpty()) "" else resolve(pageUrl, decode(image)),
             url = pageUrl,
+            isProduct = product != null || price != null,
         )
     }
+
+    /** "SAMSUNG" as Samsung (shops often shout a brand), but LG, JBL and HP stay as they are. */
+    fun brandCase(b: String): String =
+        if (b.length > 4 && b.none { it.isLowerCase() } && b.count { it.isLetter() } > 4)
+            b.lowercase().split(' ').joinToString(" ") { w -> w.replaceFirstChar { it.titlecase() } }
+        else b
 
     private fun collect(v: Any?, out: MutableList<JSONObject>, depth: Int) {
         if (depth > 12) return
