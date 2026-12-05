@@ -465,14 +465,14 @@ class EditActivity : WarrantyBaseActivity() {
         val filled = ArrayList<String>()
         var x = w
         fun empty(v: String) = v.isBlank()
-        if (empty(x.name) && f.name.isNotEmpty()) { x = x.copy(name = f.name); filled += getString(R.string.wr_f_name) }
-        if (empty(x.brand) && f.brand.isNotEmpty()) { x = x.copy(brand = f.brand); filled += getString(R.string.wr_f_brand) }
-        if (empty(x.model) && f.model.isNotEmpty()) { x = x.copy(model = f.model); filled += getString(R.string.wr_f_model) }
-        if (empty(x.category) && f.category.isNotEmpty()) { x = x.copy(category = f.category); filled += getString(R.string.wr_f_category) }
-        if (empty(x.vendor) && f.vendor.isNotEmpty()) { x = x.copy(vendor = f.vendor); filled += getString(R.string.wr_f_store) }
+        if (empty(x.name) && f.name.isNotEmpty()) { x = x.copy(name = f.name); filled += getString(R.string.wr_find_w_name) }
+        if (empty(x.brand) && f.brand.isNotEmpty()) { x = x.copy(brand = f.brand); filled += getString(R.string.wr_find_w_brand) }
+        if (empty(x.model) && f.model.isNotEmpty()) { x = x.copy(model = f.model); filled += getString(R.string.wr_find_w_model) }
+        if (empty(x.category) && f.category.isNotEmpty()) { x = x.copy(category = f.category); filled += getString(R.string.wr_find_w_category) }
+        if (empty(x.vendor) && f.vendor.isNotEmpty()) { x = x.copy(vendor = f.vendor); filled += getString(R.string.wr_find_w_shop) }
         if (x.price == null && f.price != null) {
             x = x.copy(price = f.price, currency = f.currency.ifEmpty { x.currency })
-            filled += getString(R.string.wr_f_price)
+            filled += getString(R.string.wr_find_w_price)
         }
         if (!lengthTouched && (f.lifetime || f.months != null)) {
             x = if (f.lifetime) x.copy(lifetime = true, expiresOn = "") else x.copy(lifetime = false, years = f.months!! / 12, months = f.months % 12, days = 0, expiresOn = "")

@@ -205,6 +205,22 @@ class ProductReaderTest {
     }
 
     @Test
+    fun shoutedBrands() {
+        assertEquals("Samsung", ProductReader.brandCase("SAMSUNG"))
+        assertEquals("Fisher & Paykel", ProductReader.brandCase("FISHER & PAYKEL"))
+        assertEquals("LG", ProductReader.brandCase("LG"))
+        assertEquals("JBL", ProductReader.brandCase("JBL"))
+        assertEquals("iRobot", ProductReader.brandCase("iRobot"))
+    }
+
+    @Test
+    fun aCategoryPageIsNotAProduct() {
+        val f = ProductReader.fromHtml("<title>Front Load Washing Machines | Buy a Quality Front Load Washer</title>", "https://www.thegoodguys.com.au/washing-machines")
+        assertFalse(f.isProduct)
+        assertTrue(ProductReader.fromHtml("""<script type="application/ld+json">{"@type":"Product","name":"X"}</script>""").isProduct)
+    }
+
+    @Test
     fun entities() {
         assertEquals("Fisher & Paykel – 9kg ’n’ more", ProductReader.decode("Fisher &amp; Paykel &#8211; 9kg &rsquo;n&#x2019; more"))
     }

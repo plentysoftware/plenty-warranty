@@ -441,6 +441,13 @@
     <string name="wr_find_local">The page\'s picture is on your own network, so it wasn\'t fetched.</string>
     <string name="wr_only_name">Only a name is needed. Everything else can be filled in now or later.</string>
     <string name="wr_and">and</string>
+    <string name="wr_find_moved">That link took the app to a different page (the shop may not sell it any more), so nothing was filled in from it.</string>
+    <string name="wr_find_w_name">name</string>
+    <string name="wr_find_w_brand">brand</string>
+    <string name="wr_find_w_model">model</string>
+    <string name="wr_find_w_category">category</string>
+    <string name="wr_find_w_shop">shop</string>
+    <string name="wr_find_w_price">price</string>
     <string name="wr_ideas">Ideas</string>
     <string name="wr_every_library">Every library, with its licence</string>
     <string name="wr_find_nothing_shared">There\'s no web link in what was shared</string>

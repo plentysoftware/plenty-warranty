@@ -91,7 +91,9 @@ start()
 # 2. links shared from the browser, the way Chrome shares a page (real shops' pages: on the normal phone only)
 links = [] if os.environ.get("PLENTY_SCREEN_VARIANT", "normal") != "normal" else [
     ("jbhifi", "https://www.jbhifi.com.au/products/samsung-s800d-s-series-ultra-slim-soundbar-black-2024"),
-    ("goodguys", "https://www.thegoodguys.com.au/fisher-and-paykel-10kg-front-load-washer-wh1060sg1"),
+    ("goodguys", "https://www.thegoodguys.com.au/fisher-and-paykel-10kg-front-load-washer-wh1060p4"),
+    # a product the shop no longer sells: it goes to the category page, so nothing should be filled in
+    ("goodguys-gone", "https://www.thegoodguys.com.au/fisher-and-paykel-10kg-front-load-washer-wh1060sg1"),
     ("bunnings", "https://www.bunnings.com.au/ryobi-18v-one-hp-brushless-compact-drill-driver-2ah-kit_p1181046"),
 ]
 for name, url in links:
