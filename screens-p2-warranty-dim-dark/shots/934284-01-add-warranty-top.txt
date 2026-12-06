@@ -14,5 +14,5 @@ TextView: Brand
 TextView: Model
 EditText: Model
 TextView: Serial numbers
-EditText: More than one? Put commas between them
+EditText: Commas between more than one
 TextView: Category
