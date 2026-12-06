@@ -2,8 +2,6 @@
 <resources>
     <string name="app_home_name">Warranty</string>
     <string name="app_launcher_name">Plenty Warranty</string>
-    <string name="wr_about">About Plenty Warranty</string>
-    <string name="wr_about_desc">Version, licence, source code and thanks</string>
     <string name="wr_acl_note">In Australia, the Australian Consumer Law can cover a fault for longer than the maker\'s warranty. Keep the receipt even after the warranty ends.</string>
     <string name="wr_add_bought_date">Add the date it was bought to work out when it ends</string>
     <string name="wr_add_claim">Add a claim</string>
@@ -15,8 +13,6 @@
     <string name="wr_add_x">+ %1$s</string>
     <string name="wr_added_on">Added %1$s</string>
     <string name="wr_added_to_warranty">Added to the warranty</string>
-    <string name="wr_android_notifications">Android\'s notification settings</string>
-    <string name="wr_android_notifications_info">Sounds, vibration and showing on the lock screen, for each kind of reminder.</string>
     <string name="wr_archive">Archive</string>
     <string name="wr_archive_info">Out of the list and its reminders (gone, sold, thrown out), kept with its receipts</string>
     <string name="wr_archived">Archived</string>
@@ -57,7 +53,6 @@
     <string name="wr_copy_info">Another one the same (bought two), without its serial numbers, files or claims</string>
     <string name="wr_cover">How long it\'s covered</string>
     <string name="wr_covered_for_life">Covered for life</string>
-    <string name="wr_credits">Plenty Warranty does what Warracker does (by sassanix, AGPL-3.0), written again for Plenty Apps: none of Warracker\'s code is in it. Find my product reads the schema.org Product details shops put in their pages. It\'s built on Fossify Commons (GPL-3.0) and the Plenty Apps shared code. Thank you to everyone who works on them.</string>
     <string name="wr_delete">Delete</string>
     <string name="wr_delete_claim">Delete this claim</string>
     <string name="wr_delete_claim_q">Delete this claim?</string>
@@ -77,7 +72,7 @@
     <string name="wr_ends_on">Ends %1$s</string>
     <string name="wr_ends_on_check">It ends on %1$s. If anything\'s wrong with it, now\'s the time to claim.</string>
     <string name="wr_ends_today">Ends today</string>
-    <string name="wr_everything_note">Settings › Your data saves everything as one file too, with your settings, to move to another phone.</string>
+    <string name="wr_everything_note">Choose what to export, at the top of this page, saves everything as one file too, with your settings, to move to another phone.</string>
     <string name="wr_f_bought">Bought</string>
     <string name="wr_f_brand">Brand</string>
     <string name="wr_f_category">Category</string>
@@ -109,7 +104,7 @@
     <string name="wr_f_url">Web page</string>
     <string name="wr_f_years">Years</string>
     <string name="wr_file_missing">That file isn\'t on this phone</string>
-    <string name="wr_file_not_here_yet">That file is still coming from the server. Try again in a moment.</string>
+    <string name="wr_file_not_here_yet">That file is still on its way to this phone. Try again in a moment.</string>
     <string name="wr_file_too_big">That file is too big (50 MB at most)</string>
     <string name="wr_file_unreadable">That file couldn\'t be read</string>
     <string name="wr_files">Receipts and files</string>
@@ -129,10 +124,8 @@
     <string name="wr_household_place_info">Where everyone\'s new warranties go, unless they pick otherwise</string>
     <string name="wr_household_saved">Saved for the household</string>
     <string name="wr_household_saving">Saving for the household…</string>
-    <string name="wr_import_desc">Bring warranties in from Warracker or a spreadsheet, or save them out</string>
     <string name="wr_import_not_backup">That isn\'t a Plenty Warranty backup</string>
     <string name="wr_import_not_sheet">That spreadsheet doesn\'t look like a list of warranties (it needs a column of names, like ProductName or Item)</string>
-    <string name="wr_import_summary">Warracker, spreadsheets, backups, PDF</string>
     <string name="wr_import_title">Import and export</string>
     <string name="wr_importing">Bringing them in…</string>
     <string name="wr_is_archived">Archived: not in the list or its reminders.</string>
@@ -145,7 +138,6 @@
     <string name="wr_length_custom">Other</string>
     <string name="wr_length_date">Until a date</string>
     <string name="wr_length_none">None</string>
-    <string name="wr_licence">Licence</string>
     <string name="wr_lifetime">For life</string>
     <string name="wr_more">More</string>
     <string name="wr_more_details">More details</string>
@@ -181,9 +173,8 @@
     <string name="wr_no_receipts_text">Take a photo of a receipt, or add a PDF from an email, and put it with its warranty.</string>
     <string name="wr_nothing_here">Nothing here</string>
     <string name="wr_nothing_here_text">Nothing matches. Try another chip, or other words.</string>
-    <string name="wr_notification_settings">Notification settings</string>
     <string name="wr_notify_desc">When Plenty Warranty reminds you, and about what</string>
-    <string name="wr_on_server">On the server</string>
+    <string name="wr_on_server">Not on this phone yet</string>
     <string name="wr_on_this_phone">On this phone</string>
     <string name="wr_open">Open</string>
     <string name="wr_paperless_soon">Paperless-ngx: keeping receipts and manuals in your Paperless-ngx is coming in a later version. For now, files are kept in Plenty Warranty (and on Plenty Connect, if you use it).</string>
@@ -198,24 +189,18 @@
     <string name="wr_phone_only">This phone only</string>
     <string name="wr_pick_date">Pick a date</string>
     <string name="wr_privacy">Your warranties, receipts and claims are kept on this phone, and on your own Plenty Connect server if you join one. Nothing goes anywhere else: no account, no ads, no tracking. Find my product opens only the shop page you give it (and its picture), from this phone, the way a browser would. Warracker sign-in passwords are used once and never kept.</string>
-    <string name="wr_privacy_policy">Privacy policy</string>
     <string name="wr_privacy_title">Your receipts stay yours</string>
     <string name="wr_remind_lifetime">Covered for life: no reminders</string>
     <string name="wr_remind_none">No reminders</string>
     <string name="wr_remind_on_day">on the day</string>
     <string name="wr_remind_this">Reminders for this one</string>
-    <string name="wr_remind_this_info">Instead of the usual ones in Notification settings.</string>
+    <string name="wr_remind_this_info">Instead of the usual ones in Settings › Notifications.</string>
     <string name="wr_remind_usual">The usual</string>
     <string name="wr_reminders">Reminders</string>
     <string name="wr_remove_file">Remove</string>
-    <string name="wr_s_currency">Currency</string>
-    <string name="wr_s_currency_bad">Use a three-letter code, like AUD or USD</string>
-    <string name="wr_s_currency_info">For prices, unless a warranty says otherwise.</string>
-    <string name="wr_s_day_first">Dates are day first</string>
-    <string name="wr_s_day_first_info">How dates in imported spreadsheets are read: 01/03/2026 is 1 March (on) or 3 January (off).</string>
     <string name="wr_s_length">Usual warranty</string>
     <string name="wr_s_length_info">What a new warranty starts with. Change it on each one as you add it.</string>
-    <string name="wr_s_list">The list</string>
+    <string name="wr_s_list">Warranty list</string>
     <string name="wr_s_new">New warranties</string>
     <string name="wr_s_place">New warranties go</string>
     <string name="wr_s_place_info">Change it for any one as you add it, under Where it\'s kept.</string>
@@ -223,8 +208,6 @@
     <string name="wr_s_soon">\"Ending soon\" means</string>
     <string name="wr_s_soon_info">How close to its end a warranty moves to Ending soon.</string>
     <string name="wr_s_sort">Order</string>
-    <string name="wr_s_warranties">Warranties</string>
-    <string name="wr_s_warranties_desc">New warranties, the list and dates</string>
     <string name="wr_save">Save</string>
     <string name="wr_saved_file">Saved</string>
     <string name="wr_search">Search warranties</string>
@@ -233,14 +216,12 @@
     <string name="wr_section_household">For everyone (admins)</string>
     <string name="wr_section_reminders">Reminders</string>
     <string name="wr_section_save_out">Save out</string>
-    <string name="wr_section_thanks">Thanks</string>
-    <string name="wr_selected">selected</string>
     <string name="wr_settings">Settings</string>
     <string name="wr_settings_desc">Warranties, reminders, your data and sync</string>
     <string name="wr_share">Share</string>
     <string name="wr_share_details">Send its details</string>
     <string name="wr_share_details_info">As words, for an email to the shop or the maker</string>
-    <string name="wr_share_family">Share in the household</string>
+    <string name="wr_share_family">Share on Plenty Connect</string>
     <string name="wr_share_files">Send its files</string>
     <string name="wr_shared">Shared</string>
     <string name="wr_someone">Someone</string>
@@ -249,7 +230,6 @@
     <string name="wr_sort_ends">Ending soonest first</string>
     <string name="wr_sort_name">A to Z</string>
     <string name="wr_sort_price">Dearest first</string>
-    <string name="wr_source_code">Source code</string>
     <string name="wr_stat_by_category">By category</string>
     <string name="wr_stat_by_store">By shop</string>
     <string name="wr_stat_by_whose">Whose</string>
@@ -287,7 +267,6 @@
     <string name="wr_untitled">Untitled</string>
     <string name="wr_use_as_picture">Use as its picture</string>
     <string name="wr_using_household">These are the household\'s settings, set by its admins. Change any of them to use your own.</string>
-    <string name="wr_version">Version</string>
     <string name="wr_view_only">view only</string>
     <string name="wr_warracker_fill">Fill in the address, your name and your password</string>
     <string name="wr_warracker_go">Bring them across</string>
@@ -448,8 +427,41 @@
     <string name="wr_find_w_category">category</string>
     <string name="wr_find_w_shop">shop</string>
     <string name="wr_find_w_price">price</string>
-    <string name="wr_ideas">Ideas</string>
     <string name="wr_every_library">Every library, with its licence</string>
     <string name="wr_find_nothing_shared">There\'s no web link in what was shared</string>
     <string name="wr_add_from_link">Add a warranty from this page</string>
+    <!-- 0.20.0 -->
+    <string name="wr_perm_camera_why">To take a photo of a receipt, the thing itself or its serial number label. Only when you tap Take a photo.</string>
+    <string name="wr_perm_notifications_why">To remind you before a warranty ends, and about claims that have been open a while.</string>
+    <string name="wr_sync_full">Your Plenty Connect server is full, so some warranties couldn\'t be saved there. They\'re kept on this phone and go up once there\'s room.</string>
+    <string name="wr_sync_too_big">A warranty is too big for your Plenty Connect server. It\'s kept on this phone.</string>
+    <string name="wr_sync_private_only">Your Plenty Connect server only lets this be kept private, so it wasn\'t shared.</string>
+    <string name="wr_sync_refused">Your Plenty Connect server didn\'t take some warranties. They\'re kept on this phone and are tried again next time.</string>
+    <string name="wr_section_leaves">What leaves this phone</string>
+    <string name="wr_credit_warracker">Warracker, by sassanix: the ideas (none of its code)</string>
+    <string name="wr_credit_schema">schema.org Product (CC BY-SA 3.0), for Find my product</string>
+    <string name="wr_s_new_desc">How long a new warranty lasts to start with, and where it goes</string>
+    <string name="wr_s_list_desc">The order of your warranties, and when one is ending soon</string>
+    <string name="wr_s_length_household">The household\'s (%1$s)</string>
+    <string name="wr_household_new_note">You\'re an admin: these are where everyone\'s new warranties start, until they pick their own.</string>
+    <string name="wr_household_length_info">How long everyone\'s new warranties last to start with. Anyone can still change it on each one.</string>
+    <string name="wr_share_with">Share</string>
+    <string name="wr_share_family_info">With the household or some people, each able to change it or only see it</string>
+    <string name="wr_send_nearby">Send to a phone nearby</string>
+    <string name="wr_send_nearby_info">A QR code their Plenty Warranty reads, with its receipts and claims. Nothing goes through a server.</string>
+    <string name="wr_share_files_info">Its receipts, photos and manuals, to any app</string>
+    <string name="wr_send_without_files">Its files are too big to send this way, so it goes without them. Send its files on their own.</string>
+    <string name="wr_preparing">Getting it ready…</string>
+    <string name="wr_add_to_calendar">Add to calendar</string>
+    <string name="wr_add_to_calendar_info">The day it ends, with a reminder before it</string>
+    <string name="wr_cal_title">Warranty ends: %1$s</string>
+    <string name="wr_cal_note">From Plenty Warranty. If anything\'s wrong with it, claim before this day.</string>
+    <plurals name="wr_cal_added">
+        <item quantity="one">Added to your calendar, with a reminder %d day before</item>
+        <item quantity="other">Added to your calendar, with a reminder %d days before</item>
+    </plurals>
+    <string name="wr_find_local_page">That link leads to an address on your own network, so the app didn\'t follow it. Type that address yourself if you meant it.</string>
+    <string name="wr_export_unlocked_title">This file won\'t be locked</string>
+    <string name="wr_export_unlocked_text">You have a backup password, but this file isn\'t locked with it: anyone with the file can read the warranties in it. For a locked file, use Choose what to export at the top of this page.</string>
+    <string name="wr_export_anyway">Save it anyway</string>
 </resources>

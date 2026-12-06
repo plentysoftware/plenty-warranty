@@ -33,6 +33,40 @@ object WarrantyData : PlentyDataSource {
     override fun import(context: Context, bytes: ByteArray, name: String?): String = Importer.any(context, bytes.inputStream(), name)
 
     override fun importFile(context: Context, file: File, name: String?): String = file.inputStream().use { Importer.any(context, it, name) }
+
+    /** What starts a warranty sent with Send to a phone nearby (the rest is a Plenty Warranty backup, in base64). */
+    const val SEND_PREFIX = "PLENTYWARRANTY1:"
+
+    /** The most a warranty sent to a phone nearby carries with its files (more than this: sent without its files). */
+    const val SEND_MAX = 40L * 1024 * 1024
+
+    /**
+     * One warranty for Send to a phone nearby: it and its claims, with its receipts and other files when they fit
+     * ([SEND_MAX]), as a Plenty Warranty backup. Who it's shared with on your server doesn't go. Returns the text and
+     * whether its files went too.
+     */
+    fun sendText(context: Context, w: Warranty): Pair<String, Boolean> {
+        val store = WarrantyStore.get(context)
+        val clean = w.copy(share = "private", phoneOnly = false, remote = "", rev = 0, dirty = false, owner = "", ownerId = "", viewOnly = false)
+        val size = (w.files + w.claims.flatMap { it.files }).sumOf { store.fileOf(it)?.length() ?: 0L }
+        val withFiles = size <= SEND_MAX
+        val out = java.io.ByteArrayOutputStream()
+        Backup.write(out, listOf(clean)) { a -> if (withFiles) store.fileOf(a)?.inputStream() else null }
+        return SEND_PREFIX + android.util.Base64.encodeToString(out.toByteArray(), android.util.Base64.NO_WRAP) to withFiles
+    }
+
+    /** A warranty sent from another phone (scanned on Move to a new phone > Receive): added as a new one of yours. */
+    override fun importText(context: Context, text: String): String? {
+        val t = text.trim()
+        if (!t.startsWith(SEND_PREFIX)) return null
+        val bytes = try {
+            android.util.Base64.decode(t.removePrefix(SEND_PREFIX), android.util.Base64.NO_WRAP)
+        } catch (_: Exception) {
+            return null
+        }
+        if (bytes.size > org.plentysoftware.share.PlentyFiles.MAX_BYTES) return null
+        return Importer.backup(context, bytes.inputStream())
+    }
 }
 
 object Importer {

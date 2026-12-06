@@ -17,7 +17,10 @@ import org.plentysoftware.share.ShareSheet
 import org.plentysoftware.theme.PlentyTheme
 import org.plentysoftware.ui.PlentyChoice
 import org.plentysoftware.ui.PlentyDialogs
+import org.plentysoftware.ui.PlentyListItem
+import org.plentysoftware.ui.PlentyMenu
 import org.plentysoftware.ui.PlentyTopBar
+import org.plentysoftware.ui.list
 import org.plentysoftware.ui.PlentyUi
 import org.plentysoftware.ui.choose
 
@@ -76,8 +79,8 @@ class WarrantyActivity : WarrantyBaseActivity() {
         topBar.setSubtitle(Bits.whose(this, w))
         topBar.clearActions()
         if (!w.viewOnly) topBar.addAction(org.fossify.commons.R.drawable.ic_edit_vector, getString(R.string.wr_edit)) { edit(w) }
-        if (w.isMine && Connect.client(this).isJoined) topBar.addAction(org.fossify.commons.R.drawable.ic_people_vector, getString(R.string.wr_share_family)) { share(w) }
-        topBar.addAction(org.fossify.commons.R.drawable.ic_three_dots_vector, getString(R.string.wr_more)) { more(w) }
+        topBar.addAction(org.fossify.commons.R.drawable.ic_share_vector, getString(R.string.wr_share_with)) { shareMenu(w) }
+        topBar.addAction(org.fossify.commons.R.drawable.ic_three_dots_vector, getString(R.string.wr_more)) { anchor -> more(w, anchor) }
 
         val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         val status = w.status(soonDays = prefs.soonDays)
@@ -251,12 +254,14 @@ class WarrantyActivity : WarrantyBaseActivity() {
         PlentyDialogs.choose(this, getString(R.string.wr_remind_this), getString(R.string.wr_remind_this_info), choices)
     }
 
-    private fun more(w: Warranty) {
-        val choices = ArrayList<PlentyChoice>()
-        if (!w.viewOnly) choices.add(PlentyChoice(getString(if (w.archived) R.string.wr_unarchive else R.string.wr_archive), getString(if (w.archived) R.string.wr_unarchive_info else R.string.wr_archive_info)) {
+    /** The ⋮ menu: archive, add to calendar, make a copy, delete. */
+    private fun more(w: Warranty, anchor: View) {
+        val items = ArrayList<PlentyListItem>()
+        if (!w.viewOnly) items.add(PlentyListItem(getString(if (w.archived) R.string.wr_unarchive else R.string.wr_archive), getString(if (w.archived) R.string.wr_unarchive_info else R.string.wr_archive_info)) {
             store.get(id)?.let { store.save(it.copy(archived = !it.archived)) }
         })
-        choices.add(PlentyChoice(getString(R.string.wr_copy), getString(R.string.wr_copy_info)) {
+        w.expires()?.let { end -> items.add(PlentyListItem(getString(R.string.wr_add_to_calendar), getString(R.string.wr_add_to_calendar_info)) { WarrantyCalendar.add(this, w, end, prefs) }) }
+        items.add(PlentyListItem(getString(R.string.wr_copy), getString(R.string.wr_copy_info)) {
             val copy = w.copy(id = newId(), name = w.name, serials = emptyList(), files = emptyList(), claims = emptyList(), cover = "", remote = "", rev = 0, dirty = false,
                 owner = "", ownerId = "", viewOnly = false, share = if (w.isMine) w.share else "private", phoneOnly = w.phoneOnly && w.isMine,
                 created = System.currentTimeMillis())
@@ -264,20 +269,56 @@ class WarrantyActivity : WarrantyBaseActivity() {
             WarrantySync.soon(this)
             startActivity(Intent(this, EditActivity::class.java).putExtra(EditActivity.EXTRA_ID, copy.id))
         })
-        choices.add(PlentyChoice(getString(R.string.wr_share_details), getString(R.string.wr_share_details_info)) { shareText(w) })
-        if (w.files.isNotEmpty()) choices.add(PlentyChoice(getString(R.string.wr_share_files)) { shareFiles(w.files, w.name) })
-        if (w.isMine || !w.viewOnly) choices.add(PlentyChoice(getString(R.string.wr_delete), getString(if (w.isMine) R.string.wr_delete_info else R.string.wr_delete_theirs_info), danger = true) {
+        if (w.isMine || !w.viewOnly) items.add(PlentyListItem(getString(R.string.wr_delete), getString(if (w.isMine) R.string.wr_delete_info else R.string.wr_delete_theirs_info), danger = true) {
             PlentyDialogs.show(this, getString(R.string.wr_delete_q, w.name), getString(R.string.wr_delete_q_info), getString(R.string.wr_delete), {
                 store.delete(w.id)
                 org.plentysoftware.bin.PlentyBin.tellOnce(this)
                 finish()
             }, getString(org.fossify.commons.R.string.cancel))
         })
-        PlentyDialogs.choose(this, w.name, null, choices)
+        if (PlentyMenu.show(anchor, items) == null) PlentyDialogs.list(this, w.name, null, items)
+    }
+
+    /**
+     * Share with someone: on Plenty Connect (with the household or some people, each able to change it or only see
+     * it), to a phone nearby (a QR code their Plenty Warranty reads, over Wi-Fi when it's big), or as words or files
+     * to any app.
+     */
+    private fun shareMenu(w: Warranty) {
+        val choices = ArrayList<PlentyChoice>()
+        if (w.isMine && Connect.client(this).isJoined) choices.add(PlentyChoice(getString(R.string.wr_share_family), getString(R.string.wr_share_family_info)) { share(w) })
+        choices.add(PlentyChoice(getString(R.string.wr_send_nearby), getString(R.string.wr_send_nearby_info)) { sendOnce(w) })
+        choices.add(PlentyChoice(getString(R.string.wr_share_details), getString(R.string.wr_share_details_info)) { shareText(w) })
+        if (w.files.isNotEmpty()) choices.add(PlentyChoice(getString(R.string.wr_share_files), getString(R.string.wr_share_files_info)) { shareFiles(w.files, w.name) })
+        PlentyDialogs.choose(this, getString(R.string.wr_share_with), w.name, choices)
+    }
+
+    /** Send to a phone nearby: the warranty with its claims and files, for their Plenty Warranty (nothing goes through a server). */
+    private fun sendOnce(w: Warranty) {
+        toast(R.string.wr_preparing)
+        background({ WarrantyData.sendText(this, w) }) { made, problem ->
+            if (made == null) {
+                toast(problem ?: getString(R.string.wr_went_wrong))
+                return@background
+            }
+            if (!made.second) toast(R.string.wr_send_without_files)
+            org.plentysoftware.share.SendOnce(this, w.name.ifEmpty { getString(R.string.wr_untitled) }, made.first, shareText = detailsText(w))
+        }
     }
 
     /** Its details as words, for an email to the shop or the maker. */
     private fun shareText(w: Warranty) {
+        val text = detailsText(w)
+        try {
+            // not back to Plenty Warranty itself (it takes shared links for Find my product)
+            startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, w.name).putExtra(Intent.EXTRA_TEXT, text), w.name)
+                .putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, arrayOf(android.content.ComponentName(this, MainActivity::class.java))))
+        } catch (_: Exception) {
+            toast(R.string.wr_no_app)
+        }
+    }
+
+    private fun detailsText(w: Warranty): String {
         val lines = listOfNotNull(
             w.name,
             listOf(w.brand, w.model).filter { it.isNotEmpty() }.joinToString(" ").ifEmpty { null },
@@ -289,13 +330,7 @@ class WarrantyActivity : WarrantyBaseActivity() {
             w.expires()?.let { getString(R.string.wr_ends_on, Words.date(it)) },
             w.url.takeIf { it.isNotEmpty() },
         )
-        try {
-            // not back to Plenty Warranty itself (it takes shared links for Find my product)
-            startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, w.name).putExtra(Intent.EXTRA_TEXT, lines.joinToString("\n")), w.name)
-                .putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, arrayOf(android.content.ComponentName(this, MainActivity::class.java))))
-        } catch (_: Exception) {
-            toast(R.string.wr_no_app)
-        }
+        return lines.joinToString("\n")
     }
 
     companion object {

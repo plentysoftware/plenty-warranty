@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/plentysoftware/plenty-warranty/releases"><img alt="Testing version" src="https://img.shields.io/github/v/release/plentysoftware/plenty-warranty?include_prereleases&label=testing&color=ffcd00"></a>
+  <a href="https://github.com/plentysoftware/plenty-warranty/releases"><img alt="Beta version" src="https://img.shields.io/github/v/release/plentysoftware/plenty-warranty?include_prereleases&label=beta&color=ffcd00"></a>
   <img alt="Android 8.0 or newer" src="https://img.shields.io/badge/Android-8.0%2B-0B6E4F">
   <img alt="Licence: GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-0F1F3A">
   <img alt="No account, no ads, no tracking" src="https://img.shields.io/badge/no%20account%20·%20no%20ads%20·%20no%20tracking-grey">
@@ -42,7 +42,7 @@
 
 Plenty Warranty keeps what you've bought, when, where from and how long it's covered, with the receipt, a photo and the manual, and reminds you before each warranty ends. Share them with the household through Plenty Connect, keep track of claims, and bring everything across from Warracker.
 
-> **Testing.** Plenty Warranty is in testing (versions 0.x; the badge above shows the newest). It works, but expect rough edges, and back up anything important. Releases marked "(testing)" may not have been tried on a phone yet.
+> **Beta.** Plenty Warranty is in beta (versions 0.x; the badge above shows the newest). It works, but expect rough edges, and back up anything important. Releases marked "(beta)" may not have been tried on a phone yet.
 
 ## What it does
 
@@ -53,7 +53,10 @@ Plenty Warranty keeps what you've bought, when, where from and how long it's cov
 - **Claims**: When, the case number, how it's going and what happened, with its documents, and a nudge when one has been open a while.
 - **Stats**: What's covered and what it's worth, what ends in the next 12 months, and by category, shop and whose.
 - **Household sharing**: Keep one to yourself, share it with everyone, or with some people, each able to change it or only see it. Receipts come too.
-- **Moves both ways**: From a Warracker server (with every file), Warracker's spreadsheet or any other, and out as a spreadsheet Warracker reads, a backup, or a list on paper (PDF). All of it in **Settings › Your data** (under Backups and moving).
+- **Moves both ways**: From a Warracker server (with every file), Warracker's spreadsheet or any other, and out as a spreadsheet Warracker reads, a backup, or a list on paper (PDF). All of it in **Settings › Your data**.
+- **Add to calendar**: the day a warranty ends. With Plenty Connect it goes straight onto your own calendar on your server, with a reminder before it; without it, into any calendar app on your phone.
+- **Share with someone**: on Plenty Connect with the household or some people, or send a warranty with its receipts and claims to a phone nearby with a QR code (straight from phone to phone), or its details and files through any app.
+- **Sync with your other phone**: no server needed. Pair two phones once with a QR code and your warranties, claims and every receipt stay in step over your Wi-Fi, encrypted, or through a folder you pick (Settings › Plenty Connect › Other ways to sync). Ones kept on "This phone only" stay out of it.
 - **Plenty Connect**: sync and back up with your household's own server, over an encrypted link. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.
 - **Move your data**: back up to a folder you pick, or send it to another phone by QR code over Wi-Fi.
 - **Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any colour from a wheel, corners, spacing, date format, light, dark or true black, text size, contrast and more.
@@ -102,7 +105,7 @@ It reads what the shop's page says about the product. Some shops say a lot, some
 <details>
 <summary><b>Why does a new warranty start at 1 year?</b></summary>
 
-That's the usual maker's warranty in Australia. Change it for everything new in **Settings › Warranties › Usual warranty**, or for one warranty on its own page.
+That's the usual maker's warranty in Australia. Change it for everything new in **Settings › New warranties › Usual warranty**, or for one warranty on its own page. On a household server, an admin can set everyone's starting length (Settings › New warranties, or the server's web page); you can still pick your own.
 
 </details>
 
@@ -116,7 +119,7 @@ On a warranty, tap **+ receipt**, **+ photo** or **+ manual**: take a photo or p
 <details>
 <summary><b>When do reminders come?</b></summary>
 
-30 and 7 days before a warranty ends, at 9 in the morning, to start with. Change them in **Settings › Notification settings**, or for one warranty: open it and tap **Reminders**. If you're on a household server, its admins set everyone's starting point, and you can still pick your own.
+30 and 7 days before a warranty ends, at 9 in the morning, to start with. Change them in **Settings › Notifications**, or for one warranty: open it and tap **Reminders**. If you're on a household server, its admins set everyone's starting point, and you can still pick your own.
 
 </details>
 
@@ -130,14 +133,14 @@ Open the warranty and tap **Add a claim**: when you made it, the case number, wh
 <details>
 <summary><b>How do I bring my warranties across from Warracker?</b></summary>
 
-**Settings › Your data › From a Warracker server** (Your data is under Backups and moving): type its address and sign in, and every warranty comes across with its files and claims. The password is used once and never kept. A Warracker spreadsheet (or any other) works too: **A spreadsheet (.csv)**.
+**Settings › Your data › From a Warracker server**: type its address and sign in, and every warranty comes across with its files and claims. The password is used once and never kept. A Warracker spreadsheet (or any other) works too: **A spreadsheet (.csv)**.
 
 </details>
 
 <details>
 <summary><b>Where are import and export?</b></summary>
 
-All together in **Settings › Backups and moving › Your data**: Move your data (everything, to a folder or another phone), then bringing warranties in (Warracker, a spreadsheet, a backup) and saving them out (a spreadsheet, a backup, a PDF list).
+All together in **Settings › Your data**: Choose what to export and import, Move to a new phone, then bringing warranties in (Warracker, a spreadsheet, a backup) and saving them out (a spreadsheet, a backup, a PDF list).
 
 </details>
 
@@ -183,9 +186,9 @@ If you installed from the [Plenty F-Droid repo](https://apps.plentysoftware.org/
 </details>
 
 <details>
-<summary><b>Why is it called "testing"?</b></summary>
+<summary><b>Why is it called "beta"?</b></summary>
 
-Versions starting with 0 (like 0.9.0) are testing releases: they work, and people use them every day, but expect the odd rough edge and keep a backup of anything important. Version 1.0 means the app is finished and checked on real phones.
+Versions starting with 0 (like 0.20.0) are beta releases: they work, and people use them every day, but expect the odd rough edge and keep a backup of anything important. Version 1.0 means the app is finished and checked on real phones.
 
 </details>
 
@@ -215,7 +218,7 @@ On your phone. It only leaves when you send it: to your own Plenty Connect serve
 <details>
 <summary><b>How do I back up?</b></summary>
 
-Open **Settings › Backups and moving**. **Export everything** saves one file with all your data, settings and look, locked with a password if you like: keep it somewhere safe, like a USB stick or a cloud folder. Some apps (Notes, To Do and others) also make automatic backups to a folder you pick. With Plenty Connect, your things are on your server too, and the server backs itself up every night.
+Open **Settings › Your data**. **Choose what to export** saves one file with all your data, settings and look (or just the parts you tick), locked with a password if you like: keep it somewhere safe, like a USB stick or a cloud folder. Some apps (Notes, To Do and others) also make automatic backups to a folder you pick. With Plenty Connect, your things are on your server too, and the server backs itself up every night.
 
 </details>
 
@@ -224,7 +227,7 @@ Open **Settings › Backups and moving**. **Export everything** saves one file w
 
 **With Plenty Connect:** install the apps on the new phone and join (scan the QR code in the Plenty Connect app and tap **Join all my apps**, or answer **Use Plenty Connect?** when an app starts for the first time). Everything of yours comes straight down.
 
-**Without a server:** on the old phone, open **Settings › Backups and moving › Move your data › Send to a phone nearby**. On the new phone, open the same app, then **Move your data › Scan another phone's code**. Both phones need the same Wi-Fi (or one phone's hotspot). It's encrypted and goes straight from phone to phone. Or save a file on the old phone and bring it in on the new one.
+**Without a server:** on the old phone, open **Settings › Your data › Move to a new phone › Send to a phone nearby**. On the new phone, open the same app, then **Move to a new phone › Scan another phone's code**. Both phones need the same Wi-Fi (or one phone's hotspot). It's encrypted and goes straight from phone to phone. Or save a file on the old phone and bring it in on the new one.
 
 </details>
 
@@ -305,14 +308,14 @@ Open **Settings › Privacy and security › App lock** and choose fingerprint o
 <details>
 <summary><b>Every app's settings are in the same order</b></summary>
 
-On purpose: **Search settings**, then the app's own settings, **Make it yours** (colours, dark mode, text size), **Notifications**, **Plenty Connect**, **Backups and moving**, **Privacy and security**, and **Help and About**.
+On purpose: **Plenty Connect** (and **Other ways to sync**), **Your data**, **Backups** and **Recycle bin**, then the app's own settings, **Notifications**, **Permissions**, **Make it yours** (widgets too), **Accessibility**, **Language and region**, **Format**, **Privacy and security**, and **Help**, **Send feedback** and **About**.
 
 </details>
 
 <details>
 <summary><b>Can I copy my look and settings to another app or phone?</b></summary>
 
-Yes: **Settings › Backups and moving › Save my settings to a file**, then bring the file in on the other phone. It holds settings only (colours, layout, accessibility), never your data or anything secret. **Reset settings** puts every setting back without touching your data or app lock.
+Yes: **Settings › Your data › Choose what to export**, tick only **Settings**, then bring the file in on the other phone with **Choose what to import**. It holds settings only (colours, layout, accessibility), never your data or anything secret. **Reset all settings** (Your data › On this phone) puts every setting back without touching your data or app lock.
 
 </details>
 
@@ -328,7 +331,7 @@ Some phones close apps in the background to save battery. In the app's settings,
 <details>
 <summary><b>The app closed unexpectedly</b></summary>
 
-Sorry about that. The next time you open it, it says so and offers **Copy details**. Those details stay on your phone: nothing is sent anywhere. Paste them into a GitHub issue (or **Settings › Help and About › Send feedback**) and we'll fix it.
+Sorry about that. The next time you open it, it says so and offers **Copy details**. Those details stay on your phone: nothing is sent anywhere. Paste them into a GitHub issue (or **Settings › Send feedback**) and we'll fix it.
 
 </details>
 
@@ -356,7 +359,7 @@ And the libraries in every Plenty app (Android Jetpack, Material Components, Gli
 
 ## Privacy
 
-No ads, no account, no analytics, no tracking. Your data stays on your phone, and on your own Plenty Connect server if you join one. Find my product opens only the shop page you give it (and its picture), from your phone, the way a browser would.
+No ads, no account, no analytics, no tracking. Your data stays on your phone, and on your own Plenty Connect server if you join one. Plenty Warranty only ever connects to: your Plenty Connect server (if you join one), your other phone on your own Wi-Fi (if you pair them), a phone nearby you send a warranty to, your Warracker server (once, when you bring warranties across), and for Find my product only the shop page you give it (and its picture), from your phone, the way a browser would, over https. It never goes to an address on your home network unless you typed it yourself.
 
 ## Part of Plenty Apps
 

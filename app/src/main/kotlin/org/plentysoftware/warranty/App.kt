@@ -28,14 +28,31 @@ import java.util.concurrent.Executors
 class WarrantyApp : org.fossify.commons.FossifyApp() {
     override fun onCreate() {
         super.onCreate()
-        Dates.monthFirst = !WarrantyPrefs(this).dayFirst
+        Words.follow(this)
         org.plentysoftware.share.PlentyData.app = WarrantyData
+        // Warranty's own settings go in settings files, Move to a new phone and Choose what to export, and Reset puts
+        // them back (what came from the server is kept apart, see WarrantyPrefs)
+        org.plentysoftware.settings.PlentySettingsFile.addFile(WarrantyPrefs.FILE)
+        org.plentysoftware.settings.PlentySettingsRules.appTextRules = mapOf(
+            "sort" to { v: String -> v in setOf("ends", "name", "bought", "added", "price") },
+            "filter" to { v: String -> v in MainActivity.FILTERS },
+            "new_place" to { v: String -> v in setOf("private", "household", "phone") },
+            "remind_whose" to { v: String -> v in setOf("mine", "all") },
+            "remind_days" to { v: String -> v.isEmpty() || Reminders.parse(v) != null },
+        )
+        // what Warranty asks Android for, in its own words (Settings > Permissions)
+        org.plentysoftware.settings.PlentyPermissions.why = mapOf(
+            org.plentysoftware.settings.PlentyPermissions.CAMERA to getString(R.string.wr_perm_camera_why),
+            org.plentysoftware.settings.PlentyPermissions.NOTIFICATIONS to getString(R.string.wr_perm_notifications_why),
+        )
         PlentyBin.restorers[WarrantyStore.BIN_KIND] = { c, e -> WarrantyStore.get(c).restore(e.data) }
         // Plenty Connect: background sync at the phone's interval (the same for every Plenty app), soon after changes
         org.plentysoftware.connect.ConnectSync.register(this) { c, force, done -> WarrantySync.maybeSync(c, force, done) }
         org.plentysoftware.connect.Connect.onLeft = { c -> WarrantySync.forget(c) }
         org.plentysoftware.welcome.PlentyWelcome.connectKinds = listOf(WarrantySync.KIND to getString(R.string.wr_sync_kind))
         org.plentysoftware.welcome.PlentyWelcome.privacyNote = getString(R.string.wr_privacy_title) to getString(R.string.wr_privacy)
+        // Other ways to sync: your other phone (QR-paired, over Wi-Fi) and a folder, warranties with their files
+        org.plentysoftware.sync.PlentySync.register(this, WarrantySyncSource)
         Notify.channels(this)
         Reminders.schedule(this)
     }
@@ -50,6 +67,12 @@ abstract class WarrantyBaseActivity : BaseSimpleActivity() {
     override fun getAppIconIDs() = arrayListOf(R.mipmap.ic_launcher)
     override fun getAppLauncherName() = getString(R.string.app_launcher_name)
     override fun getRepositoryName() = null
+
+    override fun onResume() {
+        super.onResume()
+        // Format (Language and region) may have changed on the settings screen
+        Words.follow(this)
+    }
 
     override fun onDestroy() {
         super.onDestroy()
@@ -264,11 +287,13 @@ object Bits {
             textSize = 14f
             setTextColor(if (on) PlentyTheme.onColor(accent) else c.getProperTextColor())
             if (on) setTypeface(typeface, Typeface.BOLD)
-            minHeight = dp(c, 40)
+            // 48dp: big enough to tap (WCAG 2.2 AA)
+            minHeight = dp(c, 48)
             minWidth = dp(c, 48)
             setPadding(dp(c, 14), dp(c, 6), dp(c, 14), dp(c, 6))
             background = if (on) PlentyUi.rounded(c, accent, 14) else PlentyUi.rounded(c, card, 14, stroke = PlentyTheme.mix(c.getProperTextColor(), card, 0.8f))
-            contentDescription = text + if (on) ", " + c.getString(R.string.wr_selected) else ""
+            // screen readers say "selected" for the picked one
+            isSelected = on
             clickable(this, onClick)
         }
     }

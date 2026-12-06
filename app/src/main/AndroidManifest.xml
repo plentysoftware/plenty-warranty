@@ -2,8 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- only to sync with your own Plenty Connect server, to bring warranties across from your Warracker, and for Find
-         my product (the one shop page you give it, and its picture) -->
+    <!-- only to sync with your own Plenty Connect server, with your other phone (Wi-Fi, on your own network), to bring
+         warranties across from your Warracker, and for Find my product (the one shop page you give it, and its picture) -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- reminders before a warranty ends -->
@@ -67,14 +67,22 @@
 
         <activity
             android:name=".WarrantySettingsActivity"
+            android:exported="false"
+            android:label="@string/wr_settings"
+            android:parentActivityName=".MainActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Android's "App settings" link opens Settings through this alias (the activity itself isn't exported) -->
+        <activity-alias
+            android:name=".SettingsEntry"
             android:exported="true"
             android:label="@string/wr_settings"
-            android:parentActivityName=".MainActivity">
+            android:targetActivity=".WarrantySettingsActivity">
             <intent-filter>
                 <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
-        </activity>
+        </activity-alias>
 
         <provider
             android:name="androidx.core.content.FileProvider"

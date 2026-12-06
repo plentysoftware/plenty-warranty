@@ -33,6 +33,18 @@ can check it against the code.
 
 Receipts and other files are kept in the app's private storage; opening or sending one hands another app a copy from the cache, never the original. A Warracker password is used once to bring warranties across and never kept, and nothing on the Warracker server is changed.
 
+**Find my product** opens only the shop page you give it (and its picture), over https: a plain http:// address on the
+internet is made https://. It never goes to this phone or an address on your home network unless you typed or pasted
+that address yourself, and then only to that one place: a page, a redirect or a picture can't send it anywhere else on
+your network, and a link another app shares to Plenty Warranty is only read when it's out on the internet. Only web
+addresses are read (never file:, content: and the like).
+
+**Sync with your other phone** (Settings › Plenty Connect › Other ways to sync) goes only to the phone you paired with
+a QR code, on your own Wi-Fi, encrypted; warranties kept on "This phone only" and ones other people share with you
+never go. **Send to a phone nearby** sends one warranty to whoever scans its QR code, straight from phone to phone.
+Files saved out from Your data (a spreadsheet, a backup, a PDF) aren't locked with your backup password: when one is
+set, the app says so first (Choose what to export makes a locked file).
+
 ## Reporting a problem
 
 Found a way to get at someone's data, or anything else that weakens the promises below? Please tell us privately

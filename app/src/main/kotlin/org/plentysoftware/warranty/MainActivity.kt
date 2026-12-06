@@ -38,6 +38,7 @@ class MainActivity : WarrantyBaseActivity() {
     private var query = ""
     private var claimFilter = "open"
     private var fileFilter = "receipt"
+    private var sortButton: View? = null
     private val redraw: () -> Unit = { runOnUiThread { if (!isFinishing) draw() } }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -66,6 +67,8 @@ class MainActivity : WarrantyBaseActivity() {
         PlentyUi.placeFab(fab, bottomBar)
         setContentView(frame)
         androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, false)
+        // the list's order, over the Warranties page (the settings cog stays top right)
+        sortButton = topBar.addAction(org.fossify.commons.R.drawable.plenty_ic_sort, getString(R.string.wr_s_sort)) { pickSort() }
         topBar.addAction(org.fossify.commons.R.drawable.ic_settings_cog_vector, getString(R.string.wr_settings)) {
             startActivity(Intent(this, WarrantySettingsActivity::class.java))
         }
@@ -182,6 +185,15 @@ class MainActivity : WarrantyBaseActivity() {
             else -> R.string.wr_add_warranty
         })
         fab.visibility = if (tab == STATS) View.GONE else View.VISIBLE
+        sortButton?.visibility = if (tab == WARRANTIES) View.VISIBLE else View.GONE
+    }
+
+    /** The order of the warranty list (also in Settings > Warranty list). */
+    private fun pickSort() {
+        val choices = WarrantySettingsActivity.sortChoices(this)
+        PlentyDialogs.choose(this, getString(R.string.wr_s_sort), null, choices.map { (k, name) ->
+            PlentyChoice(name) { prefs.sort = k; draw() }
+        }, picked = choices.indexOfFirst { it.first == prefs.sort })
     }
 
     private fun show(v: View) {

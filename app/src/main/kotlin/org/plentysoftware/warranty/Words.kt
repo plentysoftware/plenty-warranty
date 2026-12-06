@@ -9,7 +9,30 @@ import java.time.format.FormatStyle
 object Words {
     private val medium = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
 
-    fun date(d: LocalDate): String = d.format(medium)
+    /** Dates as Format says (Settings > Format > Date format), once [follow] has been told; until then, the phone's. */
+    @Volatile
+    private var pattern: DateTimeFormatter? = null
+
+    @Volatile
+    var use24Hour = false
+        private set
+
+    /** Dates and times written the way Settings > Format says, and spreadsheets read the same way round. */
+    fun follow(c: Context) {
+        val f = org.plentysoftware.theme.PlentyRegion.dateFormat(c)
+        pattern = try {
+            DateTimeFormatter.ofPattern(f, java.util.Locale.getDefault())
+        } catch (_: Exception) {
+            null
+        }
+        use24Hour = org.plentysoftware.theme.PlentyRegion.use24Hour(c)
+        Dates.monthFirst = f.startsWith("M")
+    }
+
+    fun date(d: LocalDate): String = d.format(pattern ?: medium)
+
+    /** An hour of the day ("9:00 am", or "09:00"), as Format says. */
+    fun hour(h: Int): String = java.time.LocalTime.of(h.coerceIn(0, 23), 0).format(DateTimeFormatter.ofPattern(if (use24Hour) "HH:mm" else "h:mm a", java.util.Locale.getDefault()))
 
     fun dateOf(s: String): String = Dates.parse(s)?.let(::date).orEmpty()
 
