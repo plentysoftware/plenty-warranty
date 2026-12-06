@@ -1,0 +1,21 @@
+TextView: Add a warranty
+TextView: Until a date
+TextView: None
+TextView: Ends 12/06/2027 · Ends in 12 months
+TextView: Kind of warranty
+AutoCompleteTextView: Manufacturer
+TextView: In Australia, the Australian Consumer Law can cover a fault for longer than the maker's warranty. Keep the receipt even after the warranty ends.
+TextView: RECEIPTS AND FILES
+TextView: Samsung S800D S-Series Ultra Slim Soundbar _Black_ _2024_.jpg
+TextView: Photo
+TextView: + receipt
+TextView: + photo
+TextView: + manual
+TextView: + document
+TextView: MORE DETAILS
+TextView: Tags
+EditText: Kitchen, work, gift…
+TextView: Web page
+EditText: https://www.jbhifi.com.au/products/samsung-s800d-s-series-ultra-slim-soundbar-black-2024
+TextView: Notes
+EditText: Notes
