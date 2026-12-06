@@ -56,6 +56,18 @@ class WarrantyApp : org.fossify.commons.FossifyApp() {
         org.plentysoftware.sync.PlentySync.register(this, WarrantySyncSource)
         Notify.channels(this)
         Reminders.schedule(this)
+        // reminder settings that arrive from a settings file, Move to a new phone or your other phone move the
+        // reminders straight away (the Settings page schedules them itself)
+        getSharedPreferences(WarrantyPrefs.FILE, MODE_PRIVATE).registerOnSharedPreferenceChangeListener(remindersFollow)
+    }
+
+    /** Kept here: Android only holds on to a settings listener loosely. */
+    private val remindersFollow = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (key == null || key in REMINDER_KEYS) Reminders.schedule(this)
+    }
+
+    private companion object {
+        val REMINDER_KEYS = setOf("own_reminders", "remind_days", "remind_hour", "soon_days", "remind_expired", "claim_days", "remind_whose")
     }
 }
 

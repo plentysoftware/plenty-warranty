@@ -61,7 +61,7 @@ jobs:
           git push -q origin ci-logs
       # the result on the ci-results branch too (only for the round's work branches; main keeps its checks)
       - name: Save the report
-        if: always() && github.event_name == 'push' && (startsWith(github.ref_name, 'p1-') || startsWith(github.ref_name, 'p2-'))
+        if: always() && github.event_name == 'push' && (startsWith(github.ref_name, 'p1-') || startsWith(github.ref_name, 'p2-') || startsWith(github.ref_name, 'p3-'))
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
