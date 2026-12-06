@@ -32,7 +32,8 @@ class WarrantyApp : org.fossify.commons.FossifyApp() {
         org.plentysoftware.share.PlentyData.app = WarrantyData
         // Warranty's own settings go in settings files, Move to a new phone and Choose what to export, and Reset puts
         // them back (what came from the server is kept apart, see WarrantyPrefs)
-        org.plentysoftware.settings.PlentySettingsFile.addFile(WarrantyPrefs.FILE)
+        // (with each setting's default, so they reach a fresh phone too)
+        org.plentysoftware.settings.PlentySettingsFile.addFile(WarrantyPrefs.FILE, WarrantyPrefs.DEFAULTS)
         org.plentysoftware.settings.PlentySettingsRules.appTextRules = mapOf(
             "sort" to { v: String -> v in setOf("ends", "name", "bought", "added", "price") },
             "filter" to { v: String -> v in MainActivity.FILTERS },

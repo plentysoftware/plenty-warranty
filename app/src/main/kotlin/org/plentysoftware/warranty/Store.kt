@@ -279,6 +279,22 @@ class WarrantyPrefs(context: Context) {
         /** "Follow the household's usual length" (or 1 year when there's none). */
         const val HOUSEHOLD_MONTHS = -1
         const val USUAL_MONTHS = 12
+
+        /** Every setting in [FILE] you can change, with its default (and so its kind), for settings files and Move. */
+        val DEFAULTS: Map<String, Any> = mapOf(
+            "default_months" to HOUSEHOLD_MONTHS,
+            "sort" to "ends",
+            "filter" to "all",
+            "new_place" to "private",
+            "own_reminders" to false,
+            "remind_days" to "30,7",
+            "remind_hour" to 9,
+            "soon_days" to 30,
+            "remind_expired" to true,
+            "claim_days" to 14,
+            "remind_whose" to "mine",
+            "reminders_updated" to 0L,
+        )
     }
 
     init {
