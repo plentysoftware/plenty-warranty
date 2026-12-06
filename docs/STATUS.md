@@ -12,7 +12,6 @@ Warranties with receipts, photos, manuals and claims; reminders before they end;
 
 - The Plenty Connect page names a warranty the server didn't keep and says why, plus how many more.
 - Reminders move straight away when reminder settings arrive from a file, Move or another phone.
-- Move to a new phone over Wi-Fi works (network config allows plain http, checked to your own network only).
 - Shared code 807f0c0; Screens and Household run on p3-* branches.
 
 ## Held (waiting for Declan's go)
