@@ -4,7 +4,6 @@
 
 - Nothing happened after tapping **Settings > About > Version, 0.20.0 (4)**
 - Nothing happened after tapping **Settings > About > What's new**
-- Nothing happened after tapping **Settings > About > schema.org Product (CC BY-SA 3.0), for Find my product**
 Screen: small-phone, 720x1280
 
 
@@ -256,10 +255,10 @@ Settings > Notifications
 
 - Settings > Notifications: opened a new screen or dialog
 
-![Settings > Notifications > Remind me, 30 days before, 7 days before](shots/054-settings-notifications-remind-me-30-days-before-7-days-befor.png)  
-Settings > Notifications > Remind me, 30 days before, 7 days before
+![Settings > Notifications > Remind me, 30 and 7 days before](shots/054-settings-notifications-remind-me-30-and-7-days-before.png)  
+Settings > Notifications > Remind me, 30 and 7 days before
 
-- Settings > Notifications > Remind me, 30 days before, 7 days before: opened a new screen or dialog
+- Settings > Notifications > Remind me, 30 and 7 days before: opened a new screen or dialog
 
 ![Settings > Notifications > About Remind me](shots/055-settings-notifications-about-remind-me.png)  
 Settings > Notifications > About Remind me
@@ -658,7 +657,7 @@ Settings > About > About Fossify
 
 - Settings > About > Warracker, by sassanix: the ideas (none of its code): opened another app (com.android.chrome)
 
-- Settings > About > schema.org Product (CC BY-SA 3.0), for Find my product: **nothing happened**
+- Settings > About > schema.org Product (CC BY-SA 3.0), for Find my product: opened another app (com.android.chrome)
 
 
 ## dark (true black)
