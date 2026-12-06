@@ -1,87 +1,28 @@
 # screens-large-text: success
 
-- commit: 6fbace14c97a9fe0c3dfd9b402c264b001d9f17f
+- commit: cdbd3cb6552efe8e004d7d681a5f714d12242af2
 - ref: main
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/47524048849
-- time: 2026-12-05T13:34:55Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/47615616013
+- time: 2026-12-06T06:50:33Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/FingerprintTab.kt:22:35 'constructor(): Handler' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/MyRecyclerView.kt:20:37 'constructor(): Handler' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/MyRecyclerView.kt:232:23 'val adapterPosition: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/RenamePatternTab.kt:135:24 Java type mismatch: inferred type is 'Date?', but 'Date' was expected.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuItemPopup.kt:124:35 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuItemPopup.kt:124:50 'val width: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:35 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:50 'val width: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:222:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:235:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/FamilyContacts.kt:301:24 Unnecessary non-null assertion (!!) on a non-null receiver of type 'JsonObject'.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:54:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:55:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:56:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:57:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:433:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/plentysoftware/ui/PlentyUi.kt:356:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:155:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:156:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:344:20 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:366:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:426:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-
-> Task :plenty-apps:commons:compileDebugJavaWithJavac
-> Task :plenty-apps:commons:compressDebugJavaRes
-> Task :plenty-apps:commons:bundleLibCompileToJarDebug
-> Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
-
-> Task :app:compileFossDebugKotlin
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/App.kt:86:13 'fun startActivityForResult(p0: Intent, p1: Int): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/App.kt:106:17 'fun startActivityForResult(p0: Intent, p1: Int): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/WarrantySettingsActivity.kt:313:13 'fun startActivityForResult(p0: Intent, p1: Int): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/WarrantySettingsActivity.kt:322:13 'fun startActivityForResult(p0: Intent, p1: Int): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/WarrantySettingsActivity.kt:330:15 'fun onActivityResult(requestCode: Int, resultCode: Int, resultData: Intent?): Unit' is deprecated. Deprecated in Java.
-
-> Task :app:compileFossDebugJavaWithJavac
-> Task :app:compressFossDebugJavaRes
-> Task :app:mergeFossDebugJavaResource
-> Task :app:dexBuilderFossDebug
-> Task :app:mergeProjectDexFossDebug
-> Task :app:mergeLibDexFossDebug
-> Task :app:packageFossDebug
-> Task :app:createFossDebugApkListingFileRedirect
-> Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796476572727.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-warranty/plenty-warranty/build/reports/problems/problems-report.html
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD SUCCESSFUL in 2m 25s
-62 actionable tasks: 62 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-/home/runner/work/plenty-warranty/plenty-warranty/.screens/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+/home/runner/work/plenty-warranty/plenty-warranty/.screens/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+  tap(find(name) or n)          # change it back
+/home/runner/work/plenty-warranty/plenty-warranty/.screens/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+  tap(find(name) or n)          # change it back
+/home/runner/work/plenty-warranty/plenty-warranty/.screens/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+  tap(find(name) or n)          # change it back
+/home/runner/work/plenty-warranty/plenty-warranty/.screens/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
   n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-warranty/plenty-warranty/.screens/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+/home/runner/work/plenty-warranty/plenty-warranty/.screens/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
   n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-warranty/plenty-warranty/.screens/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+/home/runner/work/plenty-warranty/plenty-warranty/.screens/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
   n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-warranty/plenty-warranty/.screens/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-warranty/plenty-warranty/.screens/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-warranty/plenty-warranty/.screens/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-warranty/plenty-warranty/.screens/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-warranty/plenty-warranty/.screens/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+/home/runner/work/plenty-warranty/plenty-warranty/.screens/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
   n = find(name, clickable_only=True) or n
 Screen: large-text, 1080x2400, text 1.5x
 
@@ -91,20 +32,77 @@ Screen: large-text, 1080x2400, text 1.5x
 - light: main screen: opened Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days
 - light: main screen: opened Kettle. Breville BKE830. Covered. Ends in 11 months
 - light: tab Warranties, tab 1 of 4: opened Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days
-- light: tab Claims, tab 2 of 4: opened Cordless drill kit. Nov 15, 2026 · RY-55821 · Chuck slips under load.
-- Settings > Warranties, USD · 1 year: opened a new screen or dialog
-- Settings > Make it yours: opened a new screen or dialog
-- Settings > Accessibility: opened a new screen or dialog
-- Settings > Language and region: opened a new screen or dialog
-- Settings > Notification settings, 30 days before, 7 days before: opened a new screen or dialog
+- light: tab Claims, tab 2 of 4: opened Cordless drill kit. 11/16/2026 · RY-55821 · Chuck slips under load.
 - Settings > Plenty Connect: opened a new screen or dialog
+- Settings > Plenty Connect > Scan the QR code: opened a new screen or dialog
+- Settings > Plenty Connect > About Scan the QR code: opened a new screen or dialog
+- Settings > Plenty Connect > Paste a join link: opened a new screen or dialog
+- Settings > Other ways to sync: opened a new screen or dialog
+- Settings > Other ways to sync > Sync with your other phone, Off: opened a new screen or dialog
+- Settings > Other ways to sync > About Sync with your other phone: opened a new screen or dialog
+- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen or dialog
+- Settings > Other ways to sync > About Sync through a folder: opened a new screen or dialog
 - Settings > Your data: opened a new screen or dialog
+- Settings > Your data > Choose what to export: opened a new screen or dialog
+- Settings > Your data > About Choose what to export: opened a new screen or dialog
+- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
+- Settings > Your data > About Choose what to import: opened a new screen or dialog
+- Settings > Your data > Move to a new phone: opened a new screen or dialog
+- Settings > Your data > About Move to a new phone: opened a new screen or dialog
+- Settings > Your data > From a Warracker server: opened a new screen or dialog
+- Settings > Your data > About From a Warracker server: opened a new screen or dialog
+- Settings > Your data > A spreadsheet (.csv): opened another app (com.google.android.documentsui)
+- Settings > Your data > About A spreadsheet (.csv): opened a new screen or dialog
+- Settings > Your data > A Plenty Warranty backup (.zip): opened another app (com.google.android.documentsui)
+- Settings > Your data > About A Plenty Warranty backup (.zip): opened a new screen or dialog
+- Settings > Your data > Spreadsheet (.csv): opened another app (com.google.android.documentsui)
+- Settings > Your data > About Spreadsheet (.csv): opened a new screen or dialog
+- Settings > Your data > Backup (.zip): opened another app (com.google.android.documentsui)
+- Settings > Your data > About Backup (.zip): opened a new screen or dialog
+- Settings > Your data > A list on paper (PDF): opened another app (com.google.android.documentsui)
+- Settings > Your data > About A list on paper (PDF): opened a new screen or dialog
+- Settings > Your data > What's stored: opened a new screen or dialog
+- Settings > Your data > About What's stored: opened a new screen or dialog
 - Settings > Recycle bin: opened a new screen or dialog
-- Settings > About Recycle bin: opened a new screen or dialog
-- Settings > Privacy and security: opened a new screen or dialog
-- Settings > Advanced: opened a new screen or dialog
-- Settings > Help: opened another app (com.android.chrome)
-- Settings > About: opened a new screen or dialog
+- Settings > New warranties: opened a new screen or dialog
+- Settings > New warranties > Usual warranty, 1 year: opened a new screen or dialog
+- Settings > New warranties > About Usual warranty: opened a new screen or dialog
+- Settings > Warranty list: opened a new screen or dialog
+- Settings > Warranty list > Order, Ending soonest first: opened a new screen or dialog
+- Settings > Warranty list > "Ending soon" means, 30 days: opened a new screen or dialog
+- Settings > Warranty list > About "Ending soon" means: opened a new screen or dialog
+- Settings > Notifications: opened a new screen or dialog
+- Settings > Notifications > Remind me, 30 and 7 days before: opened a new screen or dialog
+- Settings > Notifications > About Remind me: opened a new screen or dialog
+- Settings > Notifications > At about, 9:00 AM: opened a new screen or dialog
+- Settings > Notifications > About At about: opened a new screen or dialog
+- Settings > Notifications > On the day it ends: changed something on the page
+- Settings > Notifications > About On the day it ends: opened a new screen or dialog
+- Settings > Notifications > Nudge about open claims, Every 14 days: opened a new screen or dialog
+- Settings > Notifications > About Nudge about open claims: opened a new screen or dialog
+- Settings > Notifications > Notification settings: opened another app (com.android.settings)
+- Settings > Notifications > About Notification settings: opened a new screen or dialog
+- Settings > Permissions: opened a new screen or dialog
+- Settings > Permissions > Notifications, Allowed: opened another app (com.android.settings)
+- Settings > Permissions > About Notifications: opened a new screen or dialog
+- Settings > Permissions > Camera, Allowed: opened another app (com.android.settings)
+- Settings > Permissions > About Camera: opened a new screen or dialog
+- Settings > Permissions > App permissions: opened another app (com.android.settings)
+- Settings > Permissions > About App permissions: opened a new screen or dialog
+- Settings > Make it yours: opened a new screen or dialog
+- Settings > Make it yours > Light or dark, Follow phone: opened a new screen or dialog
+- Settings > Make it yours > About Light or dark: opened a new screen or dialog
+- Settings > Make it yours > Style, Plenty: opened a new screen or dialog
+- Settings > Make it yours > About Style: opened a new screen or dialog
+- Settings > Make it yours > True black in dark mode: changed something on the page
+- Settings > Make it yours > About True black in dark mode: opened a new screen or dialog
+- Settings > Make it yours > Use the Plenty Apps colours: opened a new screen or dialog
+- Settings > Make it yours > Settings: opened a new screen or dialog
+- Settings > Make it yours > see: **nothing happened**
+- Settings > Make it yours > Warranties, tab 1 of 4: **nothing happened**
+- Settings > Make it yours > Claims, tab 2 of 4: changed something on the page
+- Settings > Make it yours > Receipts, tab 3 of 4: changed something on the page
+- Settings > Make it yours > Stats, tab 4 of 4: changed something on the page
 
 ## dark (true black)
 
@@ -112,22 +110,24 @@ Screen: large-text, 1080x2400, text 1.5x
 - dark (true black): main screen: opened Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days
 - dark (true black): main screen: opened Kettle. Breville BKE830. Covered. Ends in 11 months
 - dark (true black): tab Warranties, tab 1 of 4: opened Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days
-- dark (true black): tab Claims, tab 2 of 4: opened Cordless drill kit. Nov 15, 2026 · RY-55821 · Chuck slips under load.
-- Settings > Warranties, USD · 1 year: opened a new screen or dialog
+- dark (true black): tab Claims, tab 2 of 4: opened Cordless drill kit. 11/16/2026 · RY-55821 · Chuck slips under load.
+- Settings > Plenty Connect: opened a new screen or dialog
+- Settings > Other ways to sync: opened a new screen or dialog
+- Settings > Your data: opened a new screen or dialog
+- Settings > Recycle bin: opened a new screen or dialog
+- Settings > New warranties: opened a new screen or dialog
+- Settings > Warranty list: opened a new screen or dialog
+- Settings > Notifications: opened a new screen or dialog
+- Settings > Permissions: opened a new screen or dialog
 - Settings > Make it yours: opened a new screen or dialog
 - Settings > Accessibility: opened a new screen or dialog
 - Settings > Language and region: opened a new screen or dialog
-- Settings > Notification settings, 30 days before, 7 days before: opened a new screen or dialog
-- Settings > Plenty Connect: opened a new screen or dialog
-- Settings > Your data: opened a new screen or dialog
-- Settings > Recycle bin: opened a new screen or dialog
-- Settings > About Recycle bin: opened a new screen or dialog
+- Settings > Format: opened a new screen or dialog
 - Settings > Privacy and security: opened a new screen or dialog
-- Settings > Advanced: opened a new screen or dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen or dialog
 
 ## The icon on the home screen
 
-0 problems
+2 problems
 ```
