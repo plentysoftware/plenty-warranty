@@ -648,7 +648,7 @@ Settings > About > About Version
 
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 
-- Settings > About > What's new: opened a web page in the browser
+- Settings > About > What's new: opened another app (com.android.chrome)
 
 - Settings > About > Fossify: opened another app (com.android.chrome)
 
@@ -659,7 +659,7 @@ Settings > About > About Fossify
 
 - Settings > About > Warracker, by sassanix: the ideas (none of its code): opened another app (com.android.chrome)
 
-- Settings > About > schema.org Product (CC BY-SA 3.0), for Find my product: opened another app (com.android.chrome)
+- Settings > About > schema.org Product (CC BY-SA 3.0), for Find my product: opened a web page in the browser
 
 
 ## dark (true black)
@@ -798,7 +798,7 @@ Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen
 
-- Settings > Help: opened a web page in the browser
+- Settings > Help: opened another app (com.android.chrome)
 
 ![Settings > About](shots/164-settings-about.png)  
 Settings > About

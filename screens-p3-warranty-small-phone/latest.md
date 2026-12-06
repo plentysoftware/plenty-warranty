@@ -1,9 +1,9 @@
 # screens-p3-warranty-small-phone: success
 
-- commit: 55c6a99195cb6dc32269ed2bb251628d9d5afa06
+- commit: 5824a7bb51691a252fb093d4a0d61262c4340243
 - ref: p3-warranty
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/47656383041
-- time: 2026-12-06T19:45:01Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/47693710856
+- time: 2026-12-06T22:56:11Z
 
 ## Errors
 ```
@@ -99,11 +99,11 @@
 - Settings > About > Version, 0.20.1 (5): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
-- Settings > About > What's new: opened a web page in the browser
+- Settings > About > What's new: opened another app (com.android.chrome)
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
 - Settings > About > Warracker, by sassanix: the ideas (none of its code): opened another app (com.android.chrome)
-- Settings > About > schema.org Product (CC BY-SA 3.0), for Find my product: opened another app (com.android.chrome)
+- Settings > About > schema.org Product (CC BY-SA 3.0), for Find my product: opened a web page in the browser
 
 ## dark (true black)
 
@@ -124,7 +124,7 @@
 - Settings > Language and region: opened a new screen
 - Settings > Format: opened a new screen
 - Settings > Privacy and security: opened a new screen
-- Settings > Help: opened a web page in the browser
+- Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
 
 ## The icon on the home screen
