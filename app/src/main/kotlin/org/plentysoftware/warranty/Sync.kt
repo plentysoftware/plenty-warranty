@@ -59,9 +59,8 @@ object WarrantySync {
         }
         Thread {
             val problem = try {
-                run(app, client)
-                Connect.setLastSync(app, System.currentTimeMillis())
-                null
+                // done, perhaps with some warranties the server turned down (said in plain words)
+                run(app, client).also { Connect.setLastSync(app, System.currentTimeMillis()) }
             } catch (e: Exception) {
                 e.message ?: e.javaClass.simpleName
             } finally {
@@ -73,7 +72,7 @@ object WarrantySync {
         }.start()
     }
 
-    private fun run(app: Context, client: ConnectClient) {
+    private fun run(app: Context, client: ConnectClient): String? {
         val store = WarrantyStore.get(app)
         val prefs = WarrantyPrefs(app)
         // who you are on the server now (an admin can change the household's reminder settings)
@@ -84,11 +83,20 @@ object WarrantySync {
         ConnectRestore.run(app, client, Restore(store, client))
         pull(app, store, prefs, client)
         pushFiles(app, store, client)
-        push(app, store, prefs, client)
+        val refused = push(app, store, prefs, client)
         pushDeletes(app, client)
         pullFiles(app, store, client)
         store.tidyFiles()
+        return refused.firstOrNull()?.let { refusal(app, it) }
     }
+
+    /** What the server's answer for a warranty it didn't take means, in plain words (server 0.20.0's errors too). */
+    fun refusal(context: Context, error: String): String = context.getString(when (error) {
+        "full" -> R.string.wr_sync_full
+        "too-big" -> R.string.wr_sync_too_big
+        "private-only" -> R.string.wr_sync_private_only
+        else -> R.string.wr_sync_refused
+    })
 
     /**
      * Your warranties from an old install or an old phone (off the server), taken over as this phone's own (see
@@ -220,12 +228,16 @@ object WarrantySync {
             if (w.phoneOnly || w.viewOnly) continue
             var changed = false
             fun send(a: Attachment): Attachment {
-                if (a.hash.isNotEmpty()) return a
+                // already on the server (unless it came from your other phone, and this phone hasn't sent it yet)
+                if (a.hash.isNotEmpty() && !store.needsUpload(a.hash)) return a
                 val f = store.fileOf(a) ?: return a
                 return try {
                     val hash = client.uploadFile(f, a.mime)
-                    changed = true
-                    a.copy(hash = hash)
+                    store.toUpload(a.hash, false)
+                    if (hash == a.hash) a else {
+                        changed = true
+                        a.copy(hash = hash)
+                    }
                 } catch (e: ConnectClient.ConnectException) {
                     // the household's space is full, or the server is too old: the warranty still goes up, without it
                     a
@@ -243,8 +255,10 @@ object WarrantySync {
         else -> Sharing.PRIVATE
     }
 
-    private fun push(app: Context, store: WarrantyStore, prefs: WarrantyPrefs, client: ConnectClient) {
-        val myPrefix = client.prefix ?: return
+    /** Sends what changed here. Returns the errors of any the server turned down (they stay changed, and go again). */
+    private fun push(app: Context, store: WarrantyStore, prefs: WarrantyPrefs, client: ConnectClient): List<String> {
+        val myPrefix = client.prefix ?: return emptyList()
+        val refused = ArrayList<String>()
         val up = store.all().filter { !it.phoneOnly && !it.viewOnly && (it.remote.isEmpty() || it.dirty) }
         val changes = ArrayList<Pair<Warranty, JsonObject>>()
         for (w in up) {
@@ -289,9 +303,12 @@ object WarrantySync {
                         // the id is someone else's (a copy from another server): it goes up as a new one of yours
                         store.save(now.copy(id = newId(), remote = "", rev = 0, dirty = false).also { store.forget(now.id) }, touch = false)
                     }
+                    // too big, the household's space is full, or not allowed: kept here, tried again next time
+                    else -> r["error"]?.jsonPrimitive?.contentOrNull?.let { refused.add(it) }
                 }
             }
         }
+        return refused
     }
 
     /** Admins: the household's reminder settings, for everyone. */

@@ -59,3 +59,14 @@ jobs:
           ls -1t *.log | tail -n +40 | xargs -r rm -f
           git add -A && git -c user.name="Plenty Software" -c user.email="support@plentysoftware.org" commit -q -m "Build $sha: $RESULT"
           git push -q origin ci-logs
+      # the result on the ci-results branch too (only for the round's work branches; main keeps its checks)
+      - name: Save the report
+        if: always() && github.event_name == 'push' && (startsWith(github.ref_name, 'p1-') || startsWith(github.ref_name, 'p2-'))
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          kind="build-$(echo "${GITHUB_REF_NAME}" | tr -c 'A-Za-z0-9._\n-' '-')"
+          # the unit tests' report too, when there is one
+          for f in app/build/test-results/testFossDebugUnitTest/*.xml; do [ -f "$f" ] && grep -h -o '<testsuite [^>]*>' "$f" >> build.log; done
+          grep -h -B2 -A12 '<failure' app/build/test-results/testFossDebugUnitTest/*.xml >> build.log 2>/dev/null || true
+          bash plenty-apps/tools/publish_ci_result.sh "$kind" "${{ job.status }}" build.log

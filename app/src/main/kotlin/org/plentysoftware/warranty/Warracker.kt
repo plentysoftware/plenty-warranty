@@ -19,7 +19,9 @@ class Warracker(base: String, private val notReached: String, private val signIn
     private var token: String? = null
 
     init {
-        if (!PlentyNet.safeToUse(this.base)) throw IllegalArgumentException(notReached)
+        // https, or plain http only to an address on your own network (a name is looked up: every address it has must
+        // be at home). Made away from the screen (bringAcross), so the lookup is fine here.
+        if (!PlentyNet.safeToConnect(this.base)) throw IllegalArgumentException(notReached)
     }
 
     class Failed(message: String) : Exception(message)

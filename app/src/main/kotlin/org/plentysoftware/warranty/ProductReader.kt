@@ -45,39 +45,74 @@ object ProductReader {
     /** The first web address in some text ("Look at this https://..."), or null. */
     fun findUrl(text: String?): String? = text?.let { Regex("https?://[^\\s<>\"']+").find(it)?.value?.trimEnd('.', ',', ')', ']') }
 
-    /** A web address as typed: "jbhifi.com.au/..." gets https:// in front. Null when it isn't one. */
+    /**
+     * A web address as typed: "jbhifi.com.au/..." gets https:// in front. Null when it isn't one, or when it's any other
+     * kind of address (file:, content:, javascript:...): only web pages are read.
+     */
     fun cleanUrl(typed: String): String? {
         val t = typed.trim()
         if (t.isEmpty()) return null
-        findUrl(t)?.let { return it }
-        if (t.contains(' ') || !t.contains('.')) return null
-        return "https://$t"
+        val found = findUrl(t)
+        val url = when {
+            found != null -> found
+            // another kind of address ("file:///...", "content://..."); a port after a name ("nas:8080") is fine
+            Regex("^[A-Za-z][A-Za-z0-9+.-]*:(?![0-9])").containsMatchIn(t) -> return null
+            t.contains(' ') || !t.contains('.') && !t.contains(':') -> return null
+            else -> "https://$t"
+        }
+        return url.takeIf { u -> hostOf(u).isNotEmpty() }
     }
 
     // ---------------------------------------------------------------------------------------------- fetching
 
+    /** A web address's host ("www.jbhifi.com.au", "192.168.1.10"), lower case, or "" when it has none. */
+    fun hostOf(url: String): String = try {
+        URL(url).host.trim('[', ']').lowercase().trimEnd('.')
+    } catch (_: Exception) {
+        ""
+    }
+
     /** Whether a web address is out on the internet (not this phone, or a device on your home network). */
-    fun isPublic(url: String): Boolean = try {
-        val host = URL(url).host.trim('[', ']')
-        host.isNotEmpty() && !host.equals("localhost", true) && java.net.InetAddress.getAllByName(host).none { a ->
-            a.isLoopbackAddress || a.isSiteLocalAddress || a.isLinkLocalAddress || a.isAnyLocalAddress || a.isMulticastAddress ||
-                (a is java.net.Inet6Address && (a.address[0].toInt() and 0xfe) == 0xfc) ||
-                (a is java.net.Inet4Address && a.address[0].toInt() and 0xff == 100 && (a.address[1].toInt() and 0xc0) == 64)
+    fun isPublic(url: String, lookup: (String) -> List<java.net.InetAddress> = { java.net.InetAddress.getAllByName(it).toList() }): Boolean = try {
+        val host = hostOf(url)
+        host.isNotEmpty() && !org.plentysoftware.PlentyNet.isLocal(host) && lookup(host).let { all ->
+            all.isNotEmpty() && all.none { a -> org.plentysoftware.PlentyNet.isLocal(a) || a.isAnyLocalAddress || a.isMulticastAddress }
         }
     } catch (_: Exception) {
         false
     }
 
-    /** Fetches [url] (following up to five redirects). [publicOnly]: never on to this phone or the home network. */
-    private fun fetch(context: Context, url: String, max: Int, accept: String, publicOnly: Boolean): Triple<ByteArray, String, String> {
+    /**
+     * Where a fetch may go next. Out on the internet: always (plain http:// is made https://, so nothing on the way can
+     * read or change it). This phone or your home network: only the very place the person typed ([typedLocal]: its
+     * host, or null when they typed an internet address), never anywhere a page or a redirect points. Anything that
+     * isn't a web address: never. Returns the address to fetch, or null when it mustn't be fetched.
+     */
+    fun nextHop(address: String, typedLocal: String?, lookup: (String) -> List<java.net.InetAddress> = { java.net.InetAddress.getAllByName(it).toList() }): String? {
+        val lower = address.lowercase()
+        if (!lower.startsWith("https://") && !lower.startsWith("http://")) return null
+        val host = hostOf(address)
+        if (host.isEmpty()) return null
+        if (isPublic(address, lookup)) return if (lower.startsWith("http://")) "https://" + address.substring(7) else address
+        if (typedLocal == null || host != typedLocal) return null
+        // at home, plain http only where every address the name has is on your own network
+        return address.takeIf { org.plentysoftware.PlentyNet.safeToConnect(it, lookup) }
+    }
+
+    /** The host the person typed, when it's on their own network (so Find my product may read it), else null. */
+    fun typedLocalHost(url: String): String? = hostOf(url).takeIf { it.isNotEmpty() && !isPublic(url) }
+
+    /** Fetches [url] (following up to five redirects, each one checked again by [nextHop]). */
+    private fun fetch(context: Context, url: String, max: Int, accept: String, typedLocal: String?, refused: Int): Triple<ByteArray, String, String> {
         var address = url
         repeat(6) {
-            if (publicOnly && !isPublic(address)) throw Unreadable(context.getString(R.string.wr_find_local))
+            address = nextHop(address, typedLocal) ?: throw Unreadable(context.getString(refused))
             val c = URL(address).openConnection() as HttpURLConnection
             try {
                 c.instanceFollowRedirects = false
                 c.connectTimeout = 15_000
                 c.readTimeout = 20_000
+                c.useCaches = false
                 // a plain phone browser: some shops send nothing (or a "get our app" page) to anything else
                 c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36")
                 c.setRequestProperty("Accept", accept)
@@ -112,11 +147,16 @@ object ProductReader {
         throw Unreadable(context.getString(R.string.wr_find_failed))
     }
 
-    /** Reads the product at [url]. Throws [Unreadable] with words for people when it can't. */
-    fun read(context: Context, url: String): Found {
+    /**
+     * Reads the product at [url]. Throws [Unreadable] with words for people when it can't. [allowLocal]: the person
+     * typed or pasted [url] themselves, so it may be on their own network; a link another app handed over is read only
+     * when it's out on the internet.
+     */
+    fun read(context: Context, url: String, allowLocal: Boolean = true): Found {
         if (!url.startsWith("https://") && !url.startsWith("http://")) throw Unreadable(context.getString(R.string.wr_find_not_web))
         val (bytes, finalUrl, type) = try {
-            fetch(context, url, MAX_PAGE, "text/html,application/xhtml+xml", publicOnly = false)
+            // the page you gave: on your home network only if that's what you typed, and no redirect takes it there
+            fetch(context, url, MAX_PAGE, "text/html,application/xhtml+xml", if (allowLocal) typedLocalHost(url) else null, R.string.wr_find_local_page)
         } catch (e: Unreadable) {
             throw e
         } catch (_: java.net.UnknownHostException) {
@@ -141,13 +181,15 @@ object ProductReader {
         u
     }
 
-    /** The product's picture, saved as a photo of it (null when there's none, or it isn't a picture). */
-    fun photo(context: Context, store: WarrantyStore, found: Found): Attachment? {
+    /**
+     * The product's picture, saved as a photo of it (null when there's none, or it isn't a picture). [typed]: the
+     * address the person gave: a page can't point its picture at your home network, unless it's the place they typed.
+     */
+    fun photo(context: Context, store: WarrantyStore, found: Found, typed: String, allowLocal: Boolean = true): Attachment? {
         val img = found.imageUrl
         if (!img.startsWith("https://") && !img.startsWith("http://")) return null
         return try {
-            // a page out on the internet can't point its picture at your home network
-            val (bytes, _, type) = fetch(context, img, MAX_IMAGE, "image/*", publicOnly = isPublic(found.url.ifEmpty { img }))
+            val (bytes, _, type) = fetch(context, img, MAX_IMAGE, "image/*", if (allowLocal) typedLocalHost(typed) else null, R.string.wr_find_local)
             val mime = type.substringBefore(';').trim().lowercase().takeIf { it.startsWith("image/") } ?: sniff(bytes) ?: return null
             if (mime == "image/svg+xml") return null
             val ext = when (mime) { "image/png" -> "png"; "image/webp" -> "webp"; "image/gif" -> "gif"; else -> "jpg" }

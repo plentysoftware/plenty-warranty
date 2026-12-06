@@ -1,13 +1,12 @@
 package org.plentysoftware.warranty
 
-import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.text.InputType
+import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import android.widget.LinearLayout
-import androidx.appcompat.app.AlertDialog
 import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.toast
 import org.plentysoftware.connect.Connect
@@ -17,13 +16,17 @@ import org.plentysoftware.settings.SettingsPage
 import org.plentysoftware.settings.SettingsRow
 import org.plentysoftware.settings.SettingsSection
 import org.plentysoftware.settings.SharedPages
+import org.plentysoftware.ui.PlentyAlertBuilder
 import org.plentysoftware.ui.PlentyUi
-import org.plentysoftware.ui.showPlenty
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-/** Plenty Warranty's settings: the same pages, names and order as every Plenty app, with Warranty's own first. */
+/**
+ * Plenty Warranty's settings: the same pages, names and order as every Plenty app (SharedPages.main), with
+ * Warranty's own section third: New warranties and the Warranty list. Reminders are on Notifications; imports and
+ * exports on Your data; dates and the currency on Format.
+ */
 class WarrantySettingsActivity : WarrantyBaseActivity() {
     private lateinit var screen: PlentySettingsScreen
     private var saving: ((Uri) -> Unit)? = null
@@ -45,11 +48,17 @@ class WarrantySettingsActivity : WarrantyBaseActivity() {
 
     private fun page(id: String): SettingsPage? = when (id) {
         PlentySettingsScreen.MAIN -> main()
-        WARRANTIES -> warranties()
+        // WARRANTIES: the page's name before 0.20.0 (a link from an older screen still lands here)
+        NEW, WARRANTIES -> newWarranties()
+        LIST -> listPage()
         NOTIFY -> notify()
-        // Your data: Move your data, then bringing warranties in and saving them out (every import and export together)
+        // Your data: the family's rows, then bringing warranties in and saving them out (every import and export together)
         SharedPages.YOUR_DATA, IMPORT -> SharedPages.yourData(this, dataSections())
-        ABOUT -> about()
+        SharedPages.PRIVACY -> SharedPages.privacy(this, { screen.draw() }, listOf(
+            SettingsSection(s(R.string.wr_section_leaves), listOf(SettingsRow.Note(s(R.string.wr_privacy)))),
+        ))
+        // ABOUT: Warranty's own About page before 0.20.0, now the shared one
+        ABOUT -> SharedPages.shared(this, SharedPages.ABOUT) { screen.draw() }
         ConnectPage.ID -> ConnectPage.page(
             activity = this,
             kinds = listOf(WarrantySync.KIND to s(R.string.wr_sync_kind)),
@@ -73,63 +82,104 @@ class WarrantySettingsActivity : WarrantyBaseActivity() {
             context = this,
             icon = R.drawable.wr_ic_shield,
             description = s(R.string.wr_settings_desc),
+            // Warranty's own settings, third on the page like every Plenty app's (no words under the rows)
             appSections = listOf(
                 SettingsSection(
                     s(R.string.wr_tab_warranties), listOf(
-                        SettingsRow.Page(s(R.string.wr_s_warranties), R.drawable.wr_ic_shield, WARRANTIES, summary = { prefs.currency + " · " + lengthName(prefs.defaultMonths) }),
+                        SettingsRow.Page(s(R.string.wr_s_new), R.drawable.wr_ic_shield, NEW),
+                        SettingsRow.Page(s(R.string.wr_s_list), org.fossify.commons.R.drawable.plenty_ic_sort, LIST),
                     )
                 ),
             ),
-            notificationRows = listOf(
-                SettingsRow.Page(s(R.string.wr_notification_settings), org.fossify.commons.R.drawable.plenty_ic_bell, NOTIFY, summary = { Words.reminders(this, prefs.remindDays) }),
-            ),
-            // Android's own notification settings are inside Notification settings, not here
-            notifications = false,
+            // one Notifications page: Warranty's reminders, then Android's notification settings last
+            notificationsPage = NOTIFY,
             helpUrl = "$REPO#help",
-            aboutPage = ABOUT,
+            about = SharedPages.AboutInfo(
+                sourceUrl = REPO,
+                whatsNewUrl = "$REPO/releases",
+                credits = listOf(
+                    s(R.string.wr_credit_warracker) to "https://github.com/sassanix/Warracker",
+                    s(R.string.wr_credit_schema) to "https://schema.org/Product",
+                    s(R.string.wr_every_library) to "https://apps.plentysoftware.org/credits/",
+                ),
+            ),
         )
     }
 
     private fun lengthName(m: Int): String = when {
-        m == 0 -> s(R.string.wr_length_none)
+        m <= 0 -> s(R.string.wr_length_none)
         m % 12 == 0 -> resources.getQuantityString(R.plurals.wr_years, m / 12, m / 12)
         else -> resources.getQuantityString(R.plurals.wr_months, m, m)
     }
 
-    private fun warranties() = SettingsPage(
-        WARRANTIES, s(R.string.wr_s_warranties), R.drawable.wr_ic_shield, s(R.string.wr_s_warranties_desc), listOf(
+    private val lengths = listOf(3, 6, 12, 24, 36, 60)
+
+    /** New warranties: how long one lasts to start with, and where it goes; the household's starting point for admins. */
+    private fun newWarranties(): SettingsPage {
+        val house = Household.defaults(prefs)
+        val houseMonths = house.defaultMonths ?: WarrantyPrefs.USUAL_MONTHS
+        return SettingsPage(
+            NEW, s(R.string.wr_s_new), R.drawable.wr_ic_shield, s(R.string.wr_s_new_desc), listOf(
+                SettingsSection(
+                    null, listOf(
+                        SettingsRow.Choice(s(R.string.wr_s_length), s(R.string.wr_s_length_info), {
+                            // joined: the household's usual length first (where everyone starts), then your own
+                            (if (joined) listOf(WarrantyPrefs.HOUSEHOLD_MONTHS to getString(R.string.wr_s_length_household, lengthName(houseMonths))) else emptyList()) +
+                                (listOf(0) + lengths).map { it to lengthName(it) } +
+                                listOfNotNull(prefs.ownMonths.takeIf { it > 0 && it !in lengths }?.let { it to lengthName(it) })
+                        }, { prefs.ownMonths.let { if (it == WarrantyPrefs.HOUSEHOLD_MONTHS && !joined) WarrantyPrefs.USUAL_MONTHS else it } }, { prefs.ownMonths = it }),
+                        SettingsRow.Choice(s(R.string.wr_s_place), s(R.string.wr_s_place_info), {
+                            listOf("private" to s(R.string.wr_s_place_mine), "household" to s(R.string.wr_household), "phone" to s(R.string.wr_phone_only))
+                        }, { prefs.newPlace }, { prefs.newPlace = it }, visible = { joined }),
+                    )
+                ),
+                // admins: the starting point for everyone in the household (also on the server's web page)
+                SettingsSection(
+                    s(R.string.wr_section_household), listOf(
+                        SettingsRow.Note(s(R.string.wr_household_new_note)),
+                        SettingsRow.Choice(s(R.string.wr_s_length), s(R.string.wr_household_length_info), {
+                            (lengths + listOfNotNull(houseMonths.takeIf { it !in lengths })).map { it to lengthName(it) }
+                        }, { houseMonths }, { v -> household(house.copy(defaultMonths = v)) }),
+                        SettingsRow.Choice(s(R.string.wr_s_place), s(R.string.wr_household_place_info), {
+                            listOf("private" to s(R.string.wr_s_place_mine), "household" to s(R.string.wr_household))
+                        }, { house.newPlace }, { v -> household(house.copy(newPlace = v)) }),
+                    ).takeIf { joined && prefs.isAdmin }.orEmpty(),
+                ),
+            ).filter { it.rows.isNotEmpty() }
+        )
+    }
+
+    /** The warranty list: its order, and how close to its end a warranty counts as ending soon. */
+    private fun listPage() = SettingsPage(
+        LIST, s(R.string.wr_s_list), org.fossify.commons.R.drawable.plenty_ic_sort, s(R.string.wr_s_list_desc), listOf(
             SettingsSection(
-                s(R.string.wr_s_new), listOf(
-                    SettingsRow.Choice(s(R.string.wr_s_length), s(R.string.wr_s_length_info), { listOf(0, 3, 6, 12, 24, 36, 60).map { it to lengthName(it) } },
-                        { prefs.defaultMonths }, { prefs.defaultMonths = it }),
-                    SettingsRow.Action(s(R.string.wr_s_currency), s(R.string.wr_s_currency_info), value = { prefs.currency }) { a ->
-                        ask(a, s(R.string.wr_s_currency), prefs.currency, InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS) { v ->
-                            Money.code(v).takeIf { it.isNotEmpty() }?.let { prefs.currency = it } ?: toast(R.string.wr_s_currency_bad)
-                        }
-                    },
-                    SettingsRow.Choice(s(R.string.wr_s_place), s(R.string.wr_s_place_info), {
-                        listOf("private" to s(R.string.wr_s_place_mine), "household" to s(R.string.wr_household), "phone" to s(R.string.wr_phone_only))
-                    }, { prefs.newPlace }, { prefs.newPlace = it }, visible = { joined }),
-                )
-            ),
-            SettingsSection(
-                s(R.string.wr_s_list), listOf(
-                    SettingsRow.Choice(s(R.string.wr_s_sort), null, {
-                        listOf("ends" to s(R.string.wr_sort_ends), "name" to s(R.string.wr_sort_name), "bought" to s(R.string.wr_sort_bought), "added" to s(R.string.wr_sort_added), "price" to s(R.string.wr_sort_price))
-                    }, { prefs.sort }, { prefs.sort = it }),
-                    SettingsRow.Choice(s(R.string.wr_s_soon), s(R.string.wr_s_soon_info), { listOf(7, 14, 30, 60, 90).map { it to resources.getQuantityString(R.plurals.wr_days, it, it) } },
-                        { prefs.soonDays }, { prefs.soonDays = it; prefs.ownReminders = true; prefs.touchReminders() }),
-                    SettingsRow.Toggle(s(R.string.wr_s_day_first), s(R.string.wr_s_day_first_info), { prefs.dayFirst }, { prefs.dayFirst = it; Dates.monthFirst = !it }),
+                null, listOf(
+                    SettingsRow.Choice(s(R.string.wr_s_sort), null, { sortChoices(this) }, { prefs.sort }, { prefs.sort = it }),
+                    SettingsRow.Choice(s(R.string.wr_s_soon), s(R.string.wr_s_soon_info), { soonChoices() },
+                        { prefs.soonDays }, { prefs.soonDays = it; prefs.ownReminders = true; prefs.touchReminders(); WarrantySync.soon(this) }),
                 )
             ),
         )
     )
 
+    private fun soonChoices() = listOf(7, 14, 30, 60, 90).let { l -> l + listOfNotNull(prefs.soonDays.takeIf { it !in l }) }
+        .map { it to resources.getQuantityString(R.plurals.wr_days, it, it) }
+
     // ---------------------------------------------------------------------------------------------- notifications
 
     private val dayChoices get() = listOf(listOf(90, 30, 7), listOf(60, 30, 7), listOf(30, 7), listOf(30, 7, 0), listOf(30), listOf(14, 3), listOf(7, 1), listOf(0), emptyList())
-    private val hours get() = (6..21).map { it to java.time.LocalTime.of(it, 0).format(java.time.format.DateTimeFormatter.ofLocalizedTime(java.time.format.FormatStyle.SHORT)) }
 
+    /** Reminder days on offer, and the ones set now when they're none of those (from the web page, or an older phone). */
+    private fun dayOptions(now: List<Int>) = (dayChoices + listOfNotNull(now.takeIf { it !in dayChoices })).map { it.joinToString(",") to Words.reminders(this, it) }
+
+    private val hours get() = (6..21).map { it to Words.hour(it) }
+
+    private fun hourOptions(now: Int) = hours + listOfNotNull(now.takeIf { it !in 6..21 }?.let { it to Words.hour(it) })
+
+    private fun claimOptions(now: Int) = (listOf(0, 7, 14, 30) + listOfNotNull(now.takeIf { it !in listOf(0, 7, 14, 30) }))
+        .map { it to if (it == 0) s(R.string.wr_never) else resources.getQuantityString(R.plurals.wr_every_days, it, it) }
+
+    /** Notifications: when Warranty reminds you, and about what; the household's starting point for admins; Android's last. */
     private fun notify(): SettingsPage {
         val house = Household.defaults(prefs)
         fun mine(change: () -> Unit) {
@@ -139,53 +189,42 @@ class WarrantySettingsActivity : WarrantyBaseActivity() {
             Reminders.schedule(this)
             WarrantySync.soon(this)
         }
-        return SettingsPage(
-            NOTIFY, s(R.string.wr_notification_settings), org.fossify.commons.R.drawable.plenty_ic_bell, s(R.string.wr_notify_desc), listOf(
-                SettingsSection(
-                    s(R.string.wr_section_reminders), listOf(
-                        SettingsRow.Note(s(R.string.wr_using_household), visible = { joined && !prefs.ownReminders }),
-                        SettingsRow.Choice(s(R.string.wr_n_days), s(R.string.wr_n_days_info), { dayChoices.map { it.joinToString(",") to Words.reminders(this, it) } },
-                            { prefs.remindDays.joinToString(",") }, { v -> mine { prefs.remindDays = Reminders.parse(v).orEmpty() } }),
-                        SettingsRow.Choice(s(R.string.wr_n_hour), s(R.string.wr_n_hour_info), { hours }, { prefs.remindHour }, { v -> mine { prefs.remindHour = v } }),
-                        SettingsRow.Toggle(s(R.string.wr_n_expired), s(R.string.wr_n_expired_info), { prefs.remindExpired }, { v -> mine { prefs.remindExpired = v } }),
-                        SettingsRow.Choice(s(R.string.wr_n_claims), s(R.string.wr_n_claims_info), { listOf(0, 7, 14, 30).map { it to if (it == 0) s(R.string.wr_never) else resources.getQuantityString(R.plurals.wr_every_days, it, it) } },
-                            { prefs.claimDays }, { v -> mine { prefs.claimDays = v } }),
-                        SettingsRow.Choice(s(R.string.wr_n_whose), s(R.string.wr_n_whose_info), { listOf("mine" to s(R.string.wr_n_whose_mine), "all" to s(R.string.wr_n_whose_all)) },
-                            { prefs.remindWhose }, { v -> mine { prefs.remindWhose = v } }, visible = { joined }),
-                        SettingsRow.Action(s(R.string.wr_n_use_household), s(R.string.wr_n_use_household_info), visible = { joined && prefs.ownReminders }) {
-                            prefs.useHousehold()
-                            prefs.touchReminders()
-                            Reminders.schedule(this)
-                            WarrantySync.soon(this)
-                            screen.draw()
-                        },
-                    )
-                ),
-                // admins: the starting point for everyone in the household
-                SettingsSection(
-                    s(R.string.wr_section_household), listOf(
-                        SettingsRow.Note(s(R.string.wr_household_note)),
-                        SettingsRow.Choice(s(R.string.wr_n_days), null, { dayChoices.map { it.joinToString(",") to Words.reminders(this, it) } },
-                            { house.remind.joinToString(",") }, { v -> household(house.copy(remind = Reminders.parse(v).orEmpty())) }),
-                        SettingsRow.Choice(s(R.string.wr_n_hour), null, { hours }, { house.hour }, { v -> household(house.copy(hour = v)) }),
-                        SettingsRow.Choice(s(R.string.wr_s_soon), null, { listOf(7, 14, 30, 60, 90).map { it to resources.getQuantityString(R.plurals.wr_days, it, it) } },
-                            { house.soonDays }, { v -> household(house.copy(soonDays = v)) }),
-                        SettingsRow.Toggle(s(R.string.wr_n_expired), null, { house.expired }, { v -> household(house.copy(expired = v)) }),
-                        SettingsRow.Choice(s(R.string.wr_n_claims), null, { listOf(0, 7, 14, 30).map { it to if (it == 0) s(R.string.wr_never) else resources.getQuantityString(R.plurals.wr_every_days, it, it) } },
-                            { house.claimDays }, { v -> household(house.copy(claimDays = v)) }),
-                        SettingsRow.Choice(s(R.string.wr_s_place), s(R.string.wr_household_place_info), { listOf("private" to s(R.string.wr_s_place_mine), "household" to s(R.string.wr_household)) },
-                            { house.newPlace }, { v -> household(house.copy(newPlace = v)) }),
-                    ).takeIf { joined && prefs.isAdmin }.orEmpty(),
-                ),
-                SettingsSection(
-                    null, listOf(
-                        SettingsRow.Action(s(R.string.wr_android_notifications), s(R.string.wr_android_notifications_info), icon = org.fossify.commons.R.drawable.plenty_ic_bell) { a ->
-                            SharedPages.openNotificationSettings(a)
-                        },
-                    )
-                ),
-            ).filter { it.rows.isNotEmpty() }
-        )
+        return SharedPages.notifications(this, NOTIFY, s(R.string.wr_notify_desc), listOf(
+            SettingsSection(
+                s(R.string.wr_section_reminders), listOf(
+                    SettingsRow.Note(s(R.string.wr_using_household), visible = { joined && !prefs.ownReminders }),
+                    SettingsRow.Choice(s(R.string.wr_n_days), s(R.string.wr_n_days_info), { dayOptions(prefs.remindDays) },
+                        { prefs.remindDays.joinToString(",") }, { v -> mine { prefs.remindDays = Reminders.parse(v).orEmpty() } }),
+                    SettingsRow.Choice(s(R.string.wr_n_hour), s(R.string.wr_n_hour_info), { hourOptions(prefs.remindHour) }, { prefs.remindHour }, { v -> mine { prefs.remindHour = v } }),
+                    SettingsRow.Toggle(s(R.string.wr_n_expired), s(R.string.wr_n_expired_info), { prefs.remindExpired }, { v -> mine { prefs.remindExpired = v } }),
+                    SettingsRow.Choice(s(R.string.wr_n_claims), s(R.string.wr_n_claims_info), { claimOptions(prefs.claimDays) },
+                        { prefs.claimDays }, { v -> mine { prefs.claimDays = v } }),
+                    SettingsRow.Choice(s(R.string.wr_n_whose), s(R.string.wr_n_whose_info), { listOf("mine" to s(R.string.wr_n_whose_mine), "all" to s(R.string.wr_n_whose_all)) },
+                        { prefs.remindWhose }, { v -> mine { prefs.remindWhose = v } }, visible = { joined }),
+                    SettingsRow.Action(s(R.string.wr_n_use_household), s(R.string.wr_n_use_household_info), visible = { joined && prefs.ownReminders }) {
+                        prefs.useHousehold()
+                        prefs.touchReminders()
+                        Reminders.schedule(this)
+                        WarrantySync.soon(this)
+                        screen.draw()
+                    },
+                )
+            ),
+            // admins: the starting point for everyone in the household
+            SettingsSection(
+                s(R.string.wr_section_household), listOf(
+                    SettingsRow.Note(s(R.string.wr_household_note)),
+                    SettingsRow.Choice(s(R.string.wr_n_days), null, { dayOptions(house.remind) },
+                        { house.remind.joinToString(",") }, { v -> household(house.copy(remind = Reminders.parse(v).orEmpty())) }),
+                    SettingsRow.Choice(s(R.string.wr_n_hour), null, { hourOptions(house.hour) }, { house.hour }, { v -> household(house.copy(hour = v)) }),
+                    SettingsRow.Choice(s(R.string.wr_s_soon), null, { (listOf(7, 14, 30, 60, 90) + listOfNotNull(house.soonDays.takeIf { it !in listOf(7, 14, 30, 60, 90) })).map { it to resources.getQuantityString(R.plurals.wr_days, it, it) } },
+                        { house.soonDays }, { v -> household(house.copy(soonDays = v)) }),
+                    SettingsRow.Toggle(s(R.string.wr_n_expired), null, { house.expired }, { v -> household(house.copy(expired = v)) }),
+                    SettingsRow.Choice(s(R.string.wr_n_claims), null, { claimOptions(house.claimDays) },
+                        { house.claimDays }, { v -> household(house.copy(claimDays = v)) }),
+                ).takeIf { joined && prefs.isAdmin }.orEmpty(),
+            ),
+        ).filter { it.rows.isNotEmpty() })
     }
 
     private fun household(d: Household.Defaults) {
@@ -201,39 +240,39 @@ class WarrantySettingsActivity : WarrantyBaseActivity() {
     // ---------------------------------------------------------------------------------------------- import and export
 
     private fun dataSections() = listOf(
-            SettingsSection(
-                s(R.string.wr_section_bring_in), listOf(
-                    SettingsRow.Action(s(R.string.wr_from_warracker), s(R.string.wr_from_warracker_info), icon = R.drawable.wr_ic_shield) { warracker() },
-                    SettingsRow.Action(s(R.string.wr_from_sheet), s(R.string.wr_from_sheet_info), icon = org.fossify.commons.R.drawable.plenty_ic_import) {
-                        open(arrayOf("text/csv", "text/comma-separated-values", "text/plain", "application/vnd.ms-excel", "*/*")) { uri -> bringIn(uri) { input -> Importer.sheet(this, input) } }
-                    },
-                    SettingsRow.Action(s(R.string.wr_from_backup), s(R.string.wr_from_backup_info), icon = org.fossify.commons.R.drawable.plenty_ic_backup) {
-                        open(arrayOf("application/zip", "application/json", "*/*")) { uri -> bringIn(uri) { input -> Importer.backup(this, input) } }
-                    },
-                )
-            ),
-            SettingsSection(
-                s(R.string.wr_section_save_out), listOf(
-                    SettingsRow.Action(s(R.string.wr_to_sheet), s(R.string.wr_to_sheet_info), icon = org.fossify.commons.R.drawable.plenty_ic_data) {
-                        save("plenty-warranty-${stamp()}.csv", "text/csv") { out -> out.write(WarrackerCsv.write(store.all()).toByteArray()) }
-                    },
-                    SettingsRow.Action(s(R.string.wr_to_backup), s(R.string.wr_to_backup_info), icon = org.fossify.commons.R.drawable.plenty_ic_backup) {
-                        save("plenty-warranty-${stamp()}.zip", "application/zip") { out -> Backup.write(out, store.all()) { a -> store.fileOf(a)?.inputStream() } }
-                    },
-                    SettingsRow.Action(s(R.string.wr_to_pdf), s(R.string.wr_to_pdf_info), icon = org.fossify.commons.R.drawable.plenty_ic_data) {
-                        save("warranties-${stamp()}.pdf", "application/pdf") { out ->
-                            Pdf.write(this, store.all().filter { !it.archived }.sortedBy { it.name.lowercase() }, out)
-                        }
-                    },
-                    SettingsRow.Note(s(R.string.wr_everything_note)),
-                )
-            ),
-            SettingsSection(
-                s(R.string.wr_section_coming), listOf(
-                    SettingsRow.Note(s(R.string.wr_paperless_soon)),
-                )
-            ),
-        )
+        SettingsSection(
+            s(R.string.wr_section_bring_in), listOf(
+                SettingsRow.Action(s(R.string.wr_from_warracker), s(R.string.wr_from_warracker_info), icon = R.drawable.wr_ic_shield) { warracker() },
+                SettingsRow.Action(s(R.string.wr_from_sheet), s(R.string.wr_from_sheet_info), icon = org.fossify.commons.R.drawable.plenty_ic_import) {
+                    open(arrayOf("text/csv", "text/comma-separated-values", "text/plain", "application/vnd.ms-excel", "*/*")) { uri -> bringIn(uri) { input -> Importer.sheet(this, input) } }
+                },
+                SettingsRow.Action(s(R.string.wr_from_backup), s(R.string.wr_from_backup_info), icon = org.fossify.commons.R.drawable.plenty_ic_backup) {
+                    open(arrayOf("application/zip", "application/json", "*/*")) { uri -> bringIn(uri) { input -> Importer.backup(this, input) } }
+                },
+            )
+        ),
+        SettingsSection(
+            s(R.string.wr_section_save_out), listOf(
+                SettingsRow.Action(s(R.string.wr_to_sheet), s(R.string.wr_to_sheet_info), icon = org.fossify.commons.R.drawable.plenty_ic_data) {
+                    save("plenty-warranty-${stamp()}.csv", "text/csv") { out -> out.write(WarrackerCsv.write(store.all()).toByteArray()) }
+                },
+                SettingsRow.Action(s(R.string.wr_to_backup), s(R.string.wr_to_backup_info), icon = org.fossify.commons.R.drawable.plenty_ic_backup) {
+                    save("plenty-warranty-${stamp()}.zip", "application/zip") { out -> Backup.write(out, store.all()) { a -> store.fileOf(a)?.inputStream() } }
+                },
+                SettingsRow.Action(s(R.string.wr_to_pdf), s(R.string.wr_to_pdf_info), icon = org.fossify.commons.R.drawable.plenty_ic_data) {
+                    save("warranties-${stamp()}.pdf", "application/pdf") { out ->
+                        Pdf.write(this, store.all().filter { !it.archived }.sortedBy { it.name.lowercase() }, out)
+                    }
+                },
+                SettingsRow.Note(s(R.string.wr_everything_note)),
+            )
+        ),
+        SettingsSection(
+            s(R.string.wr_section_coming), listOf(
+                SettingsRow.Note(s(R.string.wr_paperless_soon)),
+            )
+        ),
+    )
 
     private fun stamp() = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
 
@@ -244,25 +283,31 @@ class WarrantySettingsActivity : WarrantyBaseActivity() {
         }
     }
 
+    /** Bring everything across from a Warracker server: its address, your name and password (used once, never kept). */
     private fun warracker() {
+        val pad = PlentyUi.dp(this, 24)
         val box = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(PlentyUi.dp(this@WarrantySettingsActivity, 24), PlentyUi.dp(this@WarrantySettingsActivity, 8), PlentyUi.dp(this@WarrantySettingsActivity, 24), 0)
+            setPadding(pad, PlentyUi.dp(this@WarrantySettingsActivity, 8), pad, 0)
         }
-        fun field(hint: String, value: String, type: Int) = EditText(this).apply {
+        fun field(hint: String, value: String, type: Int, action: Int) = EditText(this).apply {
             this.hint = hint
             contentDescription = hint
             setText(value)
             inputType = type
             isSingleLine = true
+            imeOptions = action
+            minHeight = PlentyUi.dp(this@WarrantySettingsActivity, 48)
             setTextColor(getProperTextColor())
-            box.addView(this)
+            PlentyUi.readableHint(this)
+            box.addView(this, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
         }
         box.addView(PlentyUi.text(this, s(R.string.wr_warracker_intro), 0.9f).apply { setPadding(0, 0, 0, PlentyUi.dp(this@WarrantySettingsActivity, 8)) })
-        val url = field(s(R.string.wr_warracker_url), prefs.warrackerUrl, InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI)
-        val user = field(s(R.string.wr_warracker_user), prefs.warrackerUser, InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS)
-        val pass = field(s(R.string.wr_warracker_password), "", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD)
-        AlertDialog.Builder(this).setTitle(s(R.string.wr_from_warracker)).setView(box)
+        val url = field(s(R.string.wr_warracker_url), prefs.warrackerUrl, InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI, EditorInfo.IME_ACTION_NEXT)
+        val user = field(s(R.string.wr_warracker_user), prefs.warrackerUser, InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS, EditorInfo.IME_ACTION_NEXT)
+        val pass = field(s(R.string.wr_warracker_password), "", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD, EditorInfo.IME_ACTION_DONE)
+        val scroll = android.widget.ScrollView(this).apply { addView(box) }
+        PlentyAlertBuilder(this).setTitle(s(R.string.wr_from_warracker)).setView(scroll)
             .setPositiveButton(R.string.wr_warracker_go) { _, _ ->
                 val u = url.text.toString().trim()
                 val n = user.text.toString().trim()
@@ -273,10 +318,10 @@ class WarrantySettingsActivity : WarrantyBaseActivity() {
                 }
                 prefs.warrackerUrl = u
                 prefs.warrackerUser = n
-                val progress = AlertDialog.Builder(this).setTitle(s(R.string.wr_from_warracker)).setMessage(s(R.string.wr_warracker_signing_in)).setCancelable(false).showPlenty(this)
+                val progress = PlentyAlertBuilder(this).setTitle(s(R.string.wr_from_warracker)).setMessage(s(R.string.wr_warracker_signing_in)).setCancelable(false).show()
                 background({
                     Warracker.bringAcross(this, u, n, p) { done, total ->
-                        runOnUiThread { progress.setMessage(getString(R.string.wr_warracker_progress, done, total)) }
+                        runOnUiThread { if (!isDestroyed) progress.setMessage(getString(R.string.wr_warracker_progress, done, total)) }
                     }
                 }) { added, problem ->
                     progress.dismiss()
@@ -285,25 +330,22 @@ class WarrantySettingsActivity : WarrantyBaseActivity() {
                 }
             }
             .setNegativeButton(org.fossify.commons.R.string.cancel, null)
-            .showPlenty(this)
-    }
-
-    private fun ask(a: Activity, title: String, value: String, type: Int, done: (String) -> Unit) {
-        val field = EditText(a).apply {
-            setText(value)
-            inputType = type
-            isSingleLine = true
-            setSelection(text.length)
-            setTextColor(getProperTextColor())
-        }
-        val holder = LinearLayout(a).apply { setPadding(PlentyUi.dp(a, 24), PlentyUi.dp(a, 8), PlentyUi.dp(a, 24), 0); addView(field, LinearLayout.LayoutParams(-1, -2)) }
-        AlertDialog.Builder(a).setTitle(title).setView(holder)
-            .setPositiveButton(android.R.string.ok) { _, _ -> done(field.text.toString().trim()); screen.draw() }
-            .setNegativeButton(android.R.string.cancel, null).showPlenty(this)
+            .show()
     }
 
     // files out and in, through Android's file picker
     private fun save(name: String, mime: String, write: (java.io.OutputStream) -> Unit) {
+        // with a backup password set, a file saved out here isn't locked with it: said first, so nothing leaves
+        // unlocked without you knowing (Choose what to export makes a locked one)
+        if (org.plentysoftware.share.PlentyBackupLock.isSet(this)) {
+            org.plentysoftware.ui.PlentyDialogs.show(this, s(R.string.wr_export_unlocked_title), s(R.string.wr_export_unlocked_text),
+                s(R.string.wr_export_anyway), { pickAndSave(name, mime, write) }, s(org.fossify.commons.R.string.cancel))
+            return
+        }
+        pickAndSave(name, mime, write)
+    }
+
+    private fun pickAndSave(name: String, mime: String, write: (java.io.OutputStream) -> Unit) {
         saving = { uri ->
             background({ contentResolver.openOutputStream(uri, "wt")?.use(write) ?: throw IllegalArgumentException(s(R.string.wr_went_wrong)) }) { _, problem ->
                 toast(problem ?: s(R.string.wr_saved_file))
@@ -343,39 +385,9 @@ class WarrantySettingsActivity : WarrantyBaseActivity() {
         }
     }
 
-    // ---------------------------------------------------------------------------------------------- about
-
-    private fun about() = SettingsPage(
-        ABOUT, s(R.string.wr_about), org.fossify.commons.R.drawable.plenty_ic_about, s(R.string.wr_about_desc), listOf(
-            SettingsSection(
-                null, listOf(
-                    SettingsRow.Action(s(R.string.wr_version), value = { BuildConfig.VERSION_NAME }) {},
-                    SettingsRow.Action(s(R.string.wr_licence), value = { "GPL-3.0" }) { link(it, "$REPO/blob/main/LICENSE") },
-                    SettingsRow.Action(s(R.string.wr_source_code), value = { REPO.removePrefix("https://") }) { link(it, REPO) },
-                    SettingsRow.Action(s(R.string.wr_privacy_policy)) { link(it, org.plentysoftware.welcome.PlentyWelcome.PRIVACY_URL) },
-                )
-            ),
-            SettingsSection(
-                s(R.string.wr_section_thanks), listOf(
-                    SettingsRow.Note(s(R.string.wr_credits)),
-                    SettingsRow.Action("Warracker", value = { s(R.string.wr_ideas) }) { link(it, "https://github.com/sassanix/Warracker") },
-                    SettingsRow.Action("Fossify Commons", value = { "GPL-3.0" }) { link(it, "https://github.com/FossifyOrg/Commons") },
-                    SettingsRow.Action("schema.org Product", value = { "CC BY-SA 3.0" }) { link(it, "https://schema.org/Product") },
-                    SettingsRow.Action(s(R.string.wr_every_library), value = { "apps.plentysoftware.org" }) { link(it, "https://apps.plentysoftware.org/credits/") },
-                )
-            ),
-            SettingsSection(null, listOf(SettingsRow.Note(s(R.string.wr_privacy)))),
-        )
-    )
-
-    private fun link(activity: Activity, url: String) {
-        try {
-            activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-        } catch (_: Exception) {
-        }
-    }
-
     companion object {
+        const val NEW = "new_warranties"
+        const val LIST = "warranty_list"
         const val WARRANTIES = "warranties"
         const val NOTIFY = "notify"
         const val IMPORT = "import"
@@ -383,5 +395,11 @@ class WarrantySettingsActivity : WarrantyBaseActivity() {
         const val REPO = "https://github.com/plentysoftware/plenty-warranty"
         private const val REQ_SAVE = 4201
         private const val REQ_OPEN = 4202
+
+        /** The orders the warranty list can be in (Settings > Warranty list, and the sort button over the list). */
+        fun sortChoices(c: android.content.Context) = listOf(
+            "ends" to c.getString(R.string.wr_sort_ends), "name" to c.getString(R.string.wr_sort_name), "bought" to c.getString(R.string.wr_sort_bought),
+            "added" to c.getString(R.string.wr_sort_added), "price" to c.getString(R.string.wr_sort_price),
+        )
     }
 }

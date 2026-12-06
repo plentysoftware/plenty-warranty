@@ -47,7 +47,9 @@ object Form {
         e.hint = hint
         e.contentDescription = label
         e.setTextColor(a.getProperTextColor())
-        e.setHintTextColor(PlentyTheme.mix(a.getProperTextColor(), fill, 0.45f))
+        // hints that read at 4.5:1 on the box's own colour (WCAG 2.2 AA)
+        PlentyUi.readableHint(e, fill)
+        if (lines == 1) e.imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_NEXT
         e.background = PlentyUi.rounded(a, fill, 14, stroke = PlentyTheme.mix(a.getProperTextColor(), fill, 0.8f))
         e.setPadding(Bits.dp(a, 14), Bits.dp(a, 12), Bits.dp(a, 14), Bits.dp(a, 12))
         e.minHeight = Bits.dp(a, 52)
@@ -81,6 +83,8 @@ object Form {
                 onSet(value)
                 show()
             }, d.year, d.monthValue - 1, d.dayOfMonth)
+            // weeks start on the day Settings > Format says
+            dlg.datePicker.firstDayOfWeek = org.plentysoftware.theme.PlentyRegion.firstDayOfWeek(a)
             if (clearable && value.isNotEmpty()) dlg.setButton(DatePickerDialog.BUTTON_NEUTRAL, a.getString(R.string.wr_clear)) { _, _ ->
                 value = ""
                 onSet(value)
@@ -124,10 +128,12 @@ class EditActivity : WarrantyBaseActivity() {
         val id = intent.getStringExtra(EXTRA_ID)
         val existing = id?.let { store.get(it) }
         isNew = existing == null
+        val newMonths = prefs.newMonths(Connect.client(this).isJoined)
         w = existing ?: Warranty(
             purchaseDate = Dates.today().toString(),
             currency = prefs.currency,
-            years = prefs.defaultMonths / 12, months = prefs.defaultMonths % 12,
+            // the usual length: yours, or the household's (Settings > New warranties), or 1 year
+            years = newMonths / 12, months = newMonths % 12,
             share = if (prefs.newPlace == "household") "household" else "private",
             phoneOnly = prefs.newPlace == "phone",
             files = intent.getStringExtra(EXTRA_FILES)?.let { s -> try { JSONArray(s).objects().map(Attachment::fromJson) } catch (_: Exception) { null } }.orEmpty(),
@@ -163,7 +169,8 @@ class EditActivity : WarrantyBaseActivity() {
         }
         draw()
         // a product link shared from the browser: read it straight away
-        if (savedInstanceState == null && intent.getStringExtra(EXTRA_LINK) != null) scroll.post { findProduct() }
+        // (only out on the internet: a link from another app never sends the app into your home network)
+        if (savedInstanceState == null && intent.getStringExtra(EXTRA_LINK) != null) scroll.post { findProduct(shared = true) }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -386,7 +393,7 @@ class EditActivity : WarrantyBaseActivity() {
             textSize = 14f
             setTextColor(PlentyTheme.readableAccent(PlentyTheme.buttonColor(a), PlentyUi.cardColor(a), PlentyTheme.highContrast(a)))
             setTypeface(typeface, android.graphics.Typeface.BOLD)
-            minHeight = Bits.dp(a, 44)
+            minHeight = Bits.dp(a, 48)
             gravity = Gravity.CENTER_VERTICAL
             setPadding(Bits.dp(a, 4), Bits.dp(a, 4), Bits.dp(a, 4), 0)
             Bits.clickable(this) { searchWeb() }
@@ -429,7 +436,8 @@ class EditActivity : WarrantyBaseActivity() {
         toast(R.string.wr_find_share_back)
     }
 
-    private fun findProduct() {
+    /** [shared]: the link came from another app, not typed or pasted here. */
+    private fun findProduct(shared: Boolean = false) {
         if (finding) return
         w = read()
         val typed = currentLink()
@@ -445,8 +453,8 @@ class EditActivity : WarrantyBaseActivity() {
         draw()
         val wantPhoto = w.files.none { it.kind == Attachment.PHOTO }
         background({
-            val f = ProductReader.read(this, url)
-            f to if (wantPhoto) ProductReader.photo(this, store, f) else null
+            val f = ProductReader.read(this, url, allowLocal = !shared)
+            f to if (wantPhoto) ProductReader.photo(this, store, f, url, allowLocal = !shared) else null
         }) { found, problem ->
             finding = false
             w = read()

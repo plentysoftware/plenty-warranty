@@ -199,10 +199,11 @@ data class Warranty(
         .put("kind", "warranty")
         .put("name", name).put("brand", brand).put("model", model).put("serials", JSONArray(serials)).put("category", category)
         .put("tags", JSONArray(tags)).put("vendor", vendor).put("type", type).put("purchaseDate", purchaseDate)
-        .apply { if (price != null) put("price", price) }
+        // no price, or the usual reminders: sent as null, so the server (which keeps fields an app leaves out) clears it
+        .put("price", price ?: JSONObject.NULL)
         .put("currency", currency).put("lifetime", lifetime).put("years", years).put("months", months).put("days", days)
         .put("expiresOn", expiresOn).put("url", url).put("notes", notes).put("archived", archived)
-        .apply { remind?.let { put("remind", JSONArray(it)) } }
+        .put("remind", remind?.let { JSONArray(it) } ?: JSONObject.NULL)
         .put("cover", cover)
         .put("files", JSONArray(files.map { it.toJson(local) }))
         .put("claims", JSONArray(claims.map { it.toJson(local) }))

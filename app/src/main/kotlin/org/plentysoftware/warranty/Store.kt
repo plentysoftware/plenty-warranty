@@ -124,7 +124,15 @@ class WarrantyStore private constructor(private val context: Context) {
         val cr = context.contentResolver
         var name = if (uri.scheme == "file") uri.lastPathSegment ?: "File" else "File"
         var size = if (uri.scheme == "file") uri.path?.let { File(it).length() } ?: -1L else -1L
-        if (uri.scheme == "file" && !(uri.path ?: "").startsWith(context.cacheDir.path)) throw IllegalArgumentException(context.getString(R.string.wr_file_unreadable))
+        // a file:// address only for the camera's own photo in the cache (never "cache/../" anything else of the app's)
+        if (uri.scheme == "file") {
+            val real = try {
+                File(uri.path ?: "").canonicalPath
+            } catch (_: Exception) {
+                ""
+            }
+            if (!real.startsWith(File(context.cacheDir, "camera").canonicalPath + File.separator)) throw IllegalArgumentException(context.getString(R.string.wr_file_unreadable))
+        } else if (uri.scheme != "content") throw IllegalArgumentException(context.getString(R.string.wr_file_unreadable))
         if (uri.scheme == "content") try {
             cr.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE), null, null, null)?.use { c ->
                 if (c.moveToFirst()) {
@@ -178,6 +186,61 @@ class WarrantyStore private constructor(private val context: Context) {
         }
     }
 
+    // ------------------------------------------------------------------------------- files between your own phones
+
+    /** File names never change what's in them (a new file gets a new name), so a file's hash can be kept. */
+    private val hashes = java.util.concurrent.ConcurrentHashMap<String, String>()
+
+    /** What's in an attachment's file here, as its SHA-256 (base64url, the name Plenty Connect gives a file), or null. */
+    fun contentHash(a: Attachment): String? {
+        val f = fileOf(a) ?: return null
+        hashes[f.name]?.let { return it }
+        return try {
+            org.plentysoftware.sync.FileRef.hashOf(f).also { hashes[f.name] = it }
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    /** The hash other phones know an attachment by: Plenty Connect's, or what's in the file here. */
+    fun hashOf(a: Attachment): String = a.hash.ifEmpty { contentHash(a).orEmpty() }
+
+    /**
+     * A file from your other phone (Other ways to sync), whole and hash-checked: given to every attachment that was
+     * waiting for it. It goes up to Plenty Connect at the next sync (this phone hasn't sent it there itself).
+     */
+    fun takeSyncedFile(hash: String, file: File): Boolean {
+        val waiting = all().filter { w -> (w.files + w.claims.flatMap { it.files }).any { it.hash == hash && fileOf(it) == null } }
+        if (waiting.isEmpty()) return false
+        if (file.length() > MAX_FILE) return false
+        var name = ""
+        for (w in waiting) {
+            fun take(a: Attachment): Attachment {
+                if (a.hash != hash || fileOf(a) != null) return a
+                if (name.isEmpty()) {
+                    val local = newId().take(8) + "." + Files.ext(a.mime, a.name)
+                    file.copyTo(File(folder, local), overwrite = true)
+                    name = local
+                    hashes[local] = hash
+                }
+                return a.copy(file = name, size = file.length())
+            }
+            val now = get(w.id) ?: continue
+            save(now.copy(files = now.files.map(::take), claims = now.claims.map { c -> c.copy(files = c.files.map(::take)) }), touch = false)
+        }
+        if (name.isNotEmpty()) toUpload(hash, true)
+        return name.isNotEmpty()
+    }
+
+    private val uploads = context.getSharedPreferences("warranty_uploads", Context.MODE_PRIVATE)
+
+    /** Files that came from your other phone, not on Plenty Connect yet as far as this phone knows: sent at the next sync. */
+    fun needsUpload(hash: String) = uploads.getBoolean(hash, false)
+
+    fun toUpload(hash: String, needed: Boolean) {
+        if (needed) uploads.edit().putBoolean(hash, true).apply() else uploads.edit().remove(hash).apply()
+    }
+
     /** Files nothing points at any more (not a warranty here, not one in the recycle bin): gone. */
     fun tidyFiles() {
         val used = HashSet<String>()
@@ -197,21 +260,69 @@ class WarrantyStore private constructor(private val context: Context) {
     }
 }
 
-/** Plenty Warranty's own settings (the shared ones, like the look, are in the shared code). */
+/**
+ * Plenty Warranty's own settings (the shared ones, like the look and Format, are in the shared code). They're in
+ * [FILE], which travels in settings files and Move to a new phone. What came from the server (the household's settings,
+ * whether you're an admin) and the Warracker address are kept apart in [SERVER_FILE]: they're about this phone's
+ * server, not how you like the app, so they never go in a settings file and Reset all settings leaves them alone.
+ */
 class WarrantyPrefs(context: Context) {
-    private val p = context.getSharedPreferences("warranty_prefs", Context.MODE_PRIVATE)
+    private val app = context.applicationContext
+    private val p = context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
+    private val server = context.getSharedPreferences(SERVER_FILE, Context.MODE_PRIVATE)
 
-    var currency: String
-        get() = p.getString("currency", null) ?: try {
-            java.util.Currency.getInstance(java.util.Locale.getDefault()).currencyCode
-        } catch (_: Exception) {
-            "AUD"
+    companion object {
+        const val FILE = "warranty_prefs"
+        const val SERVER_FILE = "warranty_server"
+        /** Moved out of [FILE] in 0.20.0 (server state and the Warracker address). */
+        private val SERVER_KEYS = listOf("household_defaults", "is_admin", "warracker_url", "warracker_user")
+        /** "Follow the household's usual length" (or 1 year when there's none). */
+        const val HOUSEHOLD_MONTHS = -1
+        const val USUAL_MONTHS = 12
+    }
+
+    init {
+        // 0.20.0: server state out of the settings file, and Warranty's own currency into Format (Language and region)
+        if (SERVER_KEYS.any { p.contains(it) } || p.contains("currency") || p.contains("day_first")) {
+            val s = server.edit()
+            val e = p.edit()
+            for (k in SERVER_KEYS) {
+                if (!p.contains(k)) continue
+                when (val v = p.all[k]) {
+                    is String -> s.putString(k, v)
+                    is Boolean -> s.putBoolean(k, v)
+                }
+                e.remove(k)
+            }
+            p.getString("currency", null)?.let { c ->
+                val code = Money.code(c)
+                if (code.isNotEmpty() && org.plentysoftware.theme.PlentyRegion.currencyChoice(app).isEmpty() &&
+                    code != org.plentysoftware.theme.PlentyRegion.currencyCode(app)
+                ) org.plentysoftware.theme.PlentyRegion.setCurrencyChoice(app, code)
+            }
+            e.remove("currency").remove("day_first")
+            s.apply()
+            e.apply()
         }
-        set(v) = p.edit().putString("currency", v).apply()
-    /** The usual length of a new warranty, in months (0: none). 1 year: the usual maker's warranty in Australia. */
-    var defaultMonths: Int
-        get() = p.getInt("default_months", 12)
+    }
+
+    /** The money prices are in unless a warranty says otherwise: Format's currency (Settings > Format). */
+    val currency: String get() = org.plentysoftware.theme.PlentyRegion.currencyCode(app)
+
+    /**
+     * Your own usual length of a new warranty, in months (0: none), or [HOUSEHOLD_MONTHS] to follow the household's
+     * (an admin sets it on the server's web page or here), which is where everyone starts.
+     */
+    var ownMonths: Int
+        get() = p.getInt("default_months", HOUSEHOLD_MONTHS).let { if (it == HOUSEHOLD_MONTHS || it in 0..1200) it else HOUSEHOLD_MONTHS }
         set(v) = p.edit().putInt("default_months", v).apply()
+
+    /**
+     * The length a new warranty starts with, in months: your own if you picked one, otherwise the household's (only
+     * while this phone is joined to Plenty Connect and the server says one), otherwise 1 year, the usual maker's
+     * warranty in Australia.
+     */
+    fun newMonths(joined: Boolean): Int = Household.pickMonths(ownMonths, Household.defaults(this).defaultMonths, joined)
     var sort: String
         get() = p.getString("sort", "ends") ?: "ends"
         set(v) = p.edit().putString("sort", v).apply()
@@ -222,9 +333,12 @@ class WarrantyPrefs(context: Context) {
     var newPlace: String
         get() = p.getString("new_place", null) ?: Household.defaults(this).newPlace
         set(v) = p.edit().putString("new_place", v).apply()
-    var dayFirst: Boolean
-        get() = p.getBoolean("day_first", !java.util.Locale.getDefault().country.equals("US", true))
-        set(v) = p.edit().putBoolean("day_first", v).apply()
+
+    /**
+     * How dates in imported spreadsheets are read: day first (01/03/2026 is 1 March) unless Format's date format
+     * writes the month first (as in the US).
+     */
+    val dayFirst: Boolean get() = !org.plentysoftware.theme.PlentyRegion.dateFormat(app).startsWith("M")
 
     // ---- reminders: yours when you've set them, otherwise the household's (an admin sets those), otherwise ours
     var ownReminders: Boolean
@@ -234,21 +348,21 @@ class WarrantyPrefs(context: Context) {
         get() = Reminders.parse(p.getString("remind_days", null)) ?: Household.defaults(this).remind
         set(v) = p.edit().putString("remind_days", v.joinToString(",")).apply()
     var remindHour: Int
-        get() = p.getInt("remind_hour", Household.defaults(this).hour)
+        get() = p.getInt("remind_hour", Household.defaults(this).hour).coerceIn(0, 23)
         set(v) = p.edit().putInt("remind_hour", v).apply()
     var soonDays: Int
-        get() = p.getInt("soon_days", Household.defaults(this).soonDays)
+        get() = p.getInt("soon_days", Household.defaults(this).soonDays).coerceIn(1, 365)
         set(v) = p.edit().putInt("soon_days", v).apply()
     var remindExpired: Boolean
         get() = p.getBoolean("remind_expired", Household.defaults(this).expired)
         set(v) = p.edit().putBoolean("remind_expired", v).apply()
     /** Days an open claim can sit before a nudge (0: never). */
     var claimDays: Int
-        get() = p.getInt("claim_days", Household.defaults(this).claimDays)
+        get() = p.getInt("claim_days", Household.defaults(this).claimDays).coerceIn(0, 365)
         set(v) = p.edit().putInt("claim_days", v).apply()
     /** "mine" or "all": whose warranties remind you (all: shared ones you can change too). */
     var remindWhose: String
-        get() = p.getString("remind_whose", null) ?: "mine"
+        get() = p.getString("remind_whose", null)?.takeIf { it == "mine" || it == "all" } ?: "mine"
         set(v) = p.edit().putString("remind_whose", v).apply()
 
     /** Back to the household's (or the usual) reminders. */
@@ -256,19 +370,19 @@ class WarrantyPrefs(context: Context) {
 
     // ---- from the server
     var householdJson: String?
-        get() = p.getString("household_defaults", null)
-        set(v) = p.edit().putString("household_defaults", v).apply()
+        get() = server.getString("household_defaults", null)
+        set(v) = server.edit().putString("household_defaults", v).apply()
     var isAdmin: Boolean
-        get() = p.getBoolean("is_admin", false)
-        set(v) = p.edit().putBoolean("is_admin", v).apply()
+        get() = server.getBoolean("is_admin", false)
+        set(v) = server.edit().putBoolean("is_admin", v).apply()
 
     // ---- Warracker (the address and name only; the password is never kept)
     var warrackerUrl: String
-        get() = p.getString("warracker_url", "") ?: ""
-        set(v) = p.edit().putString("warracker_url", v).apply()
+        get() = server.getString("warracker_url", "") ?: ""
+        set(v) = server.edit().putString("warracker_url", v).apply()
     var warrackerUser: String
-        get() = p.getString("warracker_user", "") ?: ""
-        set(v) = p.edit().putString("warracker_user", v).apply()
+        get() = server.getString("warracker_user", "") ?: ""
+        set(v) = server.edit().putString("warracker_user", v).apply()
 
     /** Your reminder settings, to go to your other phones (Plenty Connect keeps them as yours). */
     fun remindersJson(): JSONObject = JSONObject()
@@ -315,10 +429,17 @@ object Household {
         val expired: Boolean = true,
         val claimDays: Int = 14,
         val newPlace: String = "private",
+        /**
+         * How long a new warranty lasts to start with, in months (server 0.20.0: an admin's "usual warranty length").
+         * Null when the household's record doesn't say (an older server, or never set): left out when saved, so the
+         * server keeps whatever it has.
+         */
+        val defaultMonths: Int? = null,
     ) {
         fun toJson(): JSONObject = JSONObject().put("kind", "defaults").put("name", "Reminder settings for everyone")
             .put("remind", JSONArray(remind)).put("hour", hour).put("soonDays", soonDays).put("expired", expired)
             .put("claimDays", claimDays).put("newPlace", newPlace)
+            .apply { defaultMonths?.let { put("defaultMonths", it) } }
 
         companion object {
             fun fromJson(o: JSONObject) = Defaults(
@@ -328,9 +449,24 @@ object Household {
                 expired = o.optBoolean("expired", true),
                 claimDays = o.optInt("claimDays", 14).coerceIn(0, 365),
                 newPlace = o.optString("newPlace").takeIf { it == "private" || it == "household" } ?: "private",
+                // whole months from 1 to 1200 (100 years), as the server keeps it; anything else: not said
+                defaultMonths = o.opt("defaultMonths").let { v ->
+                    when (v) {
+                        is Int -> v
+                        is Long -> v.toInt().takeIf { it.toLong() == v }
+                        is Double -> v.toInt().takeIf { it.toDouble() == v }
+                        is String -> v.toIntOrNull()
+                        else -> null
+                    }
+                }?.takeIf { it in 1..1200 },
             )
         }
     }
+
+    /** A new warranty's length: [own] if picked, else the household's (only while joined), else 1 year. */
+    fun pickMonths(own: Int, household: Int?, joined: Boolean): Int = own.takeIf { it != WarrantyPrefs.HOUSEHOLD_MONTHS && it in 0..1200 }
+        ?: household?.takeIf { joined && it in 1..1200 }
+        ?: WarrantyPrefs.USUAL_MONTHS
 
     fun defaults(prefs: WarrantyPrefs): Defaults = prefs.householdJson?.let {
         try {
