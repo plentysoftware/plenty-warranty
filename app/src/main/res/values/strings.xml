@@ -433,10 +433,16 @@
     <!-- 0.20.0 -->
     <string name="wr_perm_camera_why">To take a photo of a receipt, the thing itself or its serial number label. Only when you tap Take a photo.</string>
     <string name="wr_perm_notifications_why">To remind you before a warranty ends, and about claims that have been open a while.</string>
-    <string name="wr_sync_full">Your Plenty Connect server is full, so some warranties couldn\'t be saved there. They\'re kept on this phone and go up once there\'s room.</string>
-    <string name="wr_sync_too_big">A warranty is too big for your Plenty Connect server. It\'s kept on this phone.</string>
+    <string name="wr_sync_full">Your space on your Plenty Connect server is full, so it couldn\'t be saved there. It\'s kept on this phone and goes up once there\'s room.</string>
+    <string name="wr_sync_too_big">It\'s too big for your Plenty Connect server, so it\'s kept on this phone.</string>
     <string name="wr_sync_private_only">Your Plenty Connect server only lets this be kept private, so it wasn\'t shared.</string>
-    <string name="wr_sync_refused">Your Plenty Connect server didn\'t take some warranties. They\'re kept on this phone and are tried again next time.</string>
+    <string name="wr_sync_refused">Your Plenty Connect server didn\'t take it. It\'s kept on this phone and goes again next time.</string>
+    <!-- one warranty the server didn't keep: its name, then why (in plain words) -->
+    <string name="wr_sync_named">“%1$s”: %2$s</string>
+    <plurals name="wr_sync_more">
+        <item quantity="one">(%1$d more warranty wasn\'t kept either.)</item>
+        <item quantity="other">(%1$d more warranties weren\'t kept either.)</item>
+    </plurals>
     <string name="wr_section_leaves">What leaves this phone</string>
     <string name="wr_credit_warracker">Warracker, by sassanix: the ideas (none of its code)</string>
     <string name="wr_credit_schema">schema.org Product (CC BY-SA 3.0), for Find my product</string>

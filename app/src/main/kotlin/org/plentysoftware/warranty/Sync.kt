@@ -87,7 +87,25 @@ object WarrantySync {
         pushDeletes(app, client)
         pullFiles(app, store, client)
         store.tidyFiles()
-        return refused.firstOrNull()?.let { refusal(app, it) }
+        return summary(app, refused)
+    }
+
+    /**
+     * What to show for the warranties the server didn't keep: the first one by name with the server's reason (its own
+     * words when it gave some, see [org.plentysoftware.connect.ConnectProblem]), and how many more there were.
+     */
+    internal fun summary(context: Context, refused: List<Pair<String, String>>): String? {
+        val (name, why) = refused.firstOrNull() ?: return null
+        val first = if (name.isBlank()) why else context.getString(R.string.wr_sync_named, name, why)
+        val more = refused.size - 1
+        return if (more == 0) first else first + " " + context.resources.getQuantityString(R.plurals.wr_sync_more, more, more)
+    }
+
+    /** The server's reason for one warranty it didn't keep: its own words, or Warranty's for the codes it knows. */
+    internal fun reason(context: Context, r: JsonObject, sentId: String): String {
+        val problem = org.plentysoftware.connect.ConnectProblem.of(r, sentId, KIND, "")
+        val code = problem?.code ?: r["error"]?.jsonPrimitive?.contentOrNull ?: ""
+        return problem?.message?.takeIf { it.isNotBlank() } ?: refusal(context, code)
     }
 
     /** What the server's answer for a warranty it didn't take means, in plain words (server 0.20.0's errors too). */
@@ -255,10 +273,13 @@ object WarrantySync {
         else -> Sharing.PRIVATE
     }
 
-    /** Sends what changed here. Returns the errors of any the server turned down (they stay changed, and go again). */
-    private fun push(app: Context, store: WarrantyStore, prefs: WarrantyPrefs, client: ConnectClient): List<String> {
+    /**
+     * Sends what changed here. Returns each warranty the server turned down (its name and the reason in plain words);
+     * they stay changed, and go again.
+     */
+    private fun push(app: Context, store: WarrantyStore, prefs: WarrantyPrefs, client: ConnectClient): List<Pair<String, String>> {
         val myPrefix = client.prefix ?: return emptyList()
-        val refused = ArrayList<String>()
+        val refused = ArrayList<Pair<String, String>>()
         val up = store.all().filter { !it.phoneOnly && !it.viewOnly && (it.remote.isEmpty() || it.dirty) }
         val changes = ArrayList<Pair<Warranty, JsonObject>>()
         for (w in up) {
@@ -304,7 +325,7 @@ object WarrantySync {
                         store.save(now.copy(id = newId(), remote = "", rev = 0, dirty = false).also { store.forget(now.id) }, touch = false)
                     }
                     // too big, the household's space is full, or not allowed: kept here, tried again next time
-                    else -> r["error"]?.jsonPrimitive?.contentOrNull?.let { refused.add(it) }
+                    else -> if (r["error"] != null) refused.add(now.name to reason(app, r, remote))
                 }
             }
         }
