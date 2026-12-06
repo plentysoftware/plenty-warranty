@@ -1,9 +1,9 @@
 # screens-p2-warranty-sideways: success
 
-- commit: 9de1ec863cb6281e6533c921e69bac50726a9e46
+- commit: cdbd3cb6552efe8e004d7d681a5f714d12242af2
 - ref: p2-warranty
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/47602510037
-- time: 2026-12-06T04:14:39Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/47609047062
+- time: 2026-12-06T05:57:37Z
 
 ## Errors
 ```
@@ -19,7 +19,7 @@
 - Settings > Warranty list > "Ending soon" means, 30 days: opened a new screen or dialog
 - Settings > Warranty list > About "Ending soon" means: opened a new screen or dialog
 - Settings > Notifications: opened a new screen or dialog
-- Settings > Notifications > Remind me, 30 days before, 7 days before: opened a new screen or dialog
+- Settings > Notifications > Remind me, 30 and 7 days before: opened a new screen or dialog
 - Settings > Notifications > About Remind me: opened a new screen or dialog
 - Settings > Notifications > At about, 9:00 AM: opened a new screen or dialog
 - Settings > Notifications > About At about: opened a new screen or dialog
