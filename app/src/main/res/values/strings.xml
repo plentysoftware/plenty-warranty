@@ -95,7 +95,7 @@
     <string name="wr_f_notes">Notes</string>
     <string name="wr_f_price">Price</string>
     <string name="wr_f_serials">Serial numbers</string>
-    <string name="wr_f_serials_hint">More than one? Put commas between them</string>
+    <string name="wr_f_serials_hint">Commas between more than one</string>
     <string name="wr_f_store">Bought from</string>
     <string name="wr_f_tags">Tags</string>
     <string name="wr_f_tags_hint">Kitchen, work, gift…</string>
@@ -464,4 +464,5 @@
     <string name="wr_export_unlocked_title">This file won\'t be locked</string>
     <string name="wr_export_unlocked_text">You have a backup password, but this file isn\'t locked with it: anyone with the file can read the warranties in it. For a locked file, use Choose what to export at the top of this page.</string>
     <string name="wr_export_anyway">Save it anyway</string>
+    <string name="wr_remind_days_list">%1$s days before</string>
 </resources>
