@@ -18,6 +18,10 @@ Warranties with receipts, photos, manuals and claims; reminders before they end;
 
 - Nothing.
 
+## Fixed during the release checks
+
+- Household check, reinstall: the reminder settings record (`<phone>.reminders`) was left on the old install's name and a second one made (3 records became 4). Restore now takes it over onto this phone's name (`WarrantySync.Restore`, `isReminders`).
+
 ## Known issues
 
 - None known. See the latest screens report for checker noise.

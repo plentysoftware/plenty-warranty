@@ -80,7 +80,7 @@ object WarrantySync {
         val admin = (you?.get("person") as? JsonObject)?.get("admin")?.jsonPrimitive?.booleanOrNull
         if (admin != null) prefs.isAdmin = admin
         // your warranties from an old install or a phone that's off the server become this phone's own first
-        ConnectRestore.run(app, client, Restore(store, client))
+        ConnectRestore.run(app, client, Restore(store, client, prefs))
         pull(app, store, prefs, client)
         pushFiles(app, store, client)
         val refused = push(app, store, prefs, client)
@@ -120,9 +120,15 @@ object WarrantySync {
      * Your warranties from an old install or an old phone (off the server), taken over as this phone's own (see
      * ConnectRestore): the copy already here (or a new one, on a fresh install) is named with this phone's prefix, and
      * the server moves the record onto that name with its history and sharing. Receipts come down after (pullFiles).
-     * Your reminder settings and the household's aren't warranties: they're left where they are.
+     * The household's settings aren't yours: they're left where they are. Your reminder settings come back too and move
+     * onto this phone's name ("<this phone>.reminders"), the one it sends them as, so a reinstall or a new phone never
+     * leaves the old one behind or makes a second.
      */
-    internal class Restore(private val store: WarrantyStore, private val client: ConnectClient) : ConnectRestore.App {
+    internal class Restore(
+        private val store: WarrantyStore,
+        private val client: ConnectClient,
+        private val prefs: WarrantyPrefs,
+    ) : ConnectRestore.App {
         override val collections = listOf(KIND)
         private val before = HashMap<String, Warranty?>() // local id -> what was here before, for discard()
 
@@ -130,8 +136,12 @@ object WarrantySync {
 
         override fun restore(change: ConnectPull.Change): String? {
             val own = client.prefix ?: return null
-            if (change.id == Household.ID || change.id.endsWith(".reminders")) return null
+            if (change.id == Household.ID) return null
             val data = change.data?.let { JSONObject(it.toString()) } ?: return null
+            if (isReminders(change.id, data)) {
+                prefs.takeReminders(data)
+                return REMINDERS_LOCAL_ID
+            }
             if ((data.optString("kind").ifEmpty { "warranty" }) != "warranty") return null
             val here = store.byRemote(change.id)
             val localId = here?.id ?: localIdOf(change.id, own)
@@ -145,10 +155,18 @@ object WarrantySync {
         }
 
         override fun discard(change: ConnectPull.Change, localId: String) {
+            if (localId == REMINDERS_LOCAL_ID) return
             val was = before[localId]
             if (was != null) store.save(was, touch = false) else store.forget(localId)
         }
     }
+
+    /** This phone's reminder settings record is "<this phone>.reminders": its own part of the id. */
+    internal const val REMINDERS_LOCAL_ID = "reminders"
+
+    /** Whether a record is someone's reminder settings (not a warranty, and not the household's). */
+    internal fun isReminders(id: String, data: JSONObject?): Boolean =
+        id != Household.ID && id.endsWith(".$REMINDERS_LOCAL_ID") && (data == null || data.optString("kind") == "prefs")
 
     /** After leaving the server: what came from it goes; yours stay (from your other phones too, now this phone's). */
     fun forget(context: Context) {
@@ -295,7 +313,8 @@ object WarrantySync {
             })
         }
         // your reminder settings, when you've changed them here
-        val prefsId = myPrefix.dropLast(1) + ".reminders"
+        // the same name restore moves an old install's onto (own prefix + REMINDERS_LOCAL_ID)
+        val prefsId = myPrefix + REMINDERS_LOCAL_ID
         if (prefs.remindersUpdated > 0 && prefs.remindersUpdated > Connect.lastSync(app)) {
             send(client, listOf(buildJsonObject {
                 put("c", KIND); put("id", prefsId); put("base", 0); put("share", "private"); put("deleted", false)
