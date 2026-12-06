@@ -117,10 +117,20 @@ object Words {
         else -> "%.1f MB".format(bytes / 1024.0 / 1024.0)
     }
 
-    /** "Days before: 30, 7 and on the day". */
+    /** "30 and 7 days before", "1 day before and on the day", "On the day": short enough for a settings row. */
     fun reminders(c: Context, days: List<Int>): String {
         if (days.isEmpty()) return c.getString(R.string.wr_remind_none)
-        val parts = days.map { if (it == 0) c.getString(R.string.wr_remind_on_day) else c.resources.getQuantityString(R.plurals.wr_remind_days_before, it, it) }
-        return parts.joinToString(", ")
+        val before = days.filter { it > 0 }.sortedDescending()
+        val onDay = 0 in days
+        val first = when {
+            before.isEmpty() -> null
+            before.size == 1 -> c.resources.getQuantityString(R.plurals.wr_remind_days_before, before[0], before[0])
+            else -> c.getString(R.string.wr_remind_days_list, list(c, before.map { it.toString() }))
+        }
+        return when {
+            first == null -> c.getString(R.string.wr_remind_on_day).replaceFirstChar { it.titlecase() }
+            onDay -> first + " " + c.getString(R.string.wr_and) + " " + c.getString(R.string.wr_remind_on_day)
+            else -> first
+        }
     }
 }
