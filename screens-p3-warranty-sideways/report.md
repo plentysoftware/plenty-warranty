@@ -2,7 +2,7 @@
 
 ## Problems
 
-- The screen size 2400x1080 (density 420) didn't take, so this run checks the normal screen
+None found.
 Screen: sideways, 2400x1080, text 1x
 
 
@@ -620,7 +620,7 @@ Settings > About > About Fossify
 
 - Settings > About > Warracker, by sassanix: the ideas (none of its code): opened another app (com.android.chrome)
 
-- Settings > About > schema.org Product (CC BY-SA 3.0), for Find my product: opened a web page in the browser
+- Settings > About > schema.org Product (CC BY-SA 3.0), for Find my product: opened another app (com.android.chrome)
 
 
 ## dark (true black)

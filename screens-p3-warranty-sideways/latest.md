@@ -1,9 +1,9 @@
 # screens-p3-warranty-sideways: success
 
-- commit: 55c6a99195cb6dc32269ed2bb251628d9d5afa06
+- commit: 5824a7bb51691a252fb093d4a0d61262c4340243
 - ref: p3-warranty
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/47656383041
-- time: 2026-12-06T15:48:43Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/47693710856
+- time: 2026-12-06T22:56:59Z
 
 ## Errors
 ```
@@ -106,7 +106,7 @@
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
 - Settings > About > Warracker, by sassanix: the ideas (none of its code): opened another app (com.android.chrome)
-- Settings > About > schema.org Product (CC BY-SA 3.0), for Find my product: opened a web page in the browser
+- Settings > About > schema.org Product (CC BY-SA 3.0), for Find my product: opened another app (com.android.chrome)
 
 ## dark (true black)
 
@@ -129,5 +129,5 @@
 
 ## The icon on the home screen
 
-1 problems
+0 problems
 ```
