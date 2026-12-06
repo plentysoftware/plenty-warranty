@@ -1,9 +1,9 @@
 # build-p2-warranty: success
 
-- commit: 9de1ec863cb6281e6533c921e69bac50726a9e46
+- commit: cdbd3cb6552efe8e004d7d681a5f714d12242af2
 - ref: p2-warranty
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/47602509916
-- time: 2026-12-06T03:28:48Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/47609046945
+- time: 2026-12-06T04:48:36Z
 
 ## Errors
 ```
@@ -49,29 +49,17 @@ w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:366:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:426:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 
-> Task :plenty-apps:commons:compileReleaseJavaWithJavac
 > Task :plenty-apps:commons:compileDebugJavaWithJavac
 > Task :plenty-apps:commons:compressDebugJavaRes
-> Task :plenty-apps:commons:mergeReleaseGeneratedProguardFiles
-> Task :plenty-apps:commons:exportReleaseConsumerProguardFiles
 > Task :plenty-apps:commons:bundleLibCompileToJarDebug
 > Task :plenty-apps:commons:bundleLibRuntimeToJarDebug
-> Task :plenty-apps:commons:bundleLibCompileToJarRelease
+> Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
+> Task :plenty-apps:commons:compileReleaseJavaWithJavac
+> Task :plenty-apps:commons:mergeReleaseGeneratedProguardFiles
+> Task :plenty-apps:commons:exportReleaseConsumerProguardFiles
 > Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
 > Task :plenty-apps:commons:compressReleaseJavaRes
-> Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
-
-> Task :app:compileFossReleaseKotlin
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/App.kt:110:13 'fun startActivityForResult(p0: Intent, p1: Int): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/App.kt:130:17 'fun startActivityForResult(p0: Intent, p1: Int): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/Store.kt:470:21 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/WarrantySettingsActivity.kt:355:13 'fun startActivityForResult(p0: Intent, p1: Int): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/WarrantySettingsActivity.kt:364:13 'fun startActivityForResult(p0: Intent, p1: Int): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/WarrantySettingsActivity.kt:372:15 'fun onActivityResult(requestCode: Int, resultCode: Int, resultData: Intent?): Unit' is deprecated. Deprecated in Java.
-
-> Task :app:compileFossReleaseJavaWithJavac
-> Task :app:mergeFossReleaseGeneratedProguardFiles
-> Task :app:compressFossReleaseJavaRes
+> Task :plenty-apps:commons:bundleLibCompileToJarRelease
 
 > Task :app:compileFossDebugKotlin
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/App.kt:110:13 'fun startActivityForResult(p0: Intent, p1: Int): Unit' is deprecated. Deprecated in Java.
@@ -81,21 +69,33 @@ w: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/WarrantySettingsActivity.kt:364:13 'fun startActivityForResult(p0: Intent, p1: Int): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/WarrantySettingsActivity.kt:372:15 'fun onActivityResult(requestCode: Int, resultCode: Int, resultData: Intent?): Unit' is deprecated. Deprecated in Java.
 
-> Task :app:mergeFossReleaseJavaResource
 > Task :app:compileFossDebugJavaWithJavac
 > Task :app:compressFossDebugJavaRes
+
+> Task :app:compileFossReleaseKotlin
+w: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/App.kt:110:13 'fun startActivityForResult(p0: Intent, p1: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/App.kt:130:17 'fun startActivityForResult(p0: Intent, p1: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/Store.kt:470:21 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
+w: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/WarrantySettingsActivity.kt:355:13 'fun startActivityForResult(p0: Intent, p1: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/WarrantySettingsActivity.kt:364:13 'fun startActivityForResult(p0: Intent, p1: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/WarrantySettingsActivity.kt:372:15 'fun onActivityResult(requestCode: Int, resultCode: Int, resultData: Intent?): Unit' is deprecated. Deprecated in Java.
+
 > Task :app:mergeFossDebugJavaResource
-> Task :app:expandFossReleaseArtProfileWildcards
 > Task :app:dexBuilderFossDebug
 > Task :app:bundleFossDebugClassesToRuntimeJar
 > Task :app:bundleFossDebugClassesToCompileJar
 > Task :app:mergeProjectDexFossDebug
+> Task :app:compileFossReleaseJavaWithJavac
+> Task :app:mergeFossReleaseGeneratedProguardFiles
+> Task :app:compressFossReleaseJavaRes
+> Task :app:mergeFossReleaseJavaResource
 > Task :app:compileFossDebugUnitTestKotlin
 > Task :app:compileFossDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :app:compressFossDebugUnitTestJavaRes
 > Task :app:extractFossDebugUnitTestJavaRes
-> Task :app:mergeLibDexFossDebug
+> Task :app:expandFossReleaseArtProfileWildcards
 > Task :app:testFossDebugUnitTest
+> Task :app:mergeLibDexFossDebug
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
@@ -106,7 +106,7 @@ w: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1796527452519.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1796532287552.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-warranty/plenty-warranty/build/reports/problems/problems-report.html
 
@@ -116,18 +116,18 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 4m 32s
+BUILD SUCCESSFUL in 3m 38s
 139 actionable tasks: 139 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-<testsuite name="org.plentysoftware.warranty.BackupTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-06T03:26:56.751Z" hostname="runnervm5g69j" time="0.194">
-<testsuite name="org.plentysoftware.warranty.CsvTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-06T03:26:56.954Z" hostname="runnervm5g69j" time="0.028">
-<testsuite name="org.plentysoftware.warranty.DatesTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-06T03:26:56.999Z" hostname="runnervm5g69j" time="0.024">
-<testsuite name="org.plentysoftware.warranty.HouseholdTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-06T03:26:57.033Z" hostname="runnervm5g69j" time="0.011">
-<testsuite name="org.plentysoftware.warranty.MoneyTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-06T03:26:57.054Z" hostname="runnervm5g69j" time="0.005">
-<testsuite name="org.plentysoftware.warranty.ProductReaderTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-12-06T03:26:57.070Z" hostname="runnervm5g69j" time="0.241">
-<testsuite name="org.plentysoftware.warranty.RemindersTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-06T03:26:57.316Z" hostname="runnervm5g69j" time="0.02">
-<testsuite name="org.plentysoftware.warranty.SheetTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-06T03:26:57.339Z" hostname="runnervm5g69j" time="0.01">
-<testsuite name="org.plentysoftware.warranty.WarrackerTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-06T03:26:57.351Z" hostname="runnervm5g69j" time="0.031">
-<testsuite name="org.plentysoftware.warranty.Warranty020Test" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-06T03:26:57.392Z" hostname="runnervm5g69j" time="0.029">
-<testsuite name="org.plentysoftware.warranty.WarrantyModelTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-06T03:26:57.424Z" hostname="runnervm5g69j" time="0.019">
+<testsuite name="org.plentysoftware.warranty.BackupTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-06T04:46:58.457Z" hostname="runnervm5g69j" time="0.12">
+<testsuite name="org.plentysoftware.warranty.CsvTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-06T04:46:58.586Z" hostname="runnervm5g69j" time="0.019">
+<testsuite name="org.plentysoftware.warranty.DatesTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-06T04:46:58.612Z" hostname="runnervm5g69j" time="0.014">
+<testsuite name="org.plentysoftware.warranty.HouseholdTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-06T04:46:58.628Z" hostname="runnervm5g69j" time="0.006">
+<testsuite name="org.plentysoftware.warranty.MoneyTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-06T04:46:58.636Z" hostname="runnervm5g69j" time="0.001">
+<testsuite name="org.plentysoftware.warranty.ProductReaderTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-12-06T04:46:58.645Z" hostname="runnervm5g69j" time="0.153">
+<testsuite name="org.plentysoftware.warranty.RemindersTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-06T04:46:58.806Z" hostname="runnervm5g69j" time="0.02">
+<testsuite name="org.plentysoftware.warranty.SheetTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-06T04:46:58.832Z" hostname="runnervm5g69j" time="0.009">
+<testsuite name="org.plentysoftware.warranty.WarrackerTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-06T04:46:58.844Z" hostname="runnervm5g69j" time="0.013">
+<testsuite name="org.plentysoftware.warranty.Warranty020Test" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-06T04:46:58.859Z" hostname="runnervm5g69j" time="0.012">
+<testsuite name="org.plentysoftware.warranty.WarrantyModelTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-06T04:46:58.877Z" hostname="runnervm5g69j" time="0.011">
 ```
