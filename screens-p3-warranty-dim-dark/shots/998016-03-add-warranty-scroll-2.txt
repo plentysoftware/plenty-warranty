@@ -1,4 +1,6 @@
 TextView: Add a warranty
+EditText: Price
+EditText: USD
 TextView: HOW LONG IT'S COVERED
 TextView: 3 months
 TextView: 6 months
@@ -24,5 +26,3 @@ TextView: Tags
 EditText: Kitchen, work, gift…
 TextView: Web page
 EditText: https://
-TextView: Notes
-EditText: Notes

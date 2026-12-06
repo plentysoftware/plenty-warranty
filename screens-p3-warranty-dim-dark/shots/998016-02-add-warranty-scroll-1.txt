@@ -1,4 +1,5 @@
 TextView: Add a warranty
+TextView: WHAT
 TextView: What is it?
 EditText: Washing machine, laptop, drill…
 TextView: Brand
@@ -16,7 +17,3 @@ EditText: Price
 TextView: Currency
 EditText: USD
 TextView: HOW LONG IT'S COVERED
-TextView: 3 months
-TextView: 6 months
-TextView: 1 year
-TextView: 2 years

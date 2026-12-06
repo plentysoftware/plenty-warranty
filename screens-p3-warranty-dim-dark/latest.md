@@ -1,9 +1,9 @@
 # screens-p3-warranty-dim-dark: success
 
-- commit: 55c6a99195cb6dc32269ed2bb251628d9d5afa06
+- commit: 5824a7bb51691a252fb093d4a0d61262c4340243
 - ref: p3-warranty
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/47656383041
-- time: 2026-12-06T19:14:04Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/47693710856
+- time: 2026-12-06T23:09:04Z
 
 ## Errors
 ```
@@ -89,7 +89,7 @@ w: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796566835333.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796594187190.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-warranty/plenty-warranty/build/reports/problems/problems-report.html
 
@@ -99,7 +99,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 54s
+BUILD SUCCESSFUL in 1m 35s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: dim-dark, 1080x2400, text 1x
