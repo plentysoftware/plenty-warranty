@@ -1,6 +1,4 @@
 TextView: Add a warranty
-TextView: Serial numbers
-EditText: More than one? Put commas between them
 TextView: Category
 TextView: WHEN AND WHERE
 TextView: Bought
@@ -20,3 +18,4 @@ TextView: 5 years
 TextView: For life
 TextView: Other
 TextView: Until a date
+TextView: None

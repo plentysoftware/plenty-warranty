@@ -1,8 +1,4 @@
 TextView: Add a warranty
-TextView: None
-TextView: Ends 12/06/2027 · Ends in 12 months
-TextView: Kind of warranty
-AutoCompleteTextView: Manufacturer, extended…
 TextView: In Australia, the Australian Consumer Law can cover a fault for longer than the maker's warranty. Keep the receipt even after the warranty ends.
 TextView: RECEIPTS AND FILES
 TextView: + receipt
@@ -16,3 +12,6 @@ TextView: Web page
 EditText: https://
 TextView: Notes
 EditText: Notes
+TextView: WHERE IT'S KEPT
+TextView: On this phone
+TextView: Yours, the household's, or just some people's
