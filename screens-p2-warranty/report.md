@@ -268,10 +268,10 @@ Settings > Notifications
 
 - Settings > Notifications: opened a new screen or dialog
 
-![Settings > Notifications > Remind me, 30 days before, 7 days before](shots/058-settings-notifications-remind-me-30-days-before-7-days-befor.png)  
-Settings > Notifications > Remind me, 30 days before, 7 days before
+![Settings > Notifications > Remind me, 30 and 7 days before](shots/058-settings-notifications-remind-me-30-and-7-days-before.png)  
+Settings > Notifications > Remind me, 30 and 7 days before
 
-- Settings > Notifications > Remind me, 30 days before, 7 days before: opened a new screen or dialog
+- Settings > Notifications > Remind me, 30 and 7 days before: opened a new screen or dialog
 
 ![Settings > Notifications > About Remind me](shots/059-settings-notifications-about-remind-me.png)  
 Settings > Notifications > About Remind me
