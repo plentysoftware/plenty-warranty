@@ -148,29 +148,26 @@ Settings > Plenty Connect > Settings > Make it yours
 
 - Settings > Plenty Connect > Settings > Make it yours: opened a new screen or dialog
 
-![Settings > Plenty Connect > Settings > Accessibility](shots/035-settings-plenty-connect-settings-accessibility.png)  
-Settings > Plenty Connect > Settings > Accessibility
+- Settings > Plenty Connect > Settings > Accessibility: opened another app (com.google.android.apps.nexuslauncher)
 
-- Settings > Plenty Connect > Settings > Accessibility: opened a new screen or dialog
-
-![Settings > Plenty Connect > Settings > Language and region](shots/036-settings-plenty-connect-settings-language-and-region.png)  
+![Settings > Plenty Connect > Settings > Language and region](shots/035-settings-plenty-connect-settings-language-and-region.png)  
 Settings > Plenty Connect > Settings > Language and region
 
 - Settings > Plenty Connect > Settings > Language and region: opened a new screen or dialog
 
-![Settings > Plenty Connect > Settings > Format](shots/037-settings-plenty-connect-settings-format.png)  
+![Settings > Plenty Connect > Settings > Format](shots/036-settings-plenty-connect-settings-format.png)  
 Settings > Plenty Connect > Settings > Format
 
 - Settings > Plenty Connect > Settings > Format: opened a new screen or dialog
 
-![Settings > Plenty Connect > Settings > Privacy and security](shots/038-settings-plenty-connect-settings-privacy-and-security.png)  
+![Settings > Plenty Connect > Settings > Privacy and security](shots/037-settings-plenty-connect-settings-privacy-and-security.png)  
 Settings > Plenty Connect > Settings > Privacy and security
 
 - Settings > Plenty Connect > Settings > Privacy and security: opened a new screen or dialog
 
 - Settings > Plenty Connect > Settings > Help: opened another app (com.android.chrome)
 
-![Settings > Plenty Connect > Settings > About](shots/039-settings-plenty-connect-settings-about.png)  
+![Settings > Plenty Connect > Settings > About](shots/038-settings-plenty-connect-settings-about.png)  
 Settings > Plenty Connect > Settings > About
 
 - Settings > Plenty Connect > Settings > About: opened a new screen or dialog
@@ -181,56 +178,56 @@ Settings > Plenty Connect > Settings > About
 
 - Settings > Plenty Connect > Claims, tab 2 of 4: changed something on the page
 
-![Settings > Plenty Connect > Claims, tab 2 of 4 (changed)](shots/040-settings-plenty-connect-claims-tab-2-of-4-changed.png)  
+![Settings > Plenty Connect > Claims, tab 2 of 4 (changed)](shots/039-settings-plenty-connect-claims-tab-2-of-4-changed.png)  
 Settings > Plenty Connect > Claims, tab 2 of 4 (changed)
 
 - Settings > Plenty Connect > Receipts, tab 3 of 4: changed something on the page
 
-![Settings > Plenty Connect > Receipts, tab 3 of 4 (changed)](shots/041-settings-plenty-connect-receipts-tab-3-of-4-changed.png)  
+![Settings > Plenty Connect > Receipts, tab 3 of 4 (changed)](shots/040-settings-plenty-connect-receipts-tab-3-of-4-changed.png)  
 Settings > Plenty Connect > Receipts, tab 3 of 4 (changed)
 
 - Settings > Plenty Connect > Stats, tab 4 of 4: changed something on the page
 
-![Settings > Plenty Connect > Stats, tab 4 of 4 (changed)](shots/042-settings-plenty-connect-stats-tab-4-of-4-changed.png)  
+![Settings > Plenty Connect > Stats, tab 4 of 4 (changed)](shots/041-settings-plenty-connect-stats-tab-4-of-4-changed.png)  
 Settings > Plenty Connect > Stats, tab 4 of 4 (changed)
 
 
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:JwZwa_zfKASiu5D7SP9wjh5eCbf2uvZQt3EBx4Ist99k87etKQ", "dev__4a-XZ0Q.", "removed", null], ["s1:vXoT1oIk_dhM73DN5A-1c4hq1G8IwglIkuJlU0b3kRb4bxGOuFA", "dev_L_Mj08Yr.", "on", null], ["s1:EFaiM7QX7glCC1NTnZBYfFk_ZOcDm2Zs_x9nDjeJSTO78haxeN8_NJKHobQhS8z3iVFTLHnQ", "dev_mbietNvx.", "on", null]], "records": {"warranties": {"dev_L_Mj08Yr.": 1, "dev_mbietNvx.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:eTCkll1-yNzm1uHayhR1Y4hCiHF7-viPTGZqMBwkDEGdc0Ml6g", "dev_sioQcfim.", "removed", null], ["s1:yLIN-7qLfJFO4B4wd0NVGrQW3FVtDNI7nY2kvaCB-SZKVcrmOR8", "dev_U6cGHO1H.", "on", null], ["s1:Tm7a9oZoO_UeHDUZxKNfjZW7AaKJu0VZiiNF8ZjrDn8XrSEqtUz1vfVrd5RnIeqHtVlF2TK0", "dev_XCpc6q_Y.", "on", null]], "records": {"warranties": {"dev_U6cGHO1H.": 1, "dev_XCpc6q_Y.": 1}}}
 
-![reinstalled: first open 1](shots/043-reinstalled-first-open-1.png)  
+![reinstalled: first open 1](shots/042-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-![reinstalled: first open 2](shots/044-reinstalled-first-open-2.png)  
+![reinstalled: first open 2](shots/043-reinstalled-first-open-2.png)  
 reinstalled: first open 2
 
-![reinstalled: first open 3](shots/045-reinstalled-first-open-3.png)  
+![reinstalled: first open 3](shots/044-reinstalled-first-open-3.png)  
 reinstalled: first open 3
 
-![reinstalled: after Use Plenty Connect](shots/046-reinstalled-after-use-plenty-connect.png)  
+![reinstalled: after Use Plenty Connect](shots/045-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["s1:JwZwa_zfKASiu5D7SP9wjh5eCbf2uvZQt3EBx4Ist99k87etKQ", "dev__4a-XZ0Q.", "removed", null], ["s1:vXoT1oIk_dhM73DN5A-1c4hq1G8IwglIkuJlU0b3kRb4bxGOuFA", "dev_L_Mj08Yr.", "on", null], ["s1:EFaiM7QX7glCC1NTnZBYfFk_ZOcDm2Zs_x9nDjeJSTO78haxeN8_NJKHobQhS8z3iVFTLHnQ", "dev_mbietNvx.", "removed", "dev_KenRR4a1FkiR"], ["s1:EFaiM7QX7glCC1NTnZBYfFk_ZOcDm2Zs_x9nDjeJSTO78haxeN8_NJKHobQhS8z3iVFTLHnQ", "dev_KenRR4a1.", "on", null]], "records": {"warranties": {"dev_KenRR4a1.": 1, "dev_L_Mj08Yr.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:eTCkll1-yNzm1uHayhR1Y4hCiHF7-viPTGZqMBwkDEGdc0Ml6g", "dev_sioQcfim.", "removed", null], ["s1:yLIN-7qLfJFO4B4wd0NVGrQW3FVtDNI7nY2kvaCB-SZKVcrmOR8", "dev_U6cGHO1H.", "on", null], ["s1:Tm7a9oZoO_UeHDUZxKNfjZW7AaKJu0VZiiNF8ZjrDn8XrSEqtUz1vfVrd5RnIeqHtVlF2TK0", "dev_XCpc6q_Y.", "removed", "dev_xmDBpkObsRyu"], ["s1:Tm7a9oZoO_UeHDUZxKNfjZW7AaKJu0VZiiNF8ZjrDn8XrSEqtUz1vfVrd5RnIeqHtVlF2TK0", "dev_xmDBpkOb.", "on", null]], "records": {"warranties": {"dev_U6cGHO1H.": 1, "dev_xmDBpkOb.": 1}}}
 
-![reinstalled: main screen](shots/047-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/046-reinstalled-main-screen.png)  
 reinstalled: main screen
 
-![Plenty Connect page](shots/048-plenty-connect-page.png)  
+![Plenty Connect page](shots/047-plenty-connect-page.png)  
 Plenty Connect page
 
-![left Plenty Connect](shots/049-left-plenty-connect.png)  
+![left Plenty Connect](shots/048-left-plenty-connect.png)  
 left Plenty Connect
 
-- left and joined again: {"devices": [["s1:JwZwa_zfKASiu5D7SP9wjh5eCbf2uvZQt3EBx4Ist99k87etKQ", "dev__4a-XZ0Q.", "removed", null], ["s1:vXoT1oIk_dhM73DN5A-1c4hq1G8IwglIkuJlU0b3kRb4bxGOuFA", "dev_L_Mj08Yr.", "on", null], ["s1:EFaiM7QX7glCC1NTnZBYfFk_ZOcDm2Zs_x9nDjeJSTO78haxeN8_NJKHobQhS8z3iVFTLHnQ", "dev_mbietNvx.", "removed", "dev_KenRR4a1FkiR"], ["s1:EFaiM7QX7glCC1NTnZBYfFk_ZOcDm2Zs_x9nDjeJSTO78haxeN8_NJKHobQhS8z3iVFTLHnQ", "dev_KenRR4a1.", "on", null]], "records": {"warranties": {"dev_KenRR4a1.": 1, "dev_L_Mj08Yr.": 1}}}
+- left and joined again: {"devices": [["s1:eTCkll1-yNzm1uHayhR1Y4hCiHF7-viPTGZqMBwkDEGdc0Ml6g", "dev_sioQcfim.", "removed", null], ["s1:yLIN-7qLfJFO4B4wd0NVGrQW3FVtDNI7nY2kvaCB-SZKVcrmOR8", "dev_U6cGHO1H.", "on", null], ["s1:Tm7a9oZoO_UeHDUZxKNfjZW7AaKJu0VZiiNF8ZjrDn8XrSEqtUz1vfVrd5RnIeqHtVlF2TK0", "dev_XCpc6q_Y.", "removed", "dev_xmDBpkObsRyu"], ["s1:Tm7a9oZoO_UeHDUZxKNfjZW7AaKJu0VZiiNF8ZjrDn8XrSEqtUz1vfVrd5RnIeqHtVlF2TK0", "dev_xmDBpkOb.", "on", null]], "records": {"warranties": {"dev_U6cGHO1H.": 1, "dev_xmDBpkOb.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
 - Sam: shares a calendar (Sam's footy), a note (Holiday ideas) and a list (Camping gear) with Declan, can edit;
   keeps a diary note and a text to himself (Declan must not see them).
 - The household: Family calendar (with Dinner at Nan's), School terms (a calendar link, from the server),
-  Groceries list, a Wi-Fi note (view only), Aunty May (a family contact), a library card in Wallet.
+  Groceries shopping list, a Wi-Fi note (view only), Aunty May (a family contact), a library card in Wallet.
 - Declan's old phone (removed from the server): one of each thing for every app, "From your old phone (…)". They must come back.
 - Declan's work phone (still on the server): one of each, "From your other phone (…)". They stay that phone's.
 - Recordings (with their audio): from the old phone, a plain one, a WAV meeting with a description, transcript and markers, a FLAC
@@ -241,5 +238,5 @@ left Plenty Connect
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.20.0 on port 8787, data in /tmp/household-zIk2gW
+Plenty Connect 0.20.0 on port 8787, data in /tmp/household-egyi2D
 ```
