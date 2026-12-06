@@ -1,9 +1,9 @@
 # household-p2-warranty-release: success
 
-- commit: 9de1ec863cb6281e6533c921e69bac50726a9e46
+- commit: cdbd3cb6552efe8e004d7d681a5f714d12242af2
 - ref: p2-warranty
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/47602510091
-- time: 2026-12-06T03:49:16Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/47609047043
+- time: 2026-12-06T05:07:43Z
 
 ## Errors
 ```
@@ -62,7 +62,7 @@ w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-co
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796527962698.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796532539469.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -72,7 +72,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 3m 5s
+BUILD SUCCESSFUL in 4m 23s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 /home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
@@ -112,7 +112,7 @@ Screen: normal, 1080x2400
 - Settings > Plenty Connect > Settings > Notifications: opened a new screen or dialog
 - Settings > Plenty Connect > Settings > Permissions: opened a new screen or dialog
 - Settings > Plenty Connect > Settings > Make it yours: opened a new screen or dialog
-- Settings > Plenty Connect > Settings > Accessibility: opened another app (com.google.android.apps.nexuslauncher)
+- Settings > Plenty Connect > Settings > Accessibility: opened a new screen or dialog
 - Settings > Plenty Connect > Settings > Language and region: opened a new screen or dialog
 - Settings > Plenty Connect > Settings > Format: opened a new screen or dialog
 - Settings > Plenty Connect > Settings > Privacy and security: opened a new screen or dialog
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:eTCkll1-yNzm1uHayhR1Y4hCiHF7-viPTGZqMBwkDEGdc0Ml6g", "dev_sioQcfim.", "removed", null], ["s1:yLIN-7qLfJFO4B4wd0NVGrQW3FVtDNI7nY2kvaCB-SZKVcrmOR8", "dev_U6cGHO1H.", "on", null], ["s1:Tm7a9oZoO_UeHDUZxKNfjZW7AaKJu0VZiiNF8ZjrDn8XrSEqtUz1vfVrd5RnIeqHtVlF2TK0", "dev_XCpc6q_Y.", "on", null]], "records": {"warranties": {"dev_U6cGHO1H.": 1, "dev_XCpc6q_Y.": 1}}}
-- uninstalled and installed again: {"devices": [["s1:eTCkll1-yNzm1uHayhR1Y4hCiHF7-viPTGZqMBwkDEGdc0Ml6g", "dev_sioQcfim.", "removed", null], ["s1:yLIN-7qLfJFO4B4wd0NVGrQW3FVtDNI7nY2kvaCB-SZKVcrmOR8", "dev_U6cGHO1H.", "on", null], ["s1:Tm7a9oZoO_UeHDUZxKNfjZW7AaKJu0VZiiNF8ZjrDn8XrSEqtUz1vfVrd5RnIeqHtVlF2TK0", "dev_XCpc6q_Y.", "removed", "dev_xmDBpkObsRyu"], ["s1:Tm7a9oZoO_UeHDUZxKNfjZW7AaKJu0VZiiNF8ZjrDn8XrSEqtUz1vfVrd5RnIeqHtVlF2TK0", "dev_xmDBpkOb.", "on", null]], "records": {"warranties": {"dev_U6cGHO1H.": 1, "dev_xmDBpkOb.": 1}}}
-- left and joined again: {"devices": [["s1:eTCkll1-yNzm1uHayhR1Y4hCiHF7-viPTGZqMBwkDEGdc0Ml6g", "dev_sioQcfim.", "removed", null], ["s1:yLIN-7qLfJFO4B4wd0NVGrQW3FVtDNI7nY2kvaCB-SZKVcrmOR8", "dev_U6cGHO1H.", "on", null], ["s1:Tm7a9oZoO_UeHDUZxKNfjZW7AaKJu0VZiiNF8ZjrDn8XrSEqtUz1vfVrd5RnIeqHtVlF2TK0", "dev_XCpc6q_Y.", "removed", "dev_xmDBpkObsRyu"], ["s1:Tm7a9oZoO_UeHDUZxKNfjZW7AaKJu0VZiiNF8ZjrDn8XrSEqtUz1vfVrd5RnIeqHtVlF2TK0", "dev_xmDBpkOb.", "on", null]], "records": {"warranties": {"dev_U6cGHO1H.": 1, "dev_xmDBpkOb.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:SJSmYAiKNuLfEgBOfM5mf58HSobxOh7DDKq2a2tYJwsEtLawyg", "dev_yFhQgf5a.", "removed", null], ["s1:u8jJMvSRY7Ud-VoQwa3oGdek_e5Qhw3_rIfNFxsb0R02eaTR-X0", "dev_QdY29822.", "on", null], ["s1:7kKSREW1KjlHDDgsRU6Zphwiro8o_jjmlM7WKj-Na0N6EVQ_Al6DFfpHgjOjjSeigV-KK0xh", "dev_hwFPoGE7.", "on", null]], "records": {"warranties": {"dev_QdY29822.": 1, "dev_hwFPoGE7.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:SJSmYAiKNuLfEgBOfM5mf58HSobxOh7DDKq2a2tYJwsEtLawyg", "dev_yFhQgf5a.", "removed", null], ["s1:u8jJMvSRY7Ud-VoQwa3oGdek_e5Qhw3_rIfNFxsb0R02eaTR-X0", "dev_QdY29822.", "on", null], ["s1:7kKSREW1KjlHDDgsRU6Zphwiro8o_jjmlM7WKj-Na0N6EVQ_Al6DFfpHgjOjjSeigV-KK0xh", "dev_hwFPoGE7.", "removed", "dev_42qzUubVsPcm"], ["s1:7kKSREW1KjlHDDgsRU6Zphwiro8o_jjmlM7WKj-Na0N6EVQ_Al6DFfpHgjOjjSeigV-KK0xh", "dev_42qzUubV.", "on", null]], "records": {"warranties": {"dev_42qzUubV.": 1, "dev_QdY29822.": 1}}}
+- left and joined again: {"devices": [["s1:SJSmYAiKNuLfEgBOfM5mf58HSobxOh7DDKq2a2tYJwsEtLawyg", "dev_yFhQgf5a.", "removed", null], ["s1:u8jJMvSRY7Ud-VoQwa3oGdek_e5Qhw3_rIfNFxsb0R02eaTR-X0", "dev_QdY29822.", "on", null], ["s1:7kKSREW1KjlHDDgsRU6Zphwiro8o_jjmlM7WKj-Na0N6EVQ_Al6DFfpHgjOjjSeigV-KK0xh", "dev_hwFPoGE7.", "removed", "dev_42qzUubVsPcm"], ["s1:7kKSREW1KjlHDDgsRU6Zphwiro8o_jjmlM7WKj-Na0N6EVQ_Al6DFfpHgjOjjSeigV-KK0xh", "dev_42qzUubV.", "on", null]], "records": {"warranties": {"dev_42qzUubV.": 1, "dev_QdY29822.": 1}}}
 2 problems
 ```

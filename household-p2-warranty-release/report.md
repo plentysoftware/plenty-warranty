@@ -148,26 +148,29 @@ Settings > Plenty Connect > Settings > Make it yours
 
 - Settings > Plenty Connect > Settings > Make it yours: opened a new screen or dialog
 
-- Settings > Plenty Connect > Settings > Accessibility: opened another app (com.google.android.apps.nexuslauncher)
+![Settings > Plenty Connect > Settings > Accessibility](shots/035-settings-plenty-connect-settings-accessibility.png)  
+Settings > Plenty Connect > Settings > Accessibility
 
-![Settings > Plenty Connect > Settings > Language and region](shots/035-settings-plenty-connect-settings-language-and-region.png)  
+- Settings > Plenty Connect > Settings > Accessibility: opened a new screen or dialog
+
+![Settings > Plenty Connect > Settings > Language and region](shots/036-settings-plenty-connect-settings-language-and-region.png)  
 Settings > Plenty Connect > Settings > Language and region
 
 - Settings > Plenty Connect > Settings > Language and region: opened a new screen or dialog
 
-![Settings > Plenty Connect > Settings > Format](shots/036-settings-plenty-connect-settings-format.png)  
+![Settings > Plenty Connect > Settings > Format](shots/037-settings-plenty-connect-settings-format.png)  
 Settings > Plenty Connect > Settings > Format
 
 - Settings > Plenty Connect > Settings > Format: opened a new screen or dialog
 
-![Settings > Plenty Connect > Settings > Privacy and security](shots/037-settings-plenty-connect-settings-privacy-and-security.png)  
+![Settings > Plenty Connect > Settings > Privacy and security](shots/038-settings-plenty-connect-settings-privacy-and-security.png)  
 Settings > Plenty Connect > Settings > Privacy and security
 
 - Settings > Plenty Connect > Settings > Privacy and security: opened a new screen or dialog
 
 - Settings > Plenty Connect > Settings > Help: opened another app (com.android.chrome)
 
-![Settings > Plenty Connect > Settings > About](shots/038-settings-plenty-connect-settings-about.png)  
+![Settings > Plenty Connect > Settings > About](shots/039-settings-plenty-connect-settings-about.png)  
 Settings > Plenty Connect > Settings > About
 
 - Settings > Plenty Connect > Settings > About: opened a new screen or dialog
@@ -178,49 +181,49 @@ Settings > Plenty Connect > Settings > About
 
 - Settings > Plenty Connect > Claims, tab 2 of 4: changed something on the page
 
-![Settings > Plenty Connect > Claims, tab 2 of 4 (changed)](shots/039-settings-plenty-connect-claims-tab-2-of-4-changed.png)  
+![Settings > Plenty Connect > Claims, tab 2 of 4 (changed)](shots/040-settings-plenty-connect-claims-tab-2-of-4-changed.png)  
 Settings > Plenty Connect > Claims, tab 2 of 4 (changed)
 
 - Settings > Plenty Connect > Receipts, tab 3 of 4: changed something on the page
 
-![Settings > Plenty Connect > Receipts, tab 3 of 4 (changed)](shots/040-settings-plenty-connect-receipts-tab-3-of-4-changed.png)  
+![Settings > Plenty Connect > Receipts, tab 3 of 4 (changed)](shots/041-settings-plenty-connect-receipts-tab-3-of-4-changed.png)  
 Settings > Plenty Connect > Receipts, tab 3 of 4 (changed)
 
 - Settings > Plenty Connect > Stats, tab 4 of 4: changed something on the page
 
-![Settings > Plenty Connect > Stats, tab 4 of 4 (changed)](shots/041-settings-plenty-connect-stats-tab-4-of-4-changed.png)  
+![Settings > Plenty Connect > Stats, tab 4 of 4 (changed)](shots/042-settings-plenty-connect-stats-tab-4-of-4-changed.png)  
 Settings > Plenty Connect > Stats, tab 4 of 4 (changed)
 
 
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:eTCkll1-yNzm1uHayhR1Y4hCiHF7-viPTGZqMBwkDEGdc0Ml6g", "dev_sioQcfim.", "removed", null], ["s1:yLIN-7qLfJFO4B4wd0NVGrQW3FVtDNI7nY2kvaCB-SZKVcrmOR8", "dev_U6cGHO1H.", "on", null], ["s1:Tm7a9oZoO_UeHDUZxKNfjZW7AaKJu0VZiiNF8ZjrDn8XrSEqtUz1vfVrd5RnIeqHtVlF2TK0", "dev_XCpc6q_Y.", "on", null]], "records": {"warranties": {"dev_U6cGHO1H.": 1, "dev_XCpc6q_Y.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:SJSmYAiKNuLfEgBOfM5mf58HSobxOh7DDKq2a2tYJwsEtLawyg", "dev_yFhQgf5a.", "removed", null], ["s1:u8jJMvSRY7Ud-VoQwa3oGdek_e5Qhw3_rIfNFxsb0R02eaTR-X0", "dev_QdY29822.", "on", null], ["s1:7kKSREW1KjlHDDgsRU6Zphwiro8o_jjmlM7WKj-Na0N6EVQ_Al6DFfpHgjOjjSeigV-KK0xh", "dev_hwFPoGE7.", "on", null]], "records": {"warranties": {"dev_QdY29822.": 1, "dev_hwFPoGE7.": 1}}}
 
-![reinstalled: first open 1](shots/042-reinstalled-first-open-1.png)  
+![reinstalled: first open 1](shots/043-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-![reinstalled: first open 2](shots/043-reinstalled-first-open-2.png)  
+![reinstalled: first open 2](shots/044-reinstalled-first-open-2.png)  
 reinstalled: first open 2
 
-![reinstalled: first open 3](shots/044-reinstalled-first-open-3.png)  
+![reinstalled: first open 3](shots/045-reinstalled-first-open-3.png)  
 reinstalled: first open 3
 
-![reinstalled: after Use Plenty Connect](shots/045-reinstalled-after-use-plenty-connect.png)  
+![reinstalled: after Use Plenty Connect](shots/046-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["s1:eTCkll1-yNzm1uHayhR1Y4hCiHF7-viPTGZqMBwkDEGdc0Ml6g", "dev_sioQcfim.", "removed", null], ["s1:yLIN-7qLfJFO4B4wd0NVGrQW3FVtDNI7nY2kvaCB-SZKVcrmOR8", "dev_U6cGHO1H.", "on", null], ["s1:Tm7a9oZoO_UeHDUZxKNfjZW7AaKJu0VZiiNF8ZjrDn8XrSEqtUz1vfVrd5RnIeqHtVlF2TK0", "dev_XCpc6q_Y.", "removed", "dev_xmDBpkObsRyu"], ["s1:Tm7a9oZoO_UeHDUZxKNfjZW7AaKJu0VZiiNF8ZjrDn8XrSEqtUz1vfVrd5RnIeqHtVlF2TK0", "dev_xmDBpkOb.", "on", null]], "records": {"warranties": {"dev_U6cGHO1H.": 1, "dev_xmDBpkOb.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:SJSmYAiKNuLfEgBOfM5mf58HSobxOh7DDKq2a2tYJwsEtLawyg", "dev_yFhQgf5a.", "removed", null], ["s1:u8jJMvSRY7Ud-VoQwa3oGdek_e5Qhw3_rIfNFxsb0R02eaTR-X0", "dev_QdY29822.", "on", null], ["s1:7kKSREW1KjlHDDgsRU6Zphwiro8o_jjmlM7WKj-Na0N6EVQ_Al6DFfpHgjOjjSeigV-KK0xh", "dev_hwFPoGE7.", "removed", "dev_42qzUubVsPcm"], ["s1:7kKSREW1KjlHDDgsRU6Zphwiro8o_jjmlM7WKj-Na0N6EVQ_Al6DFfpHgjOjjSeigV-KK0xh", "dev_42qzUubV.", "on", null]], "records": {"warranties": {"dev_42qzUubV.": 1, "dev_QdY29822.": 1}}}
 
-![reinstalled: main screen](shots/046-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/047-reinstalled-main-screen.png)  
 reinstalled: main screen
 
-![Plenty Connect page](shots/047-plenty-connect-page.png)  
+![Plenty Connect page](shots/048-plenty-connect-page.png)  
 Plenty Connect page
 
-![left Plenty Connect](shots/048-left-plenty-connect.png)  
+![left Plenty Connect](shots/049-left-plenty-connect.png)  
 left Plenty Connect
 
-- left and joined again: {"devices": [["s1:eTCkll1-yNzm1uHayhR1Y4hCiHF7-viPTGZqMBwkDEGdc0Ml6g", "dev_sioQcfim.", "removed", null], ["s1:yLIN-7qLfJFO4B4wd0NVGrQW3FVtDNI7nY2kvaCB-SZKVcrmOR8", "dev_U6cGHO1H.", "on", null], ["s1:Tm7a9oZoO_UeHDUZxKNfjZW7AaKJu0VZiiNF8ZjrDn8XrSEqtUz1vfVrd5RnIeqHtVlF2TK0", "dev_XCpc6q_Y.", "removed", "dev_xmDBpkObsRyu"], ["s1:Tm7a9oZoO_UeHDUZxKNfjZW7AaKJu0VZiiNF8ZjrDn8XrSEqtUz1vfVrd5RnIeqHtVlF2TK0", "dev_xmDBpkOb.", "on", null]], "records": {"warranties": {"dev_U6cGHO1H.": 1, "dev_xmDBpkOb.": 1}}}
+- left and joined again: {"devices": [["s1:SJSmYAiKNuLfEgBOfM5mf58HSobxOh7DDKq2a2tYJwsEtLawyg", "dev_yFhQgf5a.", "removed", null], ["s1:u8jJMvSRY7Ud-VoQwa3oGdek_e5Qhw3_rIfNFxsb0R02eaTR-X0", "dev_QdY29822.", "on", null], ["s1:7kKSREW1KjlHDDgsRU6Zphwiro8o_jjmlM7WKj-Na0N6EVQ_Al6DFfpHgjOjjSeigV-KK0xh", "dev_hwFPoGE7.", "removed", "dev_42qzUubVsPcm"], ["s1:7kKSREW1KjlHDDgsRU6Zphwiro8o_jjmlM7WKj-Na0N6EVQ_Al6DFfpHgjOjjSeigV-KK0xh", "dev_42qzUubV.", "on", null]], "records": {"warranties": {"dev_42qzUubV.": 1, "dev_QdY29822.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -238,5 +241,5 @@ left Plenty Connect
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.20.0 on port 8787, data in /tmp/household-egyi2D
+Plenty Connect 0.20.0 on port 8787, data in /tmp/household-NneOhe
 ```
