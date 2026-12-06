@@ -1,6 +1,5 @@
 TextView: Add a warranty
-TextView: Serial numbers
-EditText: More than one? Put commas between them
+EditText: Commas between more than one
 TextView: Category
 TextView: WHEN AND WHERE
 TextView: Bought
