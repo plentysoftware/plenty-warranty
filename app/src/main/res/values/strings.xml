@@ -439,6 +439,8 @@
     <string name="wr_sync_refused">Your Plenty Connect server didn\'t take it. It\'s kept on this phone and goes again next time.</string>
     <!-- one warranty the server didn't keep: its name, then why (in plain words) -->
     <string name="wr_sync_named">“%1$s”: %2$s</string>
+    <!-- the same, for one with no name yet (%1$s is empty, %2$s is why) -->
+    <string name="wr_sync_unnamed">A warranty wasn\'t kept%1$s: %2$s</string>
     <plurals name="wr_sync_more">
         <item quantity="one">(%1$d more warranty wasn\'t kept either.)</item>
         <item quantity="other">(%1$d more warranties weren\'t kept either.)</item>
