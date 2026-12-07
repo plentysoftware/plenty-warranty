@@ -1,133 +1,133 @@
 # household-release: success
 
-- commit: cdbd3cb6552efe8e004d7d681a5f714d12242af2
+- commit: 5824a7bb51691a252fb093d4a0d61262c4340243
 - ref: main
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/47615616057
-- time: 2026-12-06T06:29:54Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/47724767271
+- time: 2026-12-07T02:07:02Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/contacts/Contact.kt:261:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/FingerprintTab.kt:22:35 'constructor(): Handler' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/MyRecyclerView.kt:20:37 'constructor(): Handler' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/MyRecyclerView.kt:232:23 'val adapterPosition: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/RenamePatternTab.kt:135:24 Java type mismatch: inferred type is 'Date?', but 'Date' was expected.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuItemPopup.kt:124:35 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuItemPopup.kt:124:50 'val width: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:35 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:50 'val width: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:253:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:266:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/FamilyContacts.kt:301:24 Unnecessary non-null assertion (!!) on a non-null receiver of type 'JsonObject'.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:54:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:55:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:56:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:57:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsFile.kt:137:25 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:480:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyEverything.kt:589:26 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyTransferActivity.kt:333:52 Condition is always 'true'.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/sync/SyncCore.kt:284:33 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Pair<String, FileRef>'.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/theme/PlentyRegion.kt:84:45 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/ui/PlentyUi.kt:390:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:155:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:156:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:344:20 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:366:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:426:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-
-> Task :plenty-apps:commons:compileReleaseJavaWithJavac
-> Task :plenty-apps:commons:mergeReleaseGeneratedProguardFiles
-> Task :plenty-apps:commons:exportReleaseConsumerProguardFiles
-> Task :plenty-apps:commons:compressReleaseJavaRes
-> Task :plenty-apps:commons:bundleLibCompileToJarRelease
-> Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
-
-> Task :app:compileFossReleaseKotlin
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/JoinQr.kt:167:18 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/SignInActivity.kt:35:50 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
-
-> Task :app:compileFossReleaseJavaWithJavac
-> Task :app:mergeFossReleaseGeneratedProguardFiles
-> Task :app:compressFossReleaseJavaRes
-> Task :app:mergeFossReleaseJavaResource
-> Task :app:expandFossReleaseArtProfileWildcards
-> Task :app:minifyFossReleaseWithR8
-> Task :app:compileFossReleaseArtProfile
-> Task :app:convertShrunkResourcesToBinaryFossRelease
-> Task :app:optimizeFossReleaseResources
-> Task :app:packageFossRelease
-> Task :app:createFossReleaseApkListingFileRedirect
-> Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796537577780.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/build/reports/problems/problems-report.html
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD SUCCESSFUL in 3m 5s
-69 actionable tasks: 69 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-/home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-Screen: normal, 1080x2400
-
-## Plenty Connect app first
-
-- the Plenty Connect app joined the test household
-
-## light
-
-- light: main screen: opened From your old phone (warranty). Bosch. Covered. Ends in 21 months
-- light: main screen: opened From your other phone (warranty). Bosch. Covered. Ends in 21 months
-- light: tab Warranties, tab 1 of 4: opened From your old phone (warranty). Bosch. Covered. Ends in 21 months
-- Settings > Plenty Connect: opened a new screen or dialog
-- Settings > Plenty Connect > Sync now: opened a new screen or dialog
-- Settings > Plenty Connect > Settings: opened a new screen or dialog
-- Settings > Plenty Connect > Settings > Plenty Connect: opened a new screen or dialog
-- Settings > Plenty Connect > Settings > Other ways to sync: opened a new screen or dialog
-- Settings > Plenty Connect > Settings > Your data: opened a new screen or dialog
-- Settings > Plenty Connect > Settings > Recycle bin: opened a new screen or dialog
-- Settings > Plenty Connect > Settings > New warranties: opened a new screen or dialog
-- Settings > Plenty Connect > Settings > Warranty list: opened a new screen or dialog
-- Settings > Plenty Connect > Settings > Notifications: opened a new screen or dialog
-- Settings > Plenty Connect > Settings > Permissions: opened a new screen or dialog
-- Settings > Plenty Connect > Settings > Make it yours: opened a new screen or dialog
-- Settings > Plenty Connect > Settings > Accessibility: opened another app (com.google.android.apps.nexuslauncher)
-- Settings > Plenty Connect > Settings > Language and region: opened a new screen or dialog
-- Settings > Plenty Connect > Settings > Format: opened a new screen or dialog
-- Settings > Plenty Connect > Settings > Privacy and security: opened a new screen or dialog
-- Settings > Plenty Connect > Settings > Help: opened another app (com.android.chrome)
-- Settings > Plenty Connect > Settings > About: opened a new screen or dialog
-- Settings > Plenty Connect > GT: **nothing happened**
-- Settings > Plenty Connect > Warranties, tab 1 of 4: **nothing happened**
-- Settings > Plenty Connect > Claims, tab 2 of 4: changed something on the page
-- Settings > Plenty Connect > Receipts, tab 3 of 4: changed something on the page
-- Settings > Plenty Connect > Stats, tab 4 of 4: changed something on the page
+- Settings > New warranties > About Usual warranty: opened a dialog
+- Settings > New warranties > New warranties go, Just mine: opened a dialog
+- Settings > New warranties > About New warranties go: opened a dialog
+- Settings > New warranties > Usual warranty, 1 year: opened a dialog
+- Settings > Warranty list: opened a new screen
+- Settings > Warranty list > Order, Ending soonest first: opened a dialog
+- Settings > Warranty list > "Ending soon" means, 30 days: opened a dialog
+- Settings > Warranty list > About "Ending soon" means: opened a dialog
+- Settings > Notifications: opened a new screen
+- Settings > Notifications > Remind me, 30 and 7 days before: opened a dialog
+- Settings > Notifications > About Remind me: opened a dialog
+- Settings > Notifications > At about, 9:00 AM: opened a dialog
+- Settings > Notifications > About At about: opened a dialog
+- Settings > Notifications > On the day it ends: changed something on the page
+- Settings > Notifications > About On the day it ends: opened a dialog
+- Settings > Notifications > Nudge about open claims, Every 14 days: opened a dialog
+- Settings > Notifications > About Nudge about open claims: opened a dialog
+- Settings > Notifications > Whose warranties, Just mine: opened a dialog
+- Settings > Notifications > About Whose warranties: opened a dialog
+- Settings > Notifications > "Ending soon" means, 30 days: opened a dialog
+- Settings > Notifications > Notification settings: opened another app (com.android.settings)
+- Settings > Notifications > About Notification settings: opened a dialog
+- Settings > Notifications > Use the household's settings: changed something on the page
+- Settings > Permissions: opened a new screen
+- Settings > Permissions > Notifications, Allowed: opened another app (com.android.settings)
+- Settings > Permissions > About Notifications: opened a dialog
+- Settings > Permissions > Camera, Allowed: opened another app (com.android.settings)
+- Settings > Permissions > About Camera: opened a dialog
+- Settings > Permissions > App permissions: opened another app (com.android.settings)
+- Settings > Permissions > About App permissions: opened a dialog
+- Settings > Make it yours: opened a new screen
+- Settings > Make it yours > Light or dark, Follow phone: opened a dialog
+- Settings > Make it yours > About Light or dark: opened a dialog
+- Settings > Make it yours > Style, Plenty: opened a dialog
+- Settings > Make it yours > About Style: opened a dialog
+- Settings > Make it yours > True black in dark mode: changed something on the page
+- Settings > Make it yours > About True black in dark mode: opened a dialog
+- Settings > Make it yours > Use the Plenty Apps colours: changed something on the page
+- Settings > Make it yours > About Use the Plenty Apps colours: opened a dialog
+- Settings > Make it yours > Accent colour, Dark teal #2F5D50: opened a dialog
+- Settings > Make it yours > About Accent colour: opened a dialog
+- Settings > Make it yours > Theme colour, Orange #A9481F: opened a dialog
+- Settings > Make it yours > About Theme colour: opened a dialog
+- Settings > Make it yours > Corners, Round: opened a dialog
+- Settings > Make it yours > About Corners: opened a dialog
+- Settings > Make it yours > Spacing, Normal: opened a dialog
+- Settings > Make it yours > About Spacing: opened a dialog
+- Settings > Make it yours > Names under the tabs, Always: opened a dialog
+- Settings > Make it yours > About Names under the tabs: opened a dialog
+- Settings > Accessibility: opened a new screen
+- Settings > Accessibility > Bold text: changed something on the page
+- Settings > Accessibility > About Bold text: opened a dialog
+- Settings > Accessibility > High contrast: changed something on the page
+- Settings > Accessibility > About High contrast: opened a dialog
+- Settings > Accessibility > Easier reading spacing: changed something on the page
+- Settings > Accessibility > About Easier reading spacing: opened a dialog
+- Settings > Accessibility > Show ticks on switches: changed something on the page
+- Settings > Accessibility > About Show ticks on switches: opened a dialog
+- Settings > Accessibility > Bigger buttons: changed something on the page
+- Settings > Accessibility > About Bigger buttons: opened a dialog
+- Settings > Accessibility > No swiping: changed something on the page
+- Settings > Accessibility > About No swiping: opened a dialog
+- Settings > Accessibility > Less motion: changed something on the page
+- Settings > Accessibility > About Less motion: opened a dialog
+- Settings > Accessibility > Messages stay longer: changed something on the page
+- Settings > Accessibility > About Messages stay longer: opened a dialog
+- Settings > Accessibility > Phone's accessibility settings: opened another app (com.android.settings)
+- Settings > Language and region: opened a new screen
+- Settings > Language and region > Language, English: opened a dialog
+- Settings > Language and region > About Language: opened a dialog
+- Settings > Language and region > Region, As the phone: United States: opened a dialog
+- Settings > Language and region > About Region: opened a dialog
+- Settings > Language and region > Format: opened a new screen
+- Settings > Language and region > Format > Units, Region default: Imperial: opened a dialog
+- Settings > Language and region > Format > About Units: opened a dialog
+- Settings > Language and region > Format > Temperature, Region default: Fahrenheit (°F): opened a dialog
+- Settings > Language and region > Format > About Temperature: opened a dialog
+- Settings > Language and region > Format > Currency, Region default: US Dollar (USD): opened a dialog
+- Settings > Language and region > Format > About Currency: opened a dialog
+- Settings > Language and region > Format > Date format, Region default: 12/07/2026: opened a dialog
+- Settings > Language and region > Format > About Date format: opened a dialog
+- Settings > Language and region > Format > Time format, Region default: 12-hour: opened a dialog
+- Settings > Language and region > Format > About Time format: opened a dialog
+- Settings > Language and region > Format > First day of the week, Region default: Sunday: opened a dialog
+- Settings > Language and region > Format > About First day of the week: opened a dialog
+- Settings > Format: opened a new screen
+- Settings > Format > Units, Region default: Imperial: opened a dialog
+- Settings > Format > About Units: opened a dialog
+- Settings > Format > Temperature, Region default: Fahrenheit (°F): opened a dialog
+- Settings > Format > About Temperature: opened a dialog
+- Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
+- Settings > Format > About Currency: opened a dialog
+- Settings > Format > Date format, Region default: 12/07/2026: opened a dialog
+- Settings > Format > About Date format: opened a dialog
+- Settings > Format > Time format, Region default: 12-hour: opened a dialog
+- Settings > Format > About Time format: opened a dialog
+- Settings > Format > First day of the week, Region default: Sunday: opened a dialog
+- Settings > Format > About First day of the week: opened a dialog
+- Settings > Privacy and security: opened a new screen
+- Settings > Privacy and security > App lock, Off: opened a dialog
+- Settings > Privacy and security > About App lock: opened a dialog
+- Settings > Privacy and security > Hide from screenshots: changed something on the page
+- Settings > Privacy and security > About Hide from screenshots: opened a dialog
+- Settings > Help: opened another app (com.android.chrome)
+- Settings > About: opened a new screen
+- Settings > About > Version, 0.20.1 (5): changed something on the page
+- Settings > About > About Version: opened a dialog
+- Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
+- Settings > About > What's new: opened another app (com.android.chrome)
+- Settings > About > Fossify: opened another app (com.android.chrome)
+- Settings > About > About Fossify: opened a dialog
+- Settings > About > Warracker, by sassanix: the ideas (none of its code): opened another app (com.android.chrome)
+- Settings > About > schema.org Product (CC BY-SA 3.0), for Find my product: opened a web page in the browser
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:zi1SRl2gdsmV5IdaUroK9xpc7WBfU8nvruzUbrY2jC4e5B4mcw", "dev_DIzRe_Gd.", "removed", null], ["s1:Yte9WaqkF-4LDy9tv_0bD4ZftBgAfhrKhjAVoz8XwBFA-QvLozY", "dev_fpefzcVo.", "on", null], ["s1:2aze-HMqMFd_HgmWJwENuTz1Cnd1FIVYYavvUi6LYy4HAyW2u4P5hQuPIvXJcfF98wG7755s", "dev_6u3vh1fo.", "on", null]], "records": {"warranties": {"dev_6u3vh1fo.": 1, "dev_fpefzcVo.": 1}}}
-- uninstalled and installed again: {"devices": [["s1:zi1SRl2gdsmV5IdaUroK9xpc7WBfU8nvruzUbrY2jC4e5B4mcw", "dev_DIzRe_Gd.", "removed", null], ["s1:Yte9WaqkF-4LDy9tv_0bD4ZftBgAfhrKhjAVoz8XwBFA-QvLozY", "dev_fpefzcVo.", "on", null], ["s1:2aze-HMqMFd_HgmWJwENuTz1Cnd1FIVYYavvUi6LYy4HAyW2u4P5hQuPIvXJcfF98wG7755s", "dev_6u3vh1fo.", "removed", "dev_Rj7GEaEy-xoX"], ["s1:2aze-HMqMFd_HgmWJwENuTz1Cnd1FIVYYavvUi6LYy4HAyW2u4P5hQuPIvXJcfF98wG7755s", "dev_Rj7GEaEy.", "on", null]], "records": {"warranties": {"dev_Rj7GEaEy.": 1, "dev_fpefzcVo.": 1}}}
-- left and joined again: {"devices": [["s1:zi1SRl2gdsmV5IdaUroK9xpc7WBfU8nvruzUbrY2jC4e5B4mcw", "dev_DIzRe_Gd.", "removed", null], ["s1:Yte9WaqkF-4LDy9tv_0bD4ZftBgAfhrKhjAVoz8XwBFA-QvLozY", "dev_fpefzcVo.", "on", null], ["s1:2aze-HMqMFd_HgmWJwENuTz1Cnd1FIVYYavvUi6LYy4HAyW2u4P5hQuPIvXJcfF98wG7755s", "dev_6u3vh1fo.", "removed", "dev_Rj7GEaEy-xoX"], ["s1:2aze-HMqMFd_HgmWJwENuTz1Cnd1FIVYYavvUi6LYy4HAyW2u4P5hQuPIvXJcfF98wG7755s", "dev_Rj7GEaEy.", "on", null]], "records": {"warranties": {"dev_Rj7GEaEy.": 1, "dev_fpefzcVo.": 1}}}
-2 problems
+- first install, after the Plenty Connect app: {"devices": [["s1:ZoMhvwNbuy3Qr4QLn8srPK_3qdQKdMVzS4C0IUZLFdxVY-Gw5w", "dev_tjVHZqbs.", "removed", null], ["s1:L0D7kInL-nNoJuA0eZ9H0jkeRK-SVEqLlqQFs__kDVdxqUJT_YI", "dev_qh7ILOk6.", "on", null], ["s1:uzfeGwRZap3bg2R5bv73PnsLMSHDUy7B4QaC92uEg_VZNxt71yJEV_mvN2pkshX2iH_ksIA-", "dev_0MWNAFas.", "on", null]], "records": {"warranties": {"dev_0MWNAFas.": 2, "dev_qh7ILOk6.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:ZoMhvwNbuy3Qr4QLn8srPK_3qdQKdMVzS4C0IUZLFdxVY-Gw5w", "dev_tjVHZqbs.", "removed", null], ["s1:L0D7kInL-nNoJuA0eZ9H0jkeRK-SVEqLlqQFs__kDVdxqUJT_YI", "dev_qh7ILOk6.", "on", null], ["s1:uzfeGwRZap3bg2R5bv73PnsLMSHDUy7B4QaC92uEg_VZNxt71yJEV_mvN2pkshX2iH_ksIA-", "dev_0MWNAFas.", "removed", "dev_F0IRJcOqCTQo"], ["s1:uzfeGwRZap3bg2R5bv73PnsLMSHDUy7B4QaC92uEg_VZNxt71yJEV_mvN2pkshX2iH_ksIA-", "dev_F0IRJcOq.", "on", null]], "records": {"warranties": {"dev_F0IRJcOq.": 2, "dev_qh7ILOk6.": 1}}}
+- left and joined again: {"devices": [["s1:ZoMhvwNbuy3Qr4QLn8srPK_3qdQKdMVzS4C0IUZLFdxVY-Gw5w", "dev_tjVHZqbs.", "removed", null], ["s1:L0D7kInL-nNoJuA0eZ9H0jkeRK-SVEqLlqQFs__kDVdxqUJT_YI", "dev_qh7ILOk6.", "on", null], ["s1:uzfeGwRZap3bg2R5bv73PnsLMSHDUy7B4QaC92uEg_VZNxt71yJEV_mvN2pkshX2iH_ksIA-", "dev_0MWNAFas.", "removed", "dev_F0IRJcOqCTQo"], ["s1:uzfeGwRZap3bg2R5bv73PnsLMSHDUy7B4QaC92uEg_VZNxt71yJEV_mvN2pkshX2iH_ksIA-", "dev_F0IRJcOq.", "on", null]], "records": {"warranties": {"dev_F0IRJcOq.": 2, "dev_qh7ILOk6.": 1}}}
+1 problems
 ```
