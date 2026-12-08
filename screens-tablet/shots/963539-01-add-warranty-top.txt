@@ -5,7 +5,6 @@ TextView: The product's web page
 EditText: https://www.shop.com.au/product…
 TextView: Fill in
 TextView: Paste link
-TextView: Paste or type the product's web page first.
 TextView: No link? Search the web for it
 TextView: Only a name is needed. Everything else can be filled in now or later.
 TextView: WHAT
@@ -19,9 +18,10 @@ EditText: Commas between more than one
 TextView: Category
 TextView: WHEN AND WHERE
 TextView: Bought
-TextView: 12/07/2026
+TextView: 12/08/2026
 TextView: Bought from
 TextView: Price
 EditText: Price
 TextView: Currency
 EditText: USD
+TextView: HOW LONG IT'S COVERED
