@@ -1,9 +1,9 @@
 # household-release: success
 
-- commit: 5824a7bb51691a252fb093d4a0d61262c4340243
+- commit: b5ff2cd59f91481a2be64e7281611d24a7843a9e
 - ref: main
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/47724767271
-- time: 2026-12-07T02:07:02Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/48148026937
+- time: 2026-12-08T20:55:15Z
 
 ## Errors
 ```
@@ -89,7 +89,7 @@
 - Settings > Language and region > Format > About Temperature: opened a dialog
 - Settings > Language and region > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Language and region > Format > About Currency: opened a dialog
-- Settings > Language and region > Format > Date format, Region default: 12/07/2026: opened a dialog
+- Settings > Language and region > Format > Date format, Region default: 12/08/2026: opened a dialog
 - Settings > Language and region > Format > About Date format: opened a dialog
 - Settings > Language and region > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Language and region > Format > About Time format: opened a dialog
@@ -102,7 +102,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/07/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -115,19 +115,19 @@
 - Settings > Privacy and security > About Hide from screenshots: opened a dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
-- Settings > About > Version, 0.20.1 (5): changed something on the page
+- Settings > About > Version, 0.20.3 (6): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 - Settings > About > What's new: opened another app (com.android.chrome)
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
 - Settings > About > Warracker, by sassanix: the ideas (none of its code): opened another app (com.android.chrome)
-- Settings > About > schema.org Product (CC BY-SA 3.0), for Find my product: opened a web page in the browser
+- Settings > About > schema.org Product (CC BY-SA 3.0), for Find my product: opened another app (com.android.chrome)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:ZoMhvwNbuy3Qr4QLn8srPK_3qdQKdMVzS4C0IUZLFdxVY-Gw5w", "dev_tjVHZqbs.", "removed", null], ["s1:L0D7kInL-nNoJuA0eZ9H0jkeRK-SVEqLlqQFs__kDVdxqUJT_YI", "dev_qh7ILOk6.", "on", null], ["s1:uzfeGwRZap3bg2R5bv73PnsLMSHDUy7B4QaC92uEg_VZNxt71yJEV_mvN2pkshX2iH_ksIA-", "dev_0MWNAFas.", "on", null]], "records": {"warranties": {"dev_0MWNAFas.": 2, "dev_qh7ILOk6.": 1}}}
-- uninstalled and installed again: {"devices": [["s1:ZoMhvwNbuy3Qr4QLn8srPK_3qdQKdMVzS4C0IUZLFdxVY-Gw5w", "dev_tjVHZqbs.", "removed", null], ["s1:L0D7kInL-nNoJuA0eZ9H0jkeRK-SVEqLlqQFs__kDVdxqUJT_YI", "dev_qh7ILOk6.", "on", null], ["s1:uzfeGwRZap3bg2R5bv73PnsLMSHDUy7B4QaC92uEg_VZNxt71yJEV_mvN2pkshX2iH_ksIA-", "dev_0MWNAFas.", "removed", "dev_F0IRJcOqCTQo"], ["s1:uzfeGwRZap3bg2R5bv73PnsLMSHDUy7B4QaC92uEg_VZNxt71yJEV_mvN2pkshX2iH_ksIA-", "dev_F0IRJcOq.", "on", null]], "records": {"warranties": {"dev_F0IRJcOq.": 2, "dev_qh7ILOk6.": 1}}}
-- left and joined again: {"devices": [["s1:ZoMhvwNbuy3Qr4QLn8srPK_3qdQKdMVzS4C0IUZLFdxVY-Gw5w", "dev_tjVHZqbs.", "removed", null], ["s1:L0D7kInL-nNoJuA0eZ9H0jkeRK-SVEqLlqQFs__kDVdxqUJT_YI", "dev_qh7ILOk6.", "on", null], ["s1:uzfeGwRZap3bg2R5bv73PnsLMSHDUy7B4QaC92uEg_VZNxt71yJEV_mvN2pkshX2iH_ksIA-", "dev_0MWNAFas.", "removed", "dev_F0IRJcOqCTQo"], ["s1:uzfeGwRZap3bg2R5bv73PnsLMSHDUy7B4QaC92uEg_VZNxt71yJEV_mvN2pkshX2iH_ksIA-", "dev_F0IRJcOq.", "on", null]], "records": {"warranties": {"dev_F0IRJcOq.": 2, "dev_qh7ILOk6.": 1}}}
-1 problems
+- first install, after the Plenty Connect app: {"devices": [["s1:-ZD0-lwg5OveDETSruljjYhiaaJ18OCUvA9KynhsrzhpHOYi-A", "dev_7gts5lAN.", "removed", null], ["s1:aDDll8PpRickWFXrJaUm2RxzexbQR34uRWr10MTQOJP2D6p6M9U", "dev_qYZdYixp.", "on", null], ["s1:vrjN7S4BJt_s0f6JJcgRZ45A3zp5fNxDM9dzIQQDaLL5TA3YlJ7Pjo5MhiaAl5eUoipM72FR", "dev_Xn2RNvtd.", "on", null]], "records": {"warranties": {"dev_Xn2RNvtd.": 2, "dev_qYZdYixp.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:-ZD0-lwg5OveDETSruljjYhiaaJ18OCUvA9KynhsrzhpHOYi-A", "dev_7gts5lAN.", "removed", null], ["s1:aDDll8PpRickWFXrJaUm2RxzexbQR34uRWr10MTQOJP2D6p6M9U", "dev_qYZdYixp.", "on", null], ["s1:vrjN7S4BJt_s0f6JJcgRZ45A3zp5fNxDM9dzIQQDaLL5TA3YlJ7Pjo5MhiaAl5eUoipM72FR", "dev_Xn2RNvtd.", "removed", "dev_6hFLcQzrNzCF"], ["s1:vrjN7S4BJt_s0f6JJcgRZ45A3zp5fNxDM9dzIQQDaLL5TA3YlJ7Pjo5MhiaAl5eUoipM72FR", "dev_6hFLcQzr.", "on", null]], "records": {"warranties": {"dev_6hFLcQzr.": 2, "dev_qYZdYixp.": 1}}}
+- left and joined again: {"devices": [["s1:-ZD0-lwg5OveDETSruljjYhiaaJ18OCUvA9KynhsrzhpHOYi-A", "dev_7gts5lAN.", "removed", null], ["s1:aDDll8PpRickWFXrJaUm2RxzexbQR34uRWr10MTQOJP2D6p6M9U", "dev_qYZdYixp.", "on", null], ["s1:vrjN7S4BJt_s0f6JJcgRZ45A3zp5fNxDM9dzIQQDaLL5TA3YlJ7Pjo5MhiaAl5eUoipM72FR", "dev_Xn2RNvtd.", "removed", "dev_6hFLcQzrNzCF"], ["s1:vrjN7S4BJt_s0f6JJcgRZ45A3zp5fNxDM9dzIQQDaLL5TA3YlJ7Pjo5MhiaAl5eUoipM72FR", "dev_6hFLcQzr.", "on", null]], "records": {"warranties": {"dev_6hFLcQzr.": 2, "dev_qYZdYixp.": 1}}}
+0 problems
 ```
