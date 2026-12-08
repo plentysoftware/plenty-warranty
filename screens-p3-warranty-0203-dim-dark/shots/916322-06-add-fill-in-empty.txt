@@ -1,0 +1,19 @@
+TextView: Add a warranty
+TextView: Find my product
+TextView: Paste the shop's page for it and the details fill themselves in. Check them over before you save.
+TextView: The product's web page
+EditText: https://www.shop.com.au/product…
+TextView: Fill in
+TextView: Paste link
+TextView: Paste or type the product's web page first.
+TextView: No link? Search the web for it
+TextView: Only a name is needed. Everything else can be filled in now or later.
+TextView: WHAT
+TextView: What is it?
+EditText: Washing machine, laptop, drill…
+TextView: Brand
+TextView: Model
+EditText: Model
+TextView: Serial numbers
+EditText: Commas between more than one
+TextView: Category
