@@ -74,13 +74,13 @@ dark (not true black): tab Warranties, tab 1 of 4: Washing machine. Fisher & Pay
 ![dark (not true black): tab Claims, tab 2 of 4](shots/019-dark-not-true-black-tab-claims-tab-2-of-4.png)  
 dark (not true black): tab Claims, tab 2 of 4
 
-![dark (not true black): tab Claims, tab 2 of 4: Cordless drill kit. 11/17/2026 · RY-55821 · Chuck slips under load.](shots/020-dark-not-true-black-tab-claims-tab-2-of-4-cordless-drill-kit.png)  
-dark (not true black): tab Claims, tab 2 of 4: Cordless drill kit. 11/17/2026 · RY-55821 · Chuck slips under load.
+![dark (not true black): tab Claims, tab 2 of 4: Cordless drill kit. 11/18/2026 · RY-55821 · Chuck slips under load.](shots/020-dark-not-true-black-tab-claims-tab-2-of-4-cordless-drill-kit.png)  
+dark (not true black): tab Claims, tab 2 of 4: Cordless drill kit. 11/18/2026 · RY-55821 · Chuck slips under load.
 
-- dark (not true black): tab Claims, tab 2 of 4: opened Cordless drill kit. 11/17/2026 · RY-55821 · Chuck slips under load.
+- dark (not true black): tab Claims, tab 2 of 4: opened Cordless drill kit. 11/18/2026 · RY-55821 · Chuck slips under load.
 
-![dark (not true black): tab Claims, tab 2 of 4: Cordless drill kit. 11/17/2026 · RY-55821 · Chuck slips under load. > Save](shots/021-dark-not-true-black-tab-claims-tab-2-of-4-cordless-drill-kit.png)  
-dark (not true black): tab Claims, tab 2 of 4: Cordless drill kit. 11/17/2026 · RY-55821 · Chuck slips under load. > Save
+![dark (not true black): tab Claims, tab 2 of 4: Cordless drill kit. 11/18/2026 · RY-55821 · Chuck slips under load. > Save](shots/021-dark-not-true-black-tab-claims-tab-2-of-4-cordless-drill-kit.png)  
+dark (not true black): tab Claims, tab 2 of 4: Cordless drill kit. 11/18/2026 · RY-55821 · Chuck slips under load. > Save
 
 ![dark (not true black): tab Receipts, tab 3 of 4](shots/022-dark-not-true-black-tab-receipts-tab-3-of-4.png)  
 dark (not true black): tab Receipts, tab 3 of 4

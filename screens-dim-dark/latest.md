@@ -1,9 +1,9 @@
 # screens-dim-dark: success
 
-- commit: 5824a7bb51691a252fb093d4a0d61262c4340243
+- commit: b5ff2cd59f91481a2be64e7281611d24a7843a9e
 - ref: main
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/47724767279
-- time: 2026-12-07T01:38:50Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/48148027027
+- time: 2026-12-08T20:34:21Z
 
 ## Errors
 ```
@@ -47,7 +47,7 @@ w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:50 'val width: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:253:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:266:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/FamilyContacts.kt:301:24 Unnecessary non-null assertion (!!) on a non-null receiver of type 'JsonObject'.
+w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/FamilyContacts.kt:332:24 Unnecessary non-null assertion (!!) on a non-null receiver of type 'JsonObject'.
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:54:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:55:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:56:13 'lateinit' is unnecessary: definitely initialized in constructors.
@@ -89,7 +89,7 @@ w: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796606177074.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796759836508.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-warranty/plenty-warranty/build/reports/problems/problems-report.html
 
@@ -99,7 +99,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 41s
+BUILD SUCCESSFUL in 2m 42s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: dim-dark, 1080x2400, text 1x
@@ -110,7 +110,7 @@ Screen: dim-dark, 1080x2400, text 1x
 - dark (not true black): main screen: opened Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days
 - dark (not true black): main screen: opened Kettle. Breville BKE830. Covered. Ends in 11 months
 - dark (not true black): tab Warranties, tab 1 of 4: opened Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days
-- dark (not true black): tab Claims, tab 2 of 4: opened Cordless drill kit. 11/17/2026 · RY-55821 · Chuck slips under load.
+- dark (not true black): tab Claims, tab 2 of 4: opened Cordless drill kit. 11/18/2026 · RY-55821 · Chuck slips under load.
 - Settings > Plenty Connect: opened a new screen
 - Settings > Other ways to sync: opened a new screen
 - Settings > Your data: opened a new screen
