@@ -60,13 +60,13 @@ light: tab Warranties, tab 1 of 4: Washing machine. Fisher & Paykel WH1060SG1. E
 ![light: tab Claims, tab 2 of 4](shots/015-light-tab-claims-tab-2-of-4.png)  
 light: tab Claims, tab 2 of 4
 
-![light: tab Claims, tab 2 of 4: Cordless drill kit. 11/17/2026 · RY-55821 · Chuck slips under load.](shots/016-light-tab-claims-tab-2-of-4-cordless-drill-kit-11-17-2026-ry.png)  
-light: tab Claims, tab 2 of 4: Cordless drill kit. 11/17/2026 · RY-55821 · Chuck slips under load.
+![light: tab Claims, tab 2 of 4: Cordless drill kit. 11/18/2026 · RY-55821 · Chuck slips under load.](shots/016-light-tab-claims-tab-2-of-4-cordless-drill-kit-11-18-2026-ry.png)  
+light: tab Claims, tab 2 of 4: Cordless drill kit. 11/18/2026 · RY-55821 · Chuck slips under load.
 
-- light: tab Claims, tab 2 of 4: opened Cordless drill kit. 11/17/2026 · RY-55821 · Chuck slips under load.
+- light: tab Claims, tab 2 of 4: opened Cordless drill kit. 11/18/2026 · RY-55821 · Chuck slips under load.
 
-![light: tab Claims, tab 2 of 4: Cordless drill kit. 11/17/2026 · RY-55821 · Chuck slips under load. > Save](shots/017-light-tab-claims-tab-2-of-4-cordless-drill-kit-11-17-2026-ry.png)  
-light: tab Claims, tab 2 of 4: Cordless drill kit. 11/17/2026 · RY-55821 · Chuck slips under load. > Save
+![light: tab Claims, tab 2 of 4: Cordless drill kit. 11/18/2026 · RY-55821 · Chuck slips under load. > Save](shots/017-light-tab-claims-tab-2-of-4-cordless-drill-kit-11-18-2026-ry.png)  
+light: tab Claims, tab 2 of 4: Cordless drill kit. 11/18/2026 · RY-55821 · Chuck slips under load. > Save
 
 ![light: tab Receipts, tab 3 of 4](shots/018-light-tab-receipts-tab-3-of-4.png)  
 light: tab Receipts, tab 3 of 4
@@ -574,10 +574,10 @@ Settings > Format > About Currency
 
 - Settings > Format > About Currency: opened a dialog
 
-![Settings > Format > Date format, Region default: 12/07/2026](shots/116-settings-format-date-format-region-default-12-07-2026.png)  
-Settings > Format > Date format, Region default: 12/07/2026
+![Settings > Format > Date format, Region default: 12/08/2026](shots/116-settings-format-date-format-region-default-12-08-2026.png)  
+Settings > Format > Date format, Region default: 12/08/2026
 
-- Settings > Format > Date format, Region default: 12/07/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
 
 ![Settings > Format > About Date format](shots/117-settings-format-about-date-format.png)  
 Settings > Format > About Date format
@@ -636,10 +636,10 @@ Settings > About
 
 - Settings > About: opened a new screen
 
-- Settings > About > Version, 0.20.1 (5): changed something on the page
+- Settings > About > Version, 0.20.3 (6): changed something on the page
 
-![Settings > About > Version, 0.20.1 (5) (changed)](shots/128-settings-about-version-0-20-1-5-changed.png)  
-Settings > About > Version, 0.20.1 (5) (changed)
+![Settings > About > Version, 0.20.3 (6) (changed)](shots/128-settings-about-version-0-20-3-6-changed.png)  
+Settings > About > Version, 0.20.3 (6) (changed)
 
 ![Settings > About > About Version](shots/129-settings-about-about-version.png)  
 Settings > About > About Version
@@ -648,7 +648,7 @@ Settings > About > About Version
 
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 
-- Settings > About > What's new: opened a web page in the browser
+- Settings > About > What's new: opened another app (com.android.chrome)
 
 - Settings > About > Fossify: opened another app (com.android.chrome)
 
@@ -716,13 +716,13 @@ dark (true black): tab Warranties, tab 1 of 4: Washing machine. Fisher & Paykel 
 ![dark (true black): tab Claims, tab 2 of 4](shots/145-dark-true-black-tab-claims-tab-2-of-4.png)  
 dark (true black): tab Claims, tab 2 of 4
 
-![dark (true black): tab Claims, tab 2 of 4: Cordless drill kit. 11/17/2026 · RY-55821 · Chuck slips under load.](shots/146-dark-true-black-tab-claims-tab-2-of-4-cordless-drill-kit-11-.png)  
-dark (true black): tab Claims, tab 2 of 4: Cordless drill kit. 11/17/2026 · RY-55821 · Chuck slips under load.
+![dark (true black): tab Claims, tab 2 of 4: Cordless drill kit. 11/18/2026 · RY-55821 · Chuck slips under load.](shots/146-dark-true-black-tab-claims-tab-2-of-4-cordless-drill-kit-11-.png)  
+dark (true black): tab Claims, tab 2 of 4: Cordless drill kit. 11/18/2026 · RY-55821 · Chuck slips under load.
 
-- dark (true black): tab Claims, tab 2 of 4: opened Cordless drill kit. 11/17/2026 · RY-55821 · Chuck slips under load.
+- dark (true black): tab Claims, tab 2 of 4: opened Cordless drill kit. 11/18/2026 · RY-55821 · Chuck slips under load.
 
-![dark (true black): tab Claims, tab 2 of 4: Cordless drill kit. 11/17/2026 · RY-55821 · Chuck slips under load. > Save](shots/147-dark-true-black-tab-claims-tab-2-of-4-cordless-drill-kit-11-.png)  
-dark (true black): tab Claims, tab 2 of 4: Cordless drill kit. 11/17/2026 · RY-55821 · Chuck slips under load. > Save
+![dark (true black): tab Claims, tab 2 of 4: Cordless drill kit. 11/18/2026 · RY-55821 · Chuck slips under load. > Save](shots/147-dark-true-black-tab-claims-tab-2-of-4-cordless-drill-kit-11-.png)  
+dark (true black): tab Claims, tab 2 of 4: Cordless drill kit. 11/18/2026 · RY-55821 · Chuck slips under load. > Save
 
 ![dark (true black): tab Receipts, tab 3 of 4](shots/148-dark-true-black-tab-receipts-tab-3-of-4.png)  
 dark (true black): tab Receipts, tab 3 of 4
