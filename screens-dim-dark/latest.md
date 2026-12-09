@@ -1,16 +1,15 @@
 # screens-dim-dark: success
 
-- commit: b5ff2cd59f91481a2be64e7281611d24a7843a9e
+- commit: 008c36cbd525944376704f3d031acdc5e8cc2a39
 - ref: main
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/48148027027
-- time: 2026-12-08T20:34:21Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/48370659037
+- time: 2026-12-09T19:59:33Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:38:71 'field locale: Locale!' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:44:16 'field locale: Locale!' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:333:38 'fun getDrawable(p0: Int): Drawable!' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:385:22 'fun into(p0: Int, p1: Int): FutureTarget<Bitmap!>!' is deprecated. Deprecated in Java.
@@ -52,7 +51,7 @@ w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:55:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:56:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:57:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ConnectPage.kt:218:37 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ConnectPage.kt:221:37 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsFile.kt:247:25 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:489:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:574:13 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
@@ -73,12 +72,12 @@ w: file:///home/runner/work/plenty-warranty/plenty-warranty/plenty-apps/commons/
 > Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
 
 > Task :app:compileFossDebugKotlin
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/App.kt:122:13 'fun startActivityForResult(p0: Intent, p1: Int): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/App.kt:142:17 'fun startActivityForResult(p0: Intent, p1: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/App.kt:124:13 'fun startActivityForResult(p0: Intent, p1: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/App.kt:144:17 'fun startActivityForResult(p0: Intent, p1: Int): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/Store.kt:470:21 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/WarrantySettingsActivity.kt:355:13 'fun startActivityForResult(p0: Intent, p1: Int): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/WarrantySettingsActivity.kt:364:13 'fun startActivityForResult(p0: Intent, p1: Int): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/WarrantySettingsActivity.kt:372:15 'fun onActivityResult(requestCode: Int, resultCode: Int, resultData: Intent?): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/WarrantySettingsActivity.kt:356:13 'fun startActivityForResult(p0: Intent, p1: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/WarrantySettingsActivity.kt:365:13 'fun startActivityForResult(p0: Intent, p1: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/org/plentysoftware/warranty/WarrantySettingsActivity.kt:373:15 'fun onActivityResult(requestCode: Int, resultCode: Int, resultData: Intent?): Unit' is deprecated. Deprecated in Java.
 
 > Task :app:compileFossDebugJavaWithJavac
 > Task :app:compressFossDebugJavaRes
@@ -89,7 +88,7 @@ w: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796759836508.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796842479813.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-warranty/plenty-warranty/build/reports/problems/problems-report.html
 
@@ -99,7 +98,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 42s
+BUILD SUCCESSFUL in 1m 53s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: dim-dark, 1080x2400, text 1x
@@ -110,10 +109,11 @@ Screen: dim-dark, 1080x2400, text 1x
 - dark (not true black): main screen: opened Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days
 - dark (not true black): main screen: opened Kettle. Breville BKE830. Covered. Ends in 11 months
 - dark (not true black): tab Warranties, tab 1 of 4: opened Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days
-- dark (not true black): tab Claims, tab 2 of 4: opened Cordless drill kit. 11/18/2026 · RY-55821 · Chuck slips under load.
+- dark (not true black): tab Claims, tab 2 of 4: opened Cordless drill kit. 11/19/2026 · RY-55821 · Chuck slips under load.
 - Settings > Plenty Connect: opened a new screen
 - Settings > Other ways to sync: opened a new screen
 - Settings > Your data: opened a new screen
+- Settings > Backups: opened a new screen
 - Settings > Recycle bin: opened a new screen
 - Settings > New warranties: opened a new screen
 - Settings > Warranty list: opened a new screen

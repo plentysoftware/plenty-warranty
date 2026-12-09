@@ -74,13 +74,13 @@ dark (not true black): tab Warranties, tab 1 of 4: Washing machine. Fisher & Pay
 ![dark (not true black): tab Claims, tab 2 of 4](shots/019-dark-not-true-black-tab-claims-tab-2-of-4.png)  
 dark (not true black): tab Claims, tab 2 of 4
 
-![dark (not true black): tab Claims, tab 2 of 4: Cordless drill kit. 11/18/2026 · RY-55821 · Chuck slips under load.](shots/020-dark-not-true-black-tab-claims-tab-2-of-4-cordless-drill-kit.png)  
-dark (not true black): tab Claims, tab 2 of 4: Cordless drill kit. 11/18/2026 · RY-55821 · Chuck slips under load.
+![dark (not true black): tab Claims, tab 2 of 4: Cordless drill kit. 11/19/2026 · RY-55821 · Chuck slips under load.](shots/020-dark-not-true-black-tab-claims-tab-2-of-4-cordless-drill-kit.png)  
+dark (not true black): tab Claims, tab 2 of 4: Cordless drill kit. 11/19/2026 · RY-55821 · Chuck slips under load.
 
-- dark (not true black): tab Claims, tab 2 of 4: opened Cordless drill kit. 11/18/2026 · RY-55821 · Chuck slips under load.
+- dark (not true black): tab Claims, tab 2 of 4: opened Cordless drill kit. 11/19/2026 · RY-55821 · Chuck slips under load.
 
-![dark (not true black): tab Claims, tab 2 of 4: Cordless drill kit. 11/18/2026 · RY-55821 · Chuck slips under load. > Save](shots/021-dark-not-true-black-tab-claims-tab-2-of-4-cordless-drill-kit.png)  
-dark (not true black): tab Claims, tab 2 of 4: Cordless drill kit. 11/18/2026 · RY-55821 · Chuck slips under load. > Save
+![dark (not true black): tab Claims, tab 2 of 4: Cordless drill kit. 11/19/2026 · RY-55821 · Chuck slips under load. > Save](shots/021-dark-not-true-black-tab-claims-tab-2-of-4-cordless-drill-kit.png)  
+dark (not true black): tab Claims, tab 2 of 4: Cordless drill kit. 11/19/2026 · RY-55821 · Chuck slips under load. > Save
 
 ![dark (not true black): tab Receipts, tab 3 of 4](shots/022-dark-not-true-black-tab-receipts-tab-3-of-4.png)  
 dark (not true black): tab Receipts, tab 3 of 4
@@ -106,59 +106,64 @@ Settings > Your data
 
 - Settings > Your data: opened a new screen
 
-![Settings > Recycle bin](shots/028-settings-recycle-bin.png)  
+![Settings > Backups](shots/028-settings-backups.png)  
+Settings > Backups
+
+- Settings > Backups: opened a new screen
+
+![Settings > Recycle bin](shots/029-settings-recycle-bin.png)  
 Settings > Recycle bin
 
 - Settings > Recycle bin: opened a new screen
 
-![Settings > New warranties](shots/029-settings-new-warranties.png)  
+![Settings > New warranties](shots/030-settings-new-warranties.png)  
 Settings > New warranties
 
 - Settings > New warranties: opened a new screen
 
-![Settings > Warranty list](shots/030-settings-warranty-list.png)  
+![Settings > Warranty list](shots/031-settings-warranty-list.png)  
 Settings > Warranty list
 
 - Settings > Warranty list: opened a new screen
 
-![Settings > Notifications](shots/031-settings-notifications.png)  
+![Settings > Notifications](shots/032-settings-notifications.png)  
 Settings > Notifications
 
 - Settings > Notifications: opened a new screen
 
-![Settings > Permissions](shots/032-settings-permissions.png)  
+![Settings > Permissions](shots/033-settings-permissions.png)  
 Settings > Permissions
 
 - Settings > Permissions: opened a new screen
 
-![Settings > Make it yours](shots/033-settings-make-it-yours.png)  
+![Settings > Make it yours](shots/034-settings-make-it-yours.png)  
 Settings > Make it yours
 
 - Settings > Make it yours: opened a new screen
 
-![Settings > Accessibility](shots/034-settings-accessibility.png)  
+![Settings > Accessibility](shots/035-settings-accessibility.png)  
 Settings > Accessibility
 
 - Settings > Accessibility: opened a new screen
 
-![Settings > Language and region](shots/035-settings-language-and-region.png)  
+![Settings > Language and region](shots/036-settings-language-and-region.png)  
 Settings > Language and region
 
 - Settings > Language and region: opened a new screen
 
-![Settings > Format](shots/036-settings-format.png)  
+![Settings > Format](shots/037-settings-format.png)  
 Settings > Format
 
 - Settings > Format: opened a new screen
 
-![Settings > Privacy and security](shots/037-settings-privacy-and-security.png)  
+![Settings > Privacy and security](shots/038-settings-privacy-and-security.png)  
 Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen
 
 - Settings > Help: opened another app (com.android.chrome)
 
-![Settings > About](shots/038-settings-about.png)  
+![Settings > About](shots/039-settings-about.png)  
 Settings > About
 
 - Settings > About: opened a new screen
@@ -167,5 +172,5 @@ Settings > About
 ## The icon on the home screen
 
 
-![app drawer](shots/039-app-drawer.png)  
+![app drawer](shots/040-app-drawer.png)  
 app drawer
