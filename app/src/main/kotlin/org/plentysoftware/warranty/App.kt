@@ -30,6 +30,8 @@ class WarrantyApp : org.fossify.commons.FossifyApp() {
         super.onCreate()
         Words.follow(this)
         org.plentysoftware.share.PlentyData.app = WarrantyData
+        // scheduled backups (Settings › Backups): the same export as Your data's
+        org.plentysoftware.share.PlentyBackups.schedule(this)
         // Warranty's own settings go in settings files, Move to a new phone and Choose what to export, and Reset puts
         // them back (what came from the server is kept apart, see WarrantyPrefs)
         // (with each setting's default, so they reach a fresh phone too)
