@@ -217,195 +217,237 @@ Settings > Your data > About What's stored
 
 - Settings > Your data > About What's stored: opened a dialog
 
-![Settings > Recycle bin](shots/047-settings-recycle-bin.png)  
+![Settings > Backups](shots/047-settings-backups.png)  
+Settings > Backups
+
+- Settings > Backups: opened a new screen
+
+- Settings > Backups > Backup folder, Not chosen: opened another app (com.google.android.documentsui)
+
+![Settings > Backups > About Backup folder](shots/048-settings-backups-about-backup-folder.png)  
+Settings > Backups > About Backup folder
+
+- Settings > Backups > About Backup folder: opened a dialog
+
+![Settings > Backups > Back up, Off](shots/049-settings-backups-back-up-off.png)  
+Settings > Backups > Back up, Off
+
+- Settings > Backups > Back up, Off: opened a dialog
+
+![Settings > Backups > About Back up](shots/050-settings-backups-about-back-up.png)  
+Settings > Backups > About Back up
+
+- Settings > Backups > About Back up: opened a dialog
+
+![Settings > Backups > Password for backups](shots/051-settings-backups-password-for-backups.png)  
+Settings > Backups > Password for backups
+
+- Settings > Backups > Password for backups: opened a dialog
+
+![Settings > Backups > About Password for backups](shots/052-settings-backups-about-password-for-backups.png)  
+Settings > Backups > About Password for backups
+
+- Settings > Backups > About Password for backups: opened a dialog
+
+- Settings > Backups > Back up now, Never: changed something on the page
+
+![Settings > Backups > Back up now, Never (changed)](shots/053-settings-backups-back-up-now-never-changed.png)  
+Settings > Backups > Back up now, Never (changed)
+
+![Settings > Backups > About Back up now](shots/054-settings-backups-about-back-up-now.png)  
+Settings > Backups > About Back up now
+
+- Settings > Backups > About Back up now: opened a dialog
+
+![Settings > Recycle bin](shots/055-settings-recycle-bin.png)  
 Settings > Recycle bin
 
 - Settings > Recycle bin: opened a new screen
 
-![Settings > New warranties](shots/048-settings-new-warranties.png)  
+![Settings > New warranties](shots/056-settings-new-warranties.png)  
 Settings > New warranties
 
 - Settings > New warranties: opened a new screen
 
-![Settings > New warranties > Usual warranty, 1 year](shots/049-settings-new-warranties-usual-warranty-1-year.png)  
+![Settings > New warranties > Usual warranty, 1 year](shots/057-settings-new-warranties-usual-warranty-1-year.png)  
 Settings > New warranties > Usual warranty, 1 year
 
 - Settings > New warranties > Usual warranty, 1 year: opened a dialog
 
-![Settings > New warranties > About Usual warranty](shots/050-settings-new-warranties-about-usual-warranty.png)  
+![Settings > New warranties > About Usual warranty](shots/058-settings-new-warranties-about-usual-warranty.png)  
 Settings > New warranties > About Usual warranty
 
 - Settings > New warranties > About Usual warranty: opened a dialog
 
-![Settings > Warranty list](shots/051-settings-warranty-list.png)  
+![Settings > Warranty list](shots/059-settings-warranty-list.png)  
 Settings > Warranty list
 
 - Settings > Warranty list: opened a new screen
 
-![Settings > Warranty list > Order, Ending soonest first](shots/052-settings-warranty-list-order-ending-soonest-first.png)  
+![Settings > Warranty list > Order, Ending soonest first](shots/060-settings-warranty-list-order-ending-soonest-first.png)  
 Settings > Warranty list > Order, Ending soonest first
 
 - Settings > Warranty list > Order, Ending soonest first: opened a dialog
 
-![Settings > Warranty list > "Ending soon" means, 30 days](shots/053-settings-warranty-list-ending-soon-means-30-days.png)  
+![Settings > Warranty list > "Ending soon" means, 30 days](shots/061-settings-warranty-list-ending-soon-means-30-days.png)  
 Settings > Warranty list > "Ending soon" means, 30 days
 
 - Settings > Warranty list > "Ending soon" means, 30 days: opened a dialog
 
-![Settings > Warranty list > About "Ending soon" means](shots/054-settings-warranty-list-about-ending-soon-means.png)  
+![Settings > Warranty list > About "Ending soon" means](shots/062-settings-warranty-list-about-ending-soon-means.png)  
 Settings > Warranty list > About "Ending soon" means
 
 - Settings > Warranty list > About "Ending soon" means: opened a dialog
 
-![Settings > Notifications](shots/055-settings-notifications.png)  
+![Settings > Notifications](shots/063-settings-notifications.png)  
 Settings > Notifications
 
 - Settings > Notifications: opened a new screen
 
-![Settings > Notifications > Remind me, 30 and 7 days before](shots/056-settings-notifications-remind-me-30-and-7-days-before.png)  
+![Settings > Notifications > Remind me, 30 and 7 days before](shots/064-settings-notifications-remind-me-30-and-7-days-before.png)  
 Settings > Notifications > Remind me, 30 and 7 days before
 
 - Settings > Notifications > Remind me, 30 and 7 days before: opened a dialog
 
-![Settings > Notifications > About Remind me](shots/057-settings-notifications-about-remind-me.png)  
+![Settings > Notifications > About Remind me](shots/065-settings-notifications-about-remind-me.png)  
 Settings > Notifications > About Remind me
 
 - Settings > Notifications > About Remind me: opened a dialog
 
-![Settings > Notifications > At about, 9:00 AM](shots/058-settings-notifications-at-about-9-00-am.png)  
+![Settings > Notifications > At about, 9:00 AM](shots/066-settings-notifications-at-about-9-00-am.png)  
 Settings > Notifications > At about, 9:00 AM
 
 - Settings > Notifications > At about, 9:00 AM: opened a dialog
 
-![Settings > Notifications > About At about](shots/059-settings-notifications-about-at-about.png)  
+![Settings > Notifications > About At about](shots/067-settings-notifications-about-at-about.png)  
 Settings > Notifications > About At about
 
 - Settings > Notifications > About At about: opened a dialog
 
 - Settings > Notifications > On the day it ends: changed something on the page
 
-![Settings > Notifications > On the day it ends (changed)](shots/060-settings-notifications-on-the-day-it-ends-changed.png)  
+![Settings > Notifications > On the day it ends (changed)](shots/068-settings-notifications-on-the-day-it-ends-changed.png)  
 Settings > Notifications > On the day it ends (changed)
 
-![Settings > Notifications > About On the day it ends](shots/061-settings-notifications-about-on-the-day-it-ends.png)  
+![Settings > Notifications > About On the day it ends](shots/069-settings-notifications-about-on-the-day-it-ends.png)  
 Settings > Notifications > About On the day it ends
 
 - Settings > Notifications > About On the day it ends: opened a dialog
 
-![Settings > Notifications > Nudge about open claims, Every 14 days](shots/062-settings-notifications-nudge-about-open-claims-every-14-days.png)  
+![Settings > Notifications > Nudge about open claims, Every 14 days](shots/070-settings-notifications-nudge-about-open-claims-every-14-days.png)  
 Settings > Notifications > Nudge about open claims, Every 14 days
 
 - Settings > Notifications > Nudge about open claims, Every 14 days: opened a dialog
 
-![Settings > Notifications > About Nudge about open claims](shots/063-settings-notifications-about-nudge-about-open-claims.png)  
+![Settings > Notifications > About Nudge about open claims](shots/071-settings-notifications-about-nudge-about-open-claims.png)  
 Settings > Notifications > About Nudge about open claims
 
 - Settings > Notifications > About Nudge about open claims: opened a dialog
 
 - Settings > Notifications > Notification settings: opened another app (com.android.settings)
 
-![Settings > Notifications > About Notification settings](shots/064-settings-notifications-about-notification-settings.png)  
+![Settings > Notifications > About Notification settings](shots/072-settings-notifications-about-notification-settings.png)  
 Settings > Notifications > About Notification settings
 
 - Settings > Notifications > About Notification settings: opened a dialog
 
-![Settings > Permissions](shots/065-settings-permissions.png)  
+![Settings > Permissions](shots/073-settings-permissions.png)  
 Settings > Permissions
 
 - Settings > Permissions: opened a new screen
 
 - Settings > Permissions > Notifications, Allowed: opened another app (com.android.settings)
 
-![Settings > Permissions > About Notifications](shots/066-settings-permissions-about-notifications.png)  
+![Settings > Permissions > About Notifications](shots/074-settings-permissions-about-notifications.png)  
 Settings > Permissions > About Notifications
 
 - Settings > Permissions > About Notifications: opened a dialog
 
 - Settings > Permissions > Camera, Allowed: opened another app (com.android.settings)
 
-![Settings > Permissions > About Camera](shots/067-settings-permissions-about-camera.png)  
+![Settings > Permissions > About Camera](shots/075-settings-permissions-about-camera.png)  
 Settings > Permissions > About Camera
 
 - Settings > Permissions > About Camera: opened a dialog
 
 - Settings > Permissions > App permissions: opened another app (com.android.settings)
 
-![Settings > Permissions > About App permissions](shots/068-settings-permissions-about-app-permissions.png)  
+![Settings > Permissions > About App permissions](shots/076-settings-permissions-about-app-permissions.png)  
 Settings > Permissions > About App permissions
 
 - Settings > Permissions > About App permissions: opened a dialog
 
-![Settings > Make it yours](shots/069-settings-make-it-yours.png)  
+![Settings > Make it yours](shots/077-settings-make-it-yours.png)  
 Settings > Make it yours
 
 - Settings > Make it yours: opened a new screen
 
-![Settings > Make it yours > Light or dark, Follow phone](shots/070-settings-make-it-yours-light-or-dark-follow-phone.png)  
+![Settings > Make it yours > Light or dark, Follow phone](shots/078-settings-make-it-yours-light-or-dark-follow-phone.png)  
 Settings > Make it yours > Light or dark, Follow phone
 
 - Settings > Make it yours > Light or dark, Follow phone: opened a dialog
 
-![Settings > Make it yours > About Light or dark](shots/071-settings-make-it-yours-about-light-or-dark.png)  
+![Settings > Make it yours > About Light or dark](shots/079-settings-make-it-yours-about-light-or-dark.png)  
 Settings > Make it yours > About Light or dark
 
 - Settings > Make it yours > About Light or dark: opened a dialog
 
-![Settings > Make it yours > Style, Plenty](shots/072-settings-make-it-yours-style-plenty.png)  
+![Settings > Make it yours > Style, Plenty](shots/080-settings-make-it-yours-style-plenty.png)  
 Settings > Make it yours > Style, Plenty
 
 - Settings > Make it yours > Style, Plenty: opened a dialog
 
-![Settings > Make it yours > About Style](shots/073-settings-make-it-yours-about-style.png)  
+![Settings > Make it yours > About Style](shots/081-settings-make-it-yours-about-style.png)  
 Settings > Make it yours > About Style
 
 - Settings > Make it yours > About Style: opened a dialog
 
 - Settings > Make it yours > True black in dark mode: changed something on the page
 
-![Settings > Make it yours > True black in dark mode (changed)](shots/074-settings-make-it-yours-true-black-in-dark-mode-changed.png)  
+![Settings > Make it yours > True black in dark mode (changed)](shots/082-settings-make-it-yours-true-black-in-dark-mode-changed.png)  
 Settings > Make it yours > True black in dark mode (changed)
 
-![Settings > Make it yours > About True black in dark mode](shots/075-settings-make-it-yours-about-true-black-in-dark-mode.png)  
+![Settings > Make it yours > About True black in dark mode](shots/083-settings-make-it-yours-about-true-black-in-dark-mode.png)  
 Settings > Make it yours > About True black in dark mode
 
 - Settings > Make it yours > About True black in dark mode: opened a dialog
 
 - Settings > Make it yours > Use the Plenty Apps colours: changed something on the page
 
-![Settings > Make it yours > Use the Plenty Apps colours (changed)](shots/076-settings-make-it-yours-use-the-plenty-apps-colours-changed.png)  
+![Settings > Make it yours > Use the Plenty Apps colours (changed)](shots/084-settings-make-it-yours-use-the-plenty-apps-colours-changed.png)  
 Settings > Make it yours > Use the Plenty Apps colours (changed)
 
-![Settings > Make it yours > About Use the Plenty Apps colours](shots/077-settings-make-it-yours-about-use-the-plenty-apps-colours.png)  
+![Settings > Make it yours > About Use the Plenty Apps colours](shots/085-settings-make-it-yours-about-use-the-plenty-apps-colours.png)  
 Settings > Make it yours > About Use the Plenty Apps colours
 
 - Settings > Make it yours > About Use the Plenty Apps colours: opened a dialog
 
-![Settings > Make it yours > Accent colour, Dark teal #2F5D50](shots/078-settings-make-it-yours-accent-colour-dark-teal-2f5d50.png)  
+![Settings > Make it yours > Accent colour, Dark teal #2F5D50](shots/086-settings-make-it-yours-accent-colour-dark-teal-2f5d50.png)  
 Settings > Make it yours > Accent colour, Dark teal #2F5D50
 
 - Settings > Make it yours > Accent colour, Dark teal #2F5D50: opened a dialog
 
-![Settings > Make it yours > About Accent colour](shots/079-settings-make-it-yours-about-accent-colour.png)  
+![Settings > Make it yours > About Accent colour](shots/087-settings-make-it-yours-about-accent-colour.png)  
 Settings > Make it yours > About Accent colour
 
 - Settings > Make it yours > About Accent colour: opened a dialog
 
-![Settings > Make it yours > Theme colour, Orange #A9481F](shots/080-settings-make-it-yours-theme-colour-orange-a9481f.png)  
+![Settings > Make it yours > Theme colour, Orange #A9481F](shots/088-settings-make-it-yours-theme-colour-orange-a9481f.png)  
 Settings > Make it yours > Theme colour, Orange #A9481F
 
 - Settings > Make it yours > Theme colour, Orange #A9481F: opened a dialog
 
-![Settings > Make it yours > About Theme colour](shots/081-settings-make-it-yours-about-theme-colour.png)  
+![Settings > Make it yours > About Theme colour](shots/089-settings-make-it-yours-about-theme-colour.png)  
 Settings > Make it yours > About Theme colour
 
 - Settings > Make it yours > About Theme colour: opened a dialog
 
-![Settings > Make it yours > Corners, Round](shots/082-settings-make-it-yours-corners-round.png)  
+![Settings > Make it yours > Corners, Round](shots/090-settings-make-it-yours-corners-round.png)  
 Settings > Make it yours > Corners, Round
 
 - Settings > Make it yours > Corners, Round: opened a dialog
 
-![Settings > Make it yours > About Corners](shots/083-settings-make-it-yours-about-corners.png)  
+![Settings > Make it yours > About Corners](shots/091-settings-make-it-yours-about-corners.png)  
 Settings > Make it yours > About Corners
 
 - Settings > Make it yours > About Corners: opened a dialog
@@ -416,242 +458,249 @@ Settings > Make it yours > About Corners
 
 - Settings > Make it yours > Names under the tabs, Always: **nothing happened**
 
-![Settings > Make it yours > About Names under the tabs](shots/084-settings-make-it-yours-about-names-under-the-tabs.png)  
+![Settings > Make it yours > About Names under the tabs](shots/092-settings-make-it-yours-about-names-under-the-tabs.png)  
 Settings > Make it yours > About Names under the tabs
 
 - Settings > Make it yours > About Names under the tabs: opened a dialog
 
-![Settings > Accessibility](shots/085-settings-accessibility.png)  
+![Settings > Accessibility](shots/093-settings-accessibility.png)  
 Settings > Accessibility
 
 - Settings > Accessibility: opened a new screen
 
 - Settings > Accessibility > Bold text: changed something on the page
 
-![Settings > Accessibility > Bold text (changed)](shots/086-settings-accessibility-bold-text-changed.png)  
+![Settings > Accessibility > Bold text (changed)](shots/094-settings-accessibility-bold-text-changed.png)  
 Settings > Accessibility > Bold text (changed)
 
-![Settings > Accessibility > About Bold text](shots/087-settings-accessibility-about-bold-text.png)  
+![Settings > Accessibility > About Bold text](shots/095-settings-accessibility-about-bold-text.png)  
 Settings > Accessibility > About Bold text
 
 - Settings > Accessibility > About Bold text: opened a dialog
 
 - Settings > Accessibility > High contrast: changed something on the page
 
-![Settings > Accessibility > High contrast (changed)](shots/088-settings-accessibility-high-contrast-changed.png)  
+![Settings > Accessibility > High contrast (changed)](shots/096-settings-accessibility-high-contrast-changed.png)  
 Settings > Accessibility > High contrast (changed)
 
-![Settings > Accessibility > About High contrast](shots/089-settings-accessibility-about-high-contrast.png)  
+![Settings > Accessibility > About High contrast](shots/097-settings-accessibility-about-high-contrast.png)  
 Settings > Accessibility > About High contrast
 
 - Settings > Accessibility > About High contrast: opened a dialog
 
 - Settings > Accessibility > Easier reading spacing: changed something on the page
 
-![Settings > Accessibility > Easier reading spacing (changed)](shots/090-settings-accessibility-easier-reading-spacing-changed.png)  
+![Settings > Accessibility > Easier reading spacing (changed)](shots/098-settings-accessibility-easier-reading-spacing-changed.png)  
 Settings > Accessibility > Easier reading spacing (changed)
 
-![Settings > Accessibility > About Easier reading spacing](shots/091-settings-accessibility-about-easier-reading-spacing.png)  
+![Settings > Accessibility > About Easier reading spacing](shots/099-settings-accessibility-about-easier-reading-spacing.png)  
 Settings > Accessibility > About Easier reading spacing
 
 - Settings > Accessibility > About Easier reading spacing: opened a dialog
 
 - Settings > Accessibility > Show ticks on switches: changed something on the page
 
-![Settings > Accessibility > Show ticks on switches (changed)](shots/092-settings-accessibility-show-ticks-on-switches-changed.png)  
+![Settings > Accessibility > Show ticks on switches (changed)](shots/100-settings-accessibility-show-ticks-on-switches-changed.png)  
 Settings > Accessibility > Show ticks on switches (changed)
 
-![Settings > Accessibility > About Show ticks on switches](shots/093-settings-accessibility-about-show-ticks-on-switches.png)  
+![Settings > Accessibility > About Show ticks on switches](shots/101-settings-accessibility-about-show-ticks-on-switches.png)  
 Settings > Accessibility > About Show ticks on switches
 
 - Settings > Accessibility > About Show ticks on switches: opened a dialog
 
 - Settings > Accessibility > Bigger buttons: changed something on the page
 
-![Settings > Accessibility > Bigger buttons (changed)](shots/094-settings-accessibility-bigger-buttons-changed.png)  
+![Settings > Accessibility > Bigger buttons (changed)](shots/102-settings-accessibility-bigger-buttons-changed.png)  
 Settings > Accessibility > Bigger buttons (changed)
 
-![Settings > Accessibility > About Bigger buttons](shots/095-settings-accessibility-about-bigger-buttons.png)  
+![Settings > Accessibility > About Bigger buttons](shots/103-settings-accessibility-about-bigger-buttons.png)  
 Settings > Accessibility > About Bigger buttons
 
 - Settings > Accessibility > About Bigger buttons: opened a dialog
 
 - Settings > Accessibility > No swiping: changed something on the page
 
-![Settings > Accessibility > No swiping (changed)](shots/096-settings-accessibility-no-swiping-changed.png)  
+![Settings > Accessibility > No swiping (changed)](shots/104-settings-accessibility-no-swiping-changed.png)  
 Settings > Accessibility > No swiping (changed)
 
-![Settings > Accessibility > About No swiping](shots/097-settings-accessibility-about-no-swiping.png)  
+![Settings > Accessibility > About No swiping](shots/105-settings-accessibility-about-no-swiping.png)  
 Settings > Accessibility > About No swiping
 
 - Settings > Accessibility > About No swiping: opened a dialog
 
 - Settings > Accessibility > Less motion: changed something on the page
 
-![Settings > Accessibility > Less motion (changed)](shots/098-settings-accessibility-less-motion-changed.png)  
+![Settings > Accessibility > Less motion (changed)](shots/106-settings-accessibility-less-motion-changed.png)  
 Settings > Accessibility > Less motion (changed)
 
-![Settings > Accessibility > About Less motion](shots/099-settings-accessibility-about-less-motion.png)  
+![Settings > Accessibility > About Less motion](shots/107-settings-accessibility-about-less-motion.png)  
 Settings > Accessibility > About Less motion
 
 - Settings > Accessibility > About Less motion: opened a dialog
 
 - Settings > Accessibility > Messages stay longer: changed something on the page
 
-![Settings > Accessibility > Messages stay longer (changed)](shots/100-settings-accessibility-messages-stay-longer-changed.png)  
+![Settings > Accessibility > Messages stay longer (changed)](shots/108-settings-accessibility-messages-stay-longer-changed.png)  
 Settings > Accessibility > Messages stay longer (changed)
 
-![Settings > Accessibility > About Messages stay longer](shots/101-settings-accessibility-about-messages-stay-longer.png)  
+![Settings > Accessibility > About Messages stay longer](shots/109-settings-accessibility-about-messages-stay-longer.png)  
 Settings > Accessibility > About Messages stay longer
 
 - Settings > Accessibility > About Messages stay longer: opened a dialog
 
 - Settings > Accessibility > Phone's accessibility settings: opened another app (com.android.settings)
 
-![Settings > Language and region](shots/102-settings-language-and-region.png)  
+![Settings > Language and region](shots/110-settings-language-and-region.png)  
 Settings > Language and region
 
 - Settings > Language and region: opened a new screen
 
-![Settings > Language and region > Language, English](shots/103-settings-language-and-region-language-english.png)  
+![Settings > Language and region > Language, English](shots/111-settings-language-and-region-language-english.png)  
 Settings > Language and region > Language, English
 
 - Settings > Language and region > Language, English: opened a dialog
 
-![Settings > Language and region > About Language](shots/104-settings-language-and-region-about-language.png)  
+![Settings > Language and region > About Language](shots/112-settings-language-and-region-about-language.png)  
 Settings > Language and region > About Language
 
 - Settings > Language and region > About Language: opened a dialog
 
-![Settings > Language and region > Region, As the phone: United States](shots/105-settings-language-and-region-region-as-the-phone-united-stat.png)  
+![Settings > Language and region > Region, As the phone: United States](shots/113-settings-language-and-region-region-as-the-phone-united-stat.png)  
 Settings > Language and region > Region, As the phone: United States
 
 - Settings > Language and region > Region, As the phone: United States: opened a dialog
 
-![Settings > Language and region > About Region](shots/106-settings-language-and-region-about-region.png)  
+![Settings > Language and region > About Region](shots/114-settings-language-and-region-about-region.png)  
 Settings > Language and region > About Region
 
 - Settings > Language and region > About Region: opened a dialog
 
-![Settings > Language and region > Format](shots/107-settings-language-and-region-format.png)  
+![Settings > Language and region > Format](shots/115-settings-language-and-region-format.png)  
 Settings > Language and region > Format
 
 - Settings > Language and region > Format: opened a new screen
 
-![Settings > Format](shots/108-settings-format.png)  
+![Settings > Format](shots/116-settings-format.png)  
 Settings > Format
 
 - Settings > Format: opened a new screen
 
-![Settings > Format > Units, Region default: Imperial](shots/109-settings-format-units-region-default-imperial.png)  
+![Settings > Format > Units, Region default: Imperial](shots/117-settings-format-units-region-default-imperial.png)  
 Settings > Format > Units, Region default: Imperial
 
 - Settings > Format > Units, Region default: Imperial: opened a dialog
 
-![Settings > Format > About Units](shots/110-settings-format-about-units.png)  
+![Settings > Format > About Units](shots/118-settings-format-about-units.png)  
 Settings > Format > About Units
 
 - Settings > Format > About Units: opened a dialog
 
-![Settings > Format > Temperature, Region default: Fahrenheit (°F)](shots/111-settings-format-temperature-region-default-fahrenheit-f.png)  
+![Settings > Format > Temperature, Region default: Fahrenheit (°F)](shots/119-settings-format-temperature-region-default-fahrenheit-f.png)  
 Settings > Format > Temperature, Region default: Fahrenheit (°F)
 
 - Settings > Format > Temperature, Region default: Fahrenheit (°F): opened a dialog
 
-![Settings > Format > About Temperature](shots/112-settings-format-about-temperature.png)  
+![Settings > Format > About Temperature](shots/120-settings-format-about-temperature.png)  
 Settings > Format > About Temperature
 
 - Settings > Format > About Temperature: opened a dialog
 
-![Settings > Format > Currency, Region default: US Dollar (USD)](shots/113-settings-format-currency-region-default-us-dollar-usd.png)  
+![Settings > Format > Currency, Region default: US Dollar (USD)](shots/121-settings-format-currency-region-default-us-dollar-usd.png)  
 Settings > Format > Currency, Region default: US Dollar (USD)
 
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 
-![Settings > Format > About Currency](shots/114-settings-format-about-currency.png)  
+![Settings > Format > About Currency](shots/122-settings-format-about-currency.png)  
 Settings > Format > About Currency
 
 - Settings > Format > About Currency: opened a dialog
 
-![Settings > Format > Date format, Region default: 12/08/2026](shots/115-settings-format-date-format-region-default-12-08-2026.png)  
-Settings > Format > Date format, Region default: 12/08/2026
+![Settings > Format > Date format, Region default: 12/09/2026](shots/123-settings-format-date-format-region-default-12-09-2026.png)  
+Settings > Format > Date format, Region default: 12/09/2026
 
-- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
 
-![Settings > Format > About Date format](shots/116-settings-format-about-date-format.png)  
+![Settings > Format > About Date format](shots/124-settings-format-about-date-format.png)  
 Settings > Format > About Date format
 
 - Settings > Format > About Date format: opened a dialog
 
-![Settings > Format > Time format, Region default: 12-hour](shots/117-settings-format-time-format-region-default-12-hour.png)  
+![Settings > Format > Time format, Region default: 12-hour](shots/125-settings-format-time-format-region-default-12-hour.png)  
 Settings > Format > Time format, Region default: 12-hour
 
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 
-![Settings > Format > About Time format](shots/118-settings-format-about-time-format.png)  
+![Settings > Format > About Time format](shots/126-settings-format-about-time-format.png)  
 Settings > Format > About Time format
 
 - Settings > Format > About Time format: opened a dialog
 
-![Settings > Format > First day of the week, Region default: Sunday](shots/119-settings-format-first-day-of-the-week-region-default-sunday.png)  
+![Settings > Format > First day of the week, Region default: Sunday](shots/127-settings-format-first-day-of-the-week-region-default-sunday.png)  
 Settings > Format > First day of the week, Region default: Sunday
 
 - Settings > Format > First day of the week, Region default: Sunday: opened a dialog
 
-![Settings > Format > About First day of the week](shots/120-settings-format-about-first-day-of-the-week.png)  
+![Settings > Format > About First day of the week](shots/128-settings-format-about-first-day-of-the-week.png)  
 Settings > Format > About First day of the week
 
 - Settings > Format > About First day of the week: opened a dialog
 
-![Settings > Privacy and security](shots/121-settings-privacy-and-security.png)  
+![Settings > Privacy and security](shots/129-settings-privacy-and-security.png)  
 Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen
 
-![Settings > Privacy and security > App lock, Off](shots/122-settings-privacy-and-security-app-lock-off.png)  
+![Settings > Privacy and security > App lock, Off](shots/130-settings-privacy-and-security-app-lock-off.png)  
 Settings > Privacy and security > App lock, Off
 
 - Settings > Privacy and security > App lock, Off: opened a dialog
 
-![Settings > Privacy and security > About App lock](shots/123-settings-privacy-and-security-about-app-lock.png)  
+![Settings > Privacy and security > About App lock](shots/131-settings-privacy-and-security-about-app-lock.png)  
 Settings > Privacy and security > About App lock
 
 - Settings > Privacy and security > About App lock: opened a dialog
 
 - Settings > Privacy and security > Hide from screenshots: changed something on the page
 
-![Settings > Privacy and security > Hide from screenshots (changed)](shots/124-settings-privacy-and-security-hide-from-screenshots-changed.png)  
+![Settings > Privacy and security > Hide from screenshots (changed)](shots/132-settings-privacy-and-security-hide-from-screenshots-changed.png)  
 Settings > Privacy and security > Hide from screenshots (changed)
 
-![Settings > Privacy and security > About Hide from screenshots](shots/125-settings-privacy-and-security-about-hide-from-screenshots.png)  
+![Settings > Privacy and security > About Hide from screenshots](shots/133-settings-privacy-and-security-about-hide-from-screenshots.png)  
 Settings > Privacy and security > About Hide from screenshots
 
 - Settings > Privacy and security > About Hide from screenshots: opened a dialog
 
 - Settings > Help: opened another app (com.android.chrome)
 
-![Settings > About](shots/126-settings-about.png)  
+![Settings > About](shots/134-settings-about.png)  
 Settings > About
 
 - Settings > About: opened a new screen
 
-- Settings > About > Version, 0.20.3 (6): changed something on the page
+- Settings > About > Version, 0.20.4 (7): changed something on the page
 
-![Settings > About > Version, 0.20.3 (6) (changed)](shots/127-settings-about-version-0-20-3-6-changed.png)  
-Settings > About > Version, 0.20.3 (6) (changed)
+![Settings > About > Version, 0.20.4 (7) (changed)](shots/135-settings-about-version-0-20-4-7-changed.png)  
+Settings > About > Version, 0.20.4 (7) (changed)
 
-![Settings > About > About Version](shots/128-settings-about-about-version.png)  
+![Settings > About > About Version](shots/136-settings-about-about-version.png)  
 Settings > About > About Version
 
 - Settings > About > About Version: opened a dialog
 
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 
+- Settings > About > Privacy: opened another app (com.android.chrome)
+
+![Settings > About > About Privacy](shots/137-settings-about-about-privacy.png)  
+Settings > About > About Privacy
+
+- Settings > About > About Privacy: opened a dialog
+
 - Settings > About > What's new: opened another app (com.android.chrome)
 
 - Settings > About > Fossify: opened another app (com.android.chrome)
 
-![Settings > About > About Fossify](shots/129-settings-about-about-fossify.png)  
+![Settings > About > About Fossify](shots/138-settings-about-about-fossify.png)  
 Settings > About > About Fossify
 
 - Settings > About > About Fossify: opened a dialog
@@ -664,151 +713,156 @@ Settings > About > About Fossify
 ## dark (true black)
 
 
-![dark (true black): first open 1](shots/130-dark-true-black-first-open-1.png)  
+![dark (true black): first open 1](shots/139-dark-true-black-first-open-1.png)  
 dark (true black): first open 1
 
-![dark (true black): first open 2](shots/131-dark-true-black-first-open-2.png)  
+![dark (true black): first open 2](shots/140-dark-true-black-first-open-2.png)  
 dark (true black): first open 2
 
-![dark (true black): first open 3](shots/132-dark-true-black-first-open-3.png)  
+![dark (true black): first open 3](shots/141-dark-true-black-first-open-3.png)  
 dark (true black): first open 3
 
-![dark (true black): first open 4](shots/133-dark-true-black-first-open-4.png)  
+![dark (true black): first open 4](shots/142-dark-true-black-first-open-4.png)  
 dark (true black): first open 4
 
-![dark (true black): first open 5](shots/134-dark-true-black-first-open-5.png)  
+![dark (true black): first open 5](shots/143-dark-true-black-first-open-5.png)  
 dark (true black): first open 5
 
 - test data from tools/screens_seed.sh: added
 
-![dark (true black): main screen](shots/135-dark-true-black-main-screen.png)  
+![dark (true black): main screen](shots/144-dark-true-black-main-screen.png)  
 dark (true black): main screen
 
-![dark (true black): main screen: Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days](shots/136-dark-true-black-main-screen-washing-machine-fisher-paykel-wh.png)  
+![dark (true black): main screen: Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days](shots/145-dark-true-black-main-screen-washing-machine-fisher-paykel-wh.png)  
 dark (true black): main screen: Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days
 
 - dark (true black): main screen: opened Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days
 
-![dark (true black): main screen: Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days > Change](shots/137-dark-true-black-main-screen-washing-machine-fisher-paykel-wh.png)  
+![dark (true black): main screen: Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days > Change](shots/146-dark-true-black-main-screen-washing-machine-fisher-paykel-wh.png)  
 dark (true black): main screen: Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days > Change
 
-![dark (true black): main screen: Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days > Share (changed)](shots/138-dark-true-black-main-screen-washing-machine-fisher-paykel-wh.png)  
+![dark (true black): main screen: Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days > Share (changed)](shots/147-dark-true-black-main-screen-washing-machine-fisher-paykel-wh.png)  
 dark (true black): main screen: Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days > Share (changed)
 
-![dark (true black): main screen: Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days > More (changed)](shots/139-dark-true-black-main-screen-washing-machine-fisher-paykel-wh.png)  
+![dark (true black): main screen: Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days > More (changed)](shots/148-dark-true-black-main-screen-washing-machine-fisher-paykel-wh.png)  
 dark (true black): main screen: Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days > More (changed)
 
-![dark (true black): main screen: Kettle. Breville BKE830. Covered. Ends in 11 months](shots/140-dark-true-black-main-screen-kettle-breville-bke830-covered-e.png)  
+![dark (true black): main screen: Kettle. Breville BKE830. Covered. Ends in 11 months](shots/149-dark-true-black-main-screen-kettle-breville-bke830-covered-e.png)  
 dark (true black): main screen: Kettle. Breville BKE830. Covered. Ends in 11 months
 
 - dark (true black): main screen: opened Kettle. Breville BKE830. Covered. Ends in 11 months
 
-![dark (true black): main screen: Kettle. Breville BKE830. Covered. Ends in 11 months > Change](shots/141-dark-true-black-main-screen-kettle-breville-bke830-covered-e.png)  
+![dark (true black): main screen: Kettle. Breville BKE830. Covered. Ends in 11 months > Change](shots/150-dark-true-black-main-screen-kettle-breville-bke830-covered-e.png)  
 dark (true black): main screen: Kettle. Breville BKE830. Covered. Ends in 11 months > Change
 
-![dark (true black): main screen: Kettle. Breville BKE830. Covered. Ends in 11 months > Share (changed)](shots/142-dark-true-black-main-screen-kettle-breville-bke830-covered-e.png)  
+![dark (true black): main screen: Kettle. Breville BKE830. Covered. Ends in 11 months > Share (changed)](shots/151-dark-true-black-main-screen-kettle-breville-bke830-covered-e.png)  
 dark (true black): main screen: Kettle. Breville BKE830. Covered. Ends in 11 months > Share (changed)
 
-![dark (true black): main screen: Kettle. Breville BKE830. Covered. Ends in 11 months > More (changed)](shots/143-dark-true-black-main-screen-kettle-breville-bke830-covered-e.png)  
+![dark (true black): main screen: Kettle. Breville BKE830. Covered. Ends in 11 months > More (changed)](shots/152-dark-true-black-main-screen-kettle-breville-bke830-covered-e.png)  
 dark (true black): main screen: Kettle. Breville BKE830. Covered. Ends in 11 months > More (changed)
 
-![dark (true black): tab Warranties, tab 1 of 4](shots/144-dark-true-black-tab-warranties-tab-1-of-4.png)  
+![dark (true black): tab Warranties, tab 1 of 4](shots/153-dark-true-black-tab-warranties-tab-1-of-4.png)  
 dark (true black): tab Warranties, tab 1 of 4
 
-![dark (true black): tab Warranties, tab 1 of 4: Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days](shots/145-dark-true-black-tab-warranties-tab-1-of-4-washing-machine-fi.png)  
+![dark (true black): tab Warranties, tab 1 of 4: Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days](shots/154-dark-true-black-tab-warranties-tab-1-of-4-washing-machine-fi.png)  
 dark (true black): tab Warranties, tab 1 of 4: Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days
 
 - dark (true black): tab Warranties, tab 1 of 4: opened Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days
 
-![dark (true black): tab Warranties, tab 1 of 4: Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days > Change](shots/146-dark-true-black-tab-warranties-tab-1-of-4-washing-machine-fi.png)  
+![dark (true black): tab Warranties, tab 1 of 4: Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days > Change](shots/155-dark-true-black-tab-warranties-tab-1-of-4-washing-machine-fi.png)  
 dark (true black): tab Warranties, tab 1 of 4: Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days > Change
 
-![dark (true black): tab Warranties, tab 1 of 4: Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days > Share (changed)](shots/147-dark-true-black-tab-warranties-tab-1-of-4-washing-machine-fi.png)  
+![dark (true black): tab Warranties, tab 1 of 4: Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days > Share (changed)](shots/156-dark-true-black-tab-warranties-tab-1-of-4-washing-machine-fi.png)  
 dark (true black): tab Warranties, tab 1 of 4: Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days > Share (changed)
 
-![dark (true black): tab Warranties, tab 1 of 4: Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days > More (changed)](shots/148-dark-true-black-tab-warranties-tab-1-of-4-washing-machine-fi.png)  
+![dark (true black): tab Warranties, tab 1 of 4: Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days > More (changed)](shots/157-dark-true-black-tab-warranties-tab-1-of-4-washing-machine-fi.png)  
 dark (true black): tab Warranties, tab 1 of 4: Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days > More (changed)
 
-![dark (true black): tab Claims, tab 2 of 4](shots/149-dark-true-black-tab-claims-tab-2-of-4.png)  
+![dark (true black): tab Claims, tab 2 of 4](shots/158-dark-true-black-tab-claims-tab-2-of-4.png)  
 dark (true black): tab Claims, tab 2 of 4
 
-![dark (true black): tab Receipts, tab 3 of 4](shots/150-dark-true-black-tab-receipts-tab-3-of-4.png)  
+![dark (true black): tab Receipts, tab 3 of 4](shots/159-dark-true-black-tab-receipts-tab-3-of-4.png)  
 dark (true black): tab Receipts, tab 3 of 4
 
-![dark (true black): tab Stats, tab 4 of 4](shots/151-dark-true-black-tab-stats-tab-4-of-4.png)  
+![dark (true black): tab Stats, tab 4 of 4](shots/160-dark-true-black-tab-stats-tab-4-of-4.png)  
 dark (true black): tab Stats, tab 4 of 4
 
-![dark (true black): settings](shots/152-dark-true-black-settings.png)  
+![dark (true black): settings](shots/161-dark-true-black-settings.png)  
 dark (true black): settings
 
-![Settings > Plenty Connect](shots/153-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/162-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen
 
-![Settings > Other ways to sync](shots/154-settings-other-ways-to-sync.png)  
+![Settings > Other ways to sync](shots/163-settings-other-ways-to-sync.png)  
 Settings > Other ways to sync
 
 - Settings > Other ways to sync: opened a new screen
 
-![Settings > Your data](shots/155-settings-your-data.png)  
+![Settings > Your data](shots/164-settings-your-data.png)  
 Settings > Your data
 
 - Settings > Your data: opened a new screen
 
-![Settings > Recycle bin](shots/156-settings-recycle-bin.png)  
+![Settings > Backups](shots/165-settings-backups.png)  
+Settings > Backups
+
+- Settings > Backups: opened a new screen
+
+![Settings > Recycle bin](shots/166-settings-recycle-bin.png)  
 Settings > Recycle bin
 
 - Settings > Recycle bin: opened a new screen
 
-![Settings > New warranties](shots/157-settings-new-warranties.png)  
+![Settings > New warranties](shots/167-settings-new-warranties.png)  
 Settings > New warranties
 
 - Settings > New warranties: opened a new screen
 
-![Settings > Warranty list](shots/158-settings-warranty-list.png)  
+![Settings > Warranty list](shots/168-settings-warranty-list.png)  
 Settings > Warranty list
 
 - Settings > Warranty list: opened a new screen
 
-![Settings > Notifications](shots/159-settings-notifications.png)  
+![Settings > Notifications](shots/169-settings-notifications.png)  
 Settings > Notifications
 
 - Settings > Notifications: opened a new screen
 
-![Settings > Permissions](shots/160-settings-permissions.png)  
+![Settings > Permissions](shots/170-settings-permissions.png)  
 Settings > Permissions
 
 - Settings > Permissions: opened a new screen
 
-![Settings > Make it yours](shots/161-settings-make-it-yours.png)  
+![Settings > Make it yours](shots/171-settings-make-it-yours.png)  
 Settings > Make it yours
 
 - Settings > Make it yours: opened a new screen
 
-![Settings > Accessibility](shots/162-settings-accessibility.png)  
+![Settings > Accessibility](shots/172-settings-accessibility.png)  
 Settings > Accessibility
 
 - Settings > Accessibility: opened a new screen
 
-![Settings > Language and region](shots/163-settings-language-and-region.png)  
+![Settings > Language and region](shots/173-settings-language-and-region.png)  
 Settings > Language and region
 
 - Settings > Language and region: opened a new screen
 
-![Settings > Format](shots/164-settings-format.png)  
+![Settings > Format](shots/174-settings-format.png)  
 Settings > Format
 
 - Settings > Format: opened a new screen
 
-![Settings > Privacy and security](shots/165-settings-privacy-and-security.png)  
+![Settings > Privacy and security](shots/175-settings-privacy-and-security.png)  
 Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen
 
 - Settings > Help: opened another app (com.android.chrome)
 
-![Settings > About](shots/166-settings-about.png)  
+![Settings > About](shots/176-settings-about.png)  
 Settings > About
 
 - Settings > About: opened a new screen
@@ -817,5 +871,5 @@ Settings > About
 ## The icon on the home screen
 
 
-![app drawer](shots/167-app-drawer.png)  
+![app drawer](shots/177-app-drawer.png)  
 app drawer

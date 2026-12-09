@@ -1,18 +1,15 @@
 # screens-tablet: success
 
-- commit: b5ff2cd59f91481a2be64e7281611d24a7843a9e
+- commit: 008c36cbd525944376704f3d031acdc5e8cc2a39
 - ref: main
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/48148027027
-- time: 2026-12-08T21:40:48Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/48370659037
+- time: 2026-12-09T20:10:27Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-- Settings > New warranties > About Usual warranty: opened a dialog
-- Settings > Warranty list: opened a new screen
-- Settings > Warranty list > Order, Ending soonest first: opened a dialog
 - Settings > Warranty list > "Ending soon" means, 30 days: opened a dialog
 - Settings > Warranty list > About "Ending soon" means: opened a dialog
 - Settings > Notifications: opened a new screen
@@ -83,7 +80,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -96,9 +93,11 @@
 - Settings > Privacy and security > About Hide from screenshots: opened a dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
-- Settings > About > Version, 0.20.3 (6): changed something on the page
+- Settings > About > Version, 0.20.4 (7): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
+- Settings > About > Privacy: opened another app (com.android.chrome)
+- Settings > About > About Privacy: opened a dialog
 - Settings > About > What's new: opened another app (com.android.chrome)
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
@@ -114,6 +113,7 @@
 - Settings > Plenty Connect: opened a new screen
 - Settings > Other ways to sync: opened a new screen
 - Settings > Your data: opened a new screen
+- Settings > Backups: opened a new screen
 - Settings > Recycle bin: opened a new screen
 - Settings > New warranties: opened a new screen
 - Settings > Warranty list: opened a new screen
