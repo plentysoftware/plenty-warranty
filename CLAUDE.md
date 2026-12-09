@@ -19,7 +19,7 @@ _Loaded automatically at the start of every session. Kept short on purpose. The 
 - **App decisions that stick:**
   - The household's usual warranty length (`defaultMonths`, 12 by default) comes from `household.warranty-defaults`; an admin sets it.
   - Server state and the Warracker address live in `warranty_server`, never in a settings file; the Warracker password is never kept.
-  - Find my product (`ProductReader`) is https only and never goes to an address on your own network.
+  - Find my product (`ProductReader`) is https only, except an address on your own network that the person typed themselves (checked by `PlentyNet.safeToConnect`); a page or redirect can never send it to one.
   - Receipts and photos up to 50 MB each; "this phone only" warranties never leave the phone.
 
 ## Rules that never bend

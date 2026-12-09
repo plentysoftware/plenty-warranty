@@ -82,6 +82,7 @@ class WarrantySettingsActivity : WarrantyBaseActivity() {
             context = this,
             icon = R.drawable.wr_ic_shield,
             description = s(R.string.wr_settings_desc),
+            backupRows = org.plentysoftware.share.PlentyBackups.rows(this) { screen.draw() },
             // Warranty's own settings, third on the page like every Plenty app's (no words under the rows)
             appSections = listOf(
                 SettingsSection(
