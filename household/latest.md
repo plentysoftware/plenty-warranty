@@ -1,17 +1,15 @@
 # household: success
 
-- commit: b5ff2cd59f91481a2be64e7281611d24a7843a9e
+- commit: 008c36cbd525944376704f3d031acdc5e8cc2a39
 - ref: main
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/48148026937
-- time: 2026-12-08T20:50:31Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/48370659464
+- time: 2026-12-09T20:48:52Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-- Settings > New warranties > About Usual warranty: opened a dialog
-- Settings > New warranties > New warranties go, Just mine: opened a dialog
 - Settings > New warranties > About New warranties go: opened a dialog
 - Settings > New warranties > Usual warranty, 1 year: opened a dialog
 - Settings > Warranty list: opened a new screen
@@ -89,7 +87,7 @@
 - Settings > Language and region > Format > About Temperature: opened a dialog
 - Settings > Language and region > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Language and region > Format > About Currency: opened a dialog
-- Settings > Language and region > Format > Date format, Region default: 12/08/2026: opened a dialog
+- Settings > Language and region > Format > Date format, Region default: 12/09/2026: opened a dialog
 - Settings > Language and region > Format > About Date format: opened a dialog
 - Settings > Language and region > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Language and region > Format > About Time format: opened a dialog
@@ -102,7 +100,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -115,9 +113,11 @@
 - Settings > Privacy and security > About Hide from screenshots: opened a dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
-- Settings > About > Version, 0.20.3 (6): changed something on the page
+- Settings > About > Version, 0.20.4 (7): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
+- Settings > About > Privacy: opened another app (com.android.chrome)
+- Settings > About > About Privacy: opened a dialog
 - Settings > About > What's new: opened another app (com.android.chrome)
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
@@ -126,8 +126,8 @@
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:0m1kFdCSx0eK3DxCsStwONv1Rt8fYFLeYvYTujETxV5irbyWuA", "dev_EAWPV-aw.", "removed", null], ["s1:FKVpS3uqdSXyt0z_6cZMGzbAiD-V2MTd2t45pVyTarhZTNg6UIY", "dev_-eIBjdid.", "on", null], ["s1:jHp-_ZhPr_k89Bpw1RJiNTQOqdBx7b1FiiTvXdsFYmxcCruA4nlQPXb7d1SVb1BqxiTtLsxW", "dev_dM7jLla_.", "on", null]], "records": {"warranties": {"dev_-eIBjdid.": 1, "dev_dM7jLla_.": 2}}}
-- uninstalled and installed again: {"devices": [["s1:0m1kFdCSx0eK3DxCsStwONv1Rt8fYFLeYvYTujETxV5irbyWuA", "dev_EAWPV-aw.", "removed", null], ["s1:FKVpS3uqdSXyt0z_6cZMGzbAiD-V2MTd2t45pVyTarhZTNg6UIY", "dev_-eIBjdid.", "on", null], ["s1:jHp-_ZhPr_k89Bpw1RJiNTQOqdBx7b1FiiTvXdsFYmxcCruA4nlQPXb7d1SVb1BqxiTtLsxW", "dev_dM7jLla_.", "removed", "dev_5Cj50MQLx8ZW"], ["s1:jHp-_ZhPr_k89Bpw1RJiNTQOqdBx7b1FiiTvXdsFYmxcCruA4nlQPXb7d1SVb1BqxiTtLsxW", "dev_5Cj50MQL.", "on", null]], "records": {"warranties": {"dev_-eIBjdid.": 1, "dev_5Cj50MQL.": 2}}}
-- left and joined again: {"devices": [["s1:0m1kFdCSx0eK3DxCsStwONv1Rt8fYFLeYvYTujETxV5irbyWuA", "dev_EAWPV-aw.", "removed", null], ["s1:FKVpS3uqdSXyt0z_6cZMGzbAiD-V2MTd2t45pVyTarhZTNg6UIY", "dev_-eIBjdid.", "on", null], ["s1:jHp-_ZhPr_k89Bpw1RJiNTQOqdBx7b1FiiTvXdsFYmxcCruA4nlQPXb7d1SVb1BqxiTtLsxW", "dev_dM7jLla_.", "removed", "dev_5Cj50MQLx8ZW"], ["s1:jHp-_ZhPr_k89Bpw1RJiNTQOqdBx7b1FiiTvXdsFYmxcCruA4nlQPXb7d1SVb1BqxiTtLsxW", "dev_5Cj50MQL.", "on", null]], "records": {"warranties": {"dev_-eIBjdid.": 1, "dev_5Cj50MQL.": 2}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:jV_0inZtXwW7BqteqCPlrdcVybZ0RSRqtP2eKaozf23d_NiOdQ", "dev_OsGTcGOu.", "removed", null], ["s1:yu9txoXI3_GXVxKc4b4ZsWu9i3-_6Pvs-JopuCKlEBljG03AoFQ", "dev_8u5jBhZn.", "on", null], ["s1:MhmbgLvX601liEf9hl6RRZTR0m5H8cP2gm0gyt8Gb42_3qpmnqVNNa22DRNCx_IEns7RiZFD", "dev_G_7zjtAs.", "on", null]], "records": {"warranties": {"dev_8u5jBhZn.": 1, "dev_G_7zjtAs.": 2}}}
+- uninstalled and installed again: {"devices": [["s1:jV_0inZtXwW7BqteqCPlrdcVybZ0RSRqtP2eKaozf23d_NiOdQ", "dev_OsGTcGOu.", "removed", null], ["s1:yu9txoXI3_GXVxKc4b4ZsWu9i3-_6Pvs-JopuCKlEBljG03AoFQ", "dev_8u5jBhZn.", "on", null], ["s1:MhmbgLvX601liEf9hl6RRZTR0m5H8cP2gm0gyt8Gb42_3qpmnqVNNa22DRNCx_IEns7RiZFD", "dev_G_7zjtAs.", "removed", "dev_qVua2LfSCkoP"], ["s1:MhmbgLvX601liEf9hl6RRZTR0m5H8cP2gm0gyt8Gb42_3qpmnqVNNa22DRNCx_IEns7RiZFD", "dev_qVua2LfS.", "on", null]], "records": {"warranties": {"dev_8u5jBhZn.": 1, "dev_qVua2LfS.": 2}}}
+- left and joined again: {"devices": [["s1:jV_0inZtXwW7BqteqCPlrdcVybZ0RSRqtP2eKaozf23d_NiOdQ", "dev_OsGTcGOu.", "removed", null], ["s1:yu9txoXI3_GXVxKc4b4ZsWu9i3-_6Pvs-JopuCKlEBljG03AoFQ", "dev_8u5jBhZn.", "on", null], ["s1:MhmbgLvX601liEf9hl6RRZTR0m5H8cP2gm0gyt8Gb42_3qpmnqVNNa22DRNCx_IEns7RiZFD", "dev_G_7zjtAs.", "removed", "dev_qVua2LfSCkoP"], ["s1:MhmbgLvX601liEf9hl6RRZTR0m5H8cP2gm0gyt8Gb42_3qpmnqVNNa22DRNCx_IEns7RiZFD", "dev_qVua2LfS.", "on", null]], "records": {"warranties": {"dev_8u5jBhZn.": 1, "dev_qVua2LfS.": 2}}}
 0 problems
 ```
