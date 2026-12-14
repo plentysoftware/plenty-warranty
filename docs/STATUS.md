@@ -8,7 +8,8 @@ Released: **0.20.4 (beta)**, Kotlin, on `main`. In the works: **0.21.0 (beta), r
 
 - **15 Dec:** the outline (`docs/20261215 Plenty Warranty Rust outline 1.0.0.md`, also in the inbox) was written, and work went straight ahead on the family's earlier answers (Declan asleep, "keep flowing when the answers exist").
 - **Part 1 (15 Dec, done):** the engine (`crates/warranty`, 111 tests), Plenty Core's pieces (branch `warranty-core`), the app logic (`crates/logic`: what's kept, the takeover, the changes with the bin, the daily check; 7 tests through a fake phone).
-- **Part 2:** the app crate (`crates/app`), `android/`, the workflows, GitHub's APK. **Part 3:** Pixel 9a checks, then the release.
+- **Part 2 (15 Dec, done):** Plenty Core's last pieces on `warranty-core` (`fetch_hop` for Find my product, `Pick::OpenMany`, `share_files`, `open_file`; Check now compiles the shell's Java); `crates/logic` finished (Plenty Connect's round, Your data and Backups, Other ways to sync, Warranty's Settings pages, the widget and shortcuts); `crates/app` with every screen of handover §5 to §7; `android/` (0.20.4's names, one APK per processor, 0.21.0 code 8); Build and Release as Wallet's; GitHub's Build green with three debug APKs.
+- **Part 3:** Pixel 9a checks (see "Check first" below), Plenty Core released with Warranty's pieces and the submodule moved to it, then the release.
 - `docs/REWRITE.md` is the inventory (handover §10) with ticks.
 
 ## Decisions made for Declan
@@ -28,9 +29,28 @@ Released: **0.20.4 (beta)**, Kotlin, on `main`. In the works: **0.21.0 (beta), r
 - 15 Dec (people may notice): a claim or file brought back from the bin brings its warranty back too when that's in the bin; a file whose warranty is gone for good comes back as a receipt on its own (handover §4 #9).
 - 15 Dec: the backup file is named `plenty-warranty-YYYY-MM-DD.zip` (handover §9.4; 0.20.4 added the time).
 
+- 15 Dec (part 2): what's kept lives in `files/warranty` (the store and `warranty-app.json`), beside 0.20.4's files, which stay untouched.
+- 15 Dec (part 2, people may notice): the Ending soon widget is a new receiver, `EndingSoonWidget` (0.20.x had no widget); 0.20.4's `MainActivity` and `.SettingsEntry` names stay for the icon and Android's app-settings link.
+- 15 Dec (part 2, people may notice): a reminder's Add to calendar button opens the app at the warranty and adds it there (Android's calendar chooser needs the app on screen); Archive is done in the notification without opening the app, as §6.5 says.
+- 15 Dec (part 2): the daily check runs when the app opens and from an hourly background job; it only says anything after the hour chosen, each reminder once (0.20.4's keys).
+- 15 Dec (part 2): What this app sends on Plenty Connect's page has two switches, "Warranties with their receipts, photos and claims" and "Reminders" (your reminder settings); both start on, as 0.20.4 sent both.
+- 15 Dec (part 2): an admin is known from the server's `hello` (`you.person.admin`), as 0.20.4; the household's starting point is sent the moment an admin changes it ("Saving for the household…").
+- 15 Dec (part 2): Find my product fetches through Plenty Core's `fetch_hop`; plain http only to the home address the person typed, every hop checked by the engine's rules. Its picture is kept as a Photo and the warranty's picture.
+- 15 Dec (part 2): From a Warracker server fetches each warranty's claims too, and every file; the password is never kept (only the address and name, as 0.20.4).
+- 15 Dec (part 2, people may notice): dates on cards, tiles and reminders read "24 December 2026" (the engine's words, as 0.20.4); dates in forms follow Language and region's format.
+- 15 Dec (part 2): Send its files and sharing selected receipts use Plenty Core's new `share_files` (one share sheet); Open in another app uses `open_file`. PDFs in the viewer are drawn by Android's `PdfRenderer` from a copy in the app's cache.
+
 ## Held (waiting for Declan's go)
 
 - Nothing new: every part works as the family's earlier answers say.
+
+## Check first (part 3, on the Pixel)
+
+- The update over 0.20.4 with real data: warranties, files, claims, settings, App lock and the join all there; Sync now sends nothing twice.
+- Scan a receipt (camera app → edges → Keep), Take a photo, Choose a file with several; the viewer (photo, PDF, a Word file → Open in another app).
+- A reminder's buttons (Archive in place; Start a claim; Add to calendar), the widget (add, rows, +), the three shortcuts.
+- Find my product on a few real shops; From a Warracker server; Bring in a backup made by 0.20.4.
+- `screens.yml` and `household.yml` (main and `p*` branches only) still build the Kotlin app at the root, as Wallet's do: the shared workflows in plenty-apps don't take the Rust app yet.
 
 ## Open questions
 
