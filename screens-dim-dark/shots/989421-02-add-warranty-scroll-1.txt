@@ -1,4 +1,6 @@
 TextView: Add a warranty
+EditText: Commas between more than one
+TextView: Category
 TextView: WHEN AND WHERE
 TextView: Bought
 TextView: 12/14/2026
@@ -20,5 +22,3 @@ TextView: Until a date
 TextView: None
 TextView: Ends 12/14/2027 · Ends in 12 months
 TextView: Kind of warranty
-AutoCompleteTextView: Manufacturer, extended…
-TextView: In Australia, the Australian Consumer Law can cover a fault for longer than the maker's warranty. Keep the receipt even after the warranty ends.
