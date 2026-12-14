@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The names, icon colour and widget words Android shows, the only words Android needs outside Rust -->
+<resources>
+    <string name="app_name">Plenty Warranty</string>
+    <string name="app_home_name">Warranty</string>
+    <string name="settings">Settings</string>
+    <string name="wr_add_receipt">Add a receipt</string>
+    <string name="wr_add_from_link">Add a warranty from this page</string>
+    <string name="wr_widget_name">Ending soon</string>
+    <string name="wr_widget_description">Warranties ending soonest, with a + to add one</string>
+    <string name="wr_widget_none">Nothing ending soon</string>
+    <color name="warranty_icon_background">#FFA9481F</color>
+    <style name="WarrantyWidgetRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingTop">6dp</item>
+        <item name="android:paddingBottom">6dp</item>
+        <item name="android:paddingStart">4dp</item>
+        <item name="android:paddingEnd">4dp</item>
+    </style>
+    <style name="WarrantyWidgetName">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">#FFFFFFFF</item>
+    </style>
+    <style name="WarrantyWidgetLeft">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+</resources>

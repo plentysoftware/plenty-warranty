@@ -13,6 +13,8 @@ use std::path::{Path, PathBuf};
 
 use plenty_model::source::FileHash;
 use plenty_store::{Store, StoreError};
+use plenty_ui::lock::Lock;
+use plenty_ui::shared::Shared;
 use serde_json::{json, Map, Value};
 use warranty::record::{kind_of, Attachment, Ctx, Receipt, Warranty};
 use warranty::settings::{Prefs, Server};
@@ -23,9 +25,136 @@ pub const BIN: &str = "warranty_bin";
 /// The app's state file, beside the store.
 pub const STATE_FILE: &str = "warranty-app.json";
 
+/// This phone's own: never exported, never sent.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Own {
+    /// First open is done.
+    pub welcomed: bool,
+    /// The Claims page's chip (`open`, `closed`, `all`).
+    pub claim_chip: String,
+    /// The Receipts page's chip (`receipt`, `photo`, `manual`, `all`).
+    pub file_chip: String,
+    /// Where the last pull from Plenty Connect got to.
+    pub since: i64,
+    /// When the last sync finished (ms), or 0.
+    pub last_sync: i64,
+    /// The last sync's problem, in plain words.
+    pub last_problem: Option<String>,
+    /// How often to sync in the background (minutes).
+    pub sync_minutes: i64,
+    /// What this app sends: warranties (with receipts and claims), and the reminder settings.
+    pub send_warranties: bool,
+    /// What this app sends: your reminder settings.
+    pub send_settings: bool,
+    /// Backups: OFF, DAILY or WEEKLY (Plenty Core's page).
+    pub backup_every: String,
+    /// The folder backups go to (a tree address), if picked.
+    pub backup_folder: Option<String>,
+    /// A locked copy on Plenty Connect too.
+    pub backup_to_connect: bool,
+    /// When the last backup was made (ms).
+    pub backup_last: i64,
+    /// The last backup's problem.
+    pub backup_problem: Option<String>,
+    /// How many backups stay in the folder (the person's choice), else Plenty Core's.
+    pub backup_keep: Option<usize>,
+    /// Your person id on Plenty Connect, as last heard.
+    pub person: Option<String>,
+    /// When the daily reminder check last ran (ms).
+    pub checked: i64,
+}
+
+impl Default for Own {
+    fn default() -> Self {
+        Own {
+            welcomed: false,
+            claim_chip: "open".into(),
+            file_chip: "receipt".into(),
+            since: 0,
+            last_sync: 0,
+            last_problem: None,
+            sync_minutes: 15,
+            send_warranties: true,
+            send_settings: true,
+            backup_every: "OFF".into(),
+            backup_folder: None,
+            backup_to_connect: false,
+            backup_last: 0,
+            backup_problem: None,
+            backup_keep: None,
+            person: None,
+            checked: 0,
+        }
+    }
+}
+
+impl Own {
+    fn to_json(&self) -> Value {
+        json!({
+            "welcomed": self.welcomed,
+            "claim_chip": self.claim_chip,
+            "file_chip": self.file_chip,
+            "since": self.since,
+            "last_sync": self.last_sync,
+            "last_problem": self.last_problem,
+            "sync_minutes": self.sync_minutes,
+            "send_warranties": self.send_warranties,
+            "send_settings": self.send_settings,
+            "backup_every": self.backup_every,
+            "backup_folder": self.backup_folder,
+            "backup_to_connect": self.backup_to_connect,
+            "backup_last": self.backup_last,
+            "backup_problem": self.backup_problem,
+            "backup_keep": self.backup_keep,
+            "person": self.person,
+            "checked": self.checked,
+        })
+    }
+
+    fn from_json(p: &Value) -> Own {
+        let d = Own::default();
+        let b = |k: &str, v: bool| p.get(k).and_then(Value::as_bool).unwrap_or(v);
+        let i = |k: &str, v: i64| p.get(k).and_then(Value::as_i64).unwrap_or(v);
+        let s = |k: &str| {
+            p.get(k)
+                .and_then(Value::as_str)
+                .filter(|v| !v.is_empty())
+                .map(str::to_string)
+        };
+        Own {
+            welcomed: b("welcomed", false),
+            claim_chip: s("claim_chip").unwrap_or(d.claim_chip),
+            file_chip: s("file_chip").unwrap_or(d.file_chip),
+            since: i("since", 0),
+            last_sync: i("last_sync", 0),
+            last_problem: s("last_problem"),
+            sync_minutes: i("sync_minutes", 15),
+            send_warranties: b("send_warranties", true),
+            send_settings: b("send_settings", true),
+            backup_every: s("backup_every").unwrap_or(d.backup_every),
+            backup_folder: s("backup_folder"),
+            backup_to_connect: b("backup_to_connect", false),
+            backup_last: i("backup_last", 0),
+            backup_problem: s("backup_problem"),
+            backup_keep: p
+                .get("backup_keep")
+                .and_then(Value::as_u64)
+                .and_then(|n| usize::try_from(n).ok()),
+            person: s("person"),
+            checked: i("checked", 0),
+        }
+    }
+}
+
 /// The app's own state.
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct State {
+    /// The shared settings (look, accessibility, region, screenshots, the bin): Plenty Core's.
+    pub shared: Shared,
+    /// App lock.
+    pub lock: Lock,
+    /// This phone's own.
+    pub own: Own,
     /// The settings (the settings file's keys).
     pub prefs: Prefs,
     /// This phone's server state and the Warracker address.
@@ -56,6 +185,9 @@ impl State {
             "deletes": self.deletes,
             "uploads": self.uploads,
             "tookOver": self.took_over,
+            "Prefs": Value::Object(self.shared.to_prefs()),
+            "lock": Value::Object(self.lock.to_prefs()),
+            "phone": self.own.to_json(),
         })
     }
 
@@ -71,7 +203,16 @@ impl State {
                 .unwrap_or_default()
         };
         let s = v.get("server").cloned().unwrap_or_default();
+        let obj = |k: &str| {
+            v.get(k)
+                .and_then(Value::as_object)
+                .cloned()
+                .unwrap_or_default()
+        };
         State {
+            shared: Shared::from_prefs(&obj("Prefs")),
+            lock: Lock::from_prefs(&obj("lock")),
+            own: Own::from_json(&v.get("phone").cloned().unwrap_or_default()),
             prefs: Prefs::new(
                 v.get("prefs")
                     .and_then(Value::as_object)
@@ -264,6 +405,83 @@ impl Kept {
     /// Lets go of files nothing names any more (a day after they were kept).
     pub fn tidy_files(&self, now: i64) -> Result<usize, Problem> {
         Ok(self.store.tidy_files(&self.used_hashes(), now)?)
+    }
+}
+
+/// A row of the recycle bin: its id (`w:<id>` a warranty or receipt, `b:<id>` a claim or a file), its words and
+/// when it went in.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct BinRow {
+    /// Its id, for Bring it back.
+    pub id: String,
+    /// What it is.
+    pub title: String,
+    /// Its kind, in words.
+    pub detail: String,
+    /// When it went in (ms).
+    pub at: i64,
+}
+
+impl Kept {
+    /// The recycle bin, newest first.
+    pub fn bin_rows(&self) -> Vec<BinRow> {
+        let mut rows: Vec<BinRow> = Vec::new();
+        for s in self.store.bin(COLLECTION).unwrap_or_default() {
+            let o = s.data.as_object().cloned().unwrap_or_default();
+            let receipt = kind_of(&o) == "receipt";
+            let name = o
+                .get(if receipt { "shop" } else { "name" })
+                .and_then(Value::as_str)
+                .filter(|n| !n.trim().is_empty())
+                .map(str::to_string)
+                .unwrap_or_else(|| {
+                    warranty::words::w(if receipt {
+                        "wr_receipt_title_default"
+                    } else {
+                        "wr_untitled"
+                    })
+                });
+            rows.push(BinRow {
+                id: format!("w:{}", s.id),
+                title: name,
+                detail: warranty::words::w(if receipt {
+                    "wr_kind_receipt"
+                } else {
+                    "wr_tab_warranties"
+                }),
+                at: s.deleted_at.unwrap_or(0),
+            });
+        }
+        for s in self.store.bin(BIN).unwrap_or_default() {
+            rows.push(BinRow {
+                id: format!("b:{}", s.id),
+                title: s
+                    .data
+                    .get("title")
+                    .and_then(Value::as_str)
+                    .unwrap_or("")
+                    .to_string(),
+                detail: String::new(),
+                at: s.deleted_at.unwrap_or(0),
+            });
+        }
+        rows.sort_by_key(|r| std::cmp::Reverse(r.at));
+        rows
+    }
+
+    /// Lets go of what's been in the bin 30 days.
+    pub fn tidy_bin(&self, now: i64) {
+        let _ = self.store.empty_bin(now, false);
+    }
+
+    /// Empty bin: everything in it, now.
+    pub fn empty_bin(&self, now: i64) {
+        let _ = self.store.empty_bin(now, true);
+    }
+
+    /// Where it's all kept.
+    pub fn dir(&self) -> &Path {
+        &self.dir
     }
 }
 

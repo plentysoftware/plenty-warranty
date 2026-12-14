@@ -26,6 +26,20 @@ pub trait Phone {
     fn widgets_changed(&self) {}
     /// Runs a background job soon (a sync after a change), on a network when `network`.
     fn run_job(&self, _job: &str, _network: bool) {}
+    /// Runs a background job in `secs` seconds.
+    fn run_later(&self, _job: &str, _secs: i64) {}
+    /// Runs a background job every `minutes` (0: stops it).
+    fn every(&self, _job: &str, _minutes: i64) {}
+    /// Sets the icon's shortcuts.
+    fn set_shortcuts(&self, _list: &[plenty_shell::shortcut::Shortcut]) {}
+    /// The phone's country ("AU").
+    fn country(&self) -> String {
+        "AU".into()
+    }
+    /// Whether the phone shows the 24-hour clock (None: not known).
+    fn phone_24(&self) -> Option<bool> {
+        None
+    }
     /// A line in the phone's log: ids and counts only.
     fn log(&self, _line: &str) {}
 }
@@ -62,4 +76,8 @@ pub mod jobs {
     pub const REMIND: &str = "remind";
     /// A scheduled backup.
     pub const BACKUP: &str = "backup";
+    /// Sync with your other devices and the folder.
+    pub const OTHER: &str = "other_sync";
+    /// Drawing the widget again.
+    pub const WIDGETS: &str = "widgets";
 }

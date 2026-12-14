@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ending soon (handover §6.6): the title and the + on top, then up to six warranties, each its name and how long is
+     left in its status colour; "Nothing ending soon" with none. Drawn from Rust (warranty_logic::widgets). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/wr_widget_bg"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/widget_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:paddingStart="4dp"
+            android:text="@string/wr_widget_name"
+            android:textColor="#FFFFFFFF"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/widget_add"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/wr_widget_plus_bg"
+            android:padding="8dp"
+            android:src="@drawable/wr_widget_add" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/widget_empty"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:text="@string/wr_widget_none"
+        android:textColor="#FFFFFFFF"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+        <LinearLayout android:id="@+id/row1" style="@style/WarrantyWidgetRow" android:visibility="gone">
+            <TextView android:id="@+id/row1_name" style="@style/WarrantyWidgetName" />
+            <TextView android:id="@+id/row1_left" style="@style/WarrantyWidgetLeft" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/row2" style="@style/WarrantyWidgetRow" android:visibility="gone">
+            <TextView android:id="@+id/row2_name" style="@style/WarrantyWidgetName" />
+            <TextView android:id="@+id/row2_left" style="@style/WarrantyWidgetLeft" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/row3" style="@style/WarrantyWidgetRow" android:visibility="gone">
+            <TextView android:id="@+id/row3_name" style="@style/WarrantyWidgetName" />
+            <TextView android:id="@+id/row3_left" style="@style/WarrantyWidgetLeft" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/row4" style="@style/WarrantyWidgetRow" android:visibility="gone">
+            <TextView android:id="@+id/row4_name" style="@style/WarrantyWidgetName" />
+            <TextView android:id="@+id/row4_left" style="@style/WarrantyWidgetLeft" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/row5" style="@style/WarrantyWidgetRow" android:visibility="gone">
+            <TextView android:id="@+id/row5_name" style="@style/WarrantyWidgetName" />
+            <TextView android:id="@+id/row5_left" style="@style/WarrantyWidgetLeft" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/row6" style="@style/WarrantyWidgetRow" android:visibility="gone">
+            <TextView android:id="@+id/row6_name" style="@style/WarrantyWidgetName" />
+            <TextView android:id="@+id/row6_left" style="@style/WarrantyWidgetLeft" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
