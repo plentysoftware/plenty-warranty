@@ -1137,6 +1137,7 @@ thread_local! {
 }
 
 /// Android's Stop (false) and Start (true), from the app's start-up (android.rs).
+#[cfg_attr(not(target_os = "android"), allow(dead_code))]
 pub(crate) fn lifecycle(back: bool) {
     LIFE.with(|l| {
         if let Some(f) = l.borrow().as_ref() {

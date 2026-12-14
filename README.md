@@ -48,9 +48,14 @@ Plenty Warranty keeps what you've bought, when, where from and how long it's cov
 
 - **Warranties**: What it is, brand, model and serial numbers, where and when you bought it, the price, and how long it's covered (1 year to start with, the usual maker's warranty in Australia, or anything up to life). Ending soon, covered and ended, at a glance.
 - **Find my product**: paste the shop's page for it (or share it from your browser) and the name, brand, model number, category, price, shop, picture and, when the page says, how long it's covered fill themselves in.
-- **Receipts and files**: Take a photo of the receipt or add the PDF from the email, with photos, manuals and other documents. Share a receipt to Plenty Warranty from any app.
+- **Receipts and files**: Take a photo of the receipt or add the PDF from the email, with photos, manuals and other documents. Share a receipt to Plenty Warranty from any app, one or several at once.
+- **Scan a receipt**: the app finds the receipt's edges, straightens it and cleans it up; drag a corner if it needs it, turn it, or add more pages. Kept as one PDF (or a photo).
+- **Receipts on their own**: keep a receipt before it's on a warranty, then put it on one later or start a new warranty from it. Every receipt tile shows the shop, the date and the price.
+- **See them in the app**: photos and PDFs open in Plenty Warranty's own viewer; anything else opens in another app.
 - **Reminders**: 30 and 7 days before a warranty ends, and on the day, or whenever you like. Each warranty can have its own. The household's admins set everyone's starting point.
-- **Claims**: When, the case number, how it's going and what happened, with its documents, and a nudge when one has been open a while.
+- **Claims**: When, the case number, how it's going and what happened, with its documents, a chase-up day (Add to calendar puts it on your calendar), and a nudge when one has been open a while.
+- **Reminders with buttons**: Start a claim, Add to calendar or Archive, straight from the notification.
+- **The Ending soon widget**, and Add a warranty, Add a receipt and Find my product on the app's icon.
 - **Stats**: What's covered and what it's worth, what ends in the next 12 months, and by category, shop and whose.
 - **Household sharing**: Keep one to yourself, share it with everyone, or with some people, each able to change it or only see it. Receipts come too.
 - **Moves both ways**: From a Warracker server (with every file), Warracker's spreadsheet or any other, and out as a spreadsheet Warracker reads, a backup, or a list on paper (PDF). All of it in **Settings › Your data**.
@@ -353,7 +358,13 @@ Still stuck? [Open an issue](https://github.com/plentysoftware/plenty-warranty/i
 
 ## Credits
 
-Built on [Warracker (what it does, written again)](https://github.com/sassanix/Warracker) and [Fossify Commons](https://github.com/FossifyOrg/Commons). Thank you to everyone who made them.
+Built on [Warracker](https://github.com/sassanix/Warracker): the ideas, written again (none of its code). Find my product reads [schema.org Product](https://schema.org/Product) (CC BY-SA 3.0). Thank you to everyone who made them.
+
+| Also uses | Licence |
+|---|---|
+| [Plenty Core](https://github.com/plentysoftware/plenty-core) | GPL-3.0 |
+| [Slint](https://slint.dev/) | GPL-3.0 |
+| jiff, serde_json, scraper (html5ever), regex, zip, flate2, sha2, base64, image, pdf-writer | MIT or Apache-2.0 (each its own) |
 
 And the libraries in every Plenty app (Android Jetpack, Material Components, Glide, ZXing and more): [every one, with its licence](https://apps.plentysoftware.org/credits/).
 
