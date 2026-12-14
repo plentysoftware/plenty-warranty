@@ -577,10 +577,10 @@ Settings > Format > About Currency
 
 - Settings > Format > About Currency: opened a dialog
 
-![Settings > Format > Date format, Region default: 12/09/2026](shots/113-settings-format-date-format-region-default-12-09-2026.png)  
-Settings > Format > Date format, Region default: 12/09/2026
+![Settings > Format > Date format, Region default: 12/14/2026](shots/113-settings-format-date-format-region-default-12-14-2026.png)  
+Settings > Format > Date format, Region default: 12/14/2026
 
-- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
 
 ![Settings > Format > About Date format](shots/114-settings-format-about-date-format.png)  
 Settings > Format > About Date format
@@ -658,7 +658,7 @@ Settings > About > About Privacy
 
 - Settings > About > About Privacy: opened a dialog
 
-- Settings > About > What's new: opened another app (com.android.chrome)
+- Settings > About > What's new: opened a web page in the browser
 
 - Settings > About > Fossify: opened another app (com.android.chrome)
 
@@ -667,7 +667,7 @@ Settings > About > About Fossify
 
 - Settings > About > About Fossify: opened a dialog
 
-- Settings > About > Warracker, by sassanix: the ideas (none of its code): opened a web page in the browser
+- Settings > About > Warracker, by sassanix: the ideas (none of its code): opened another app (com.android.chrome)
 
 - Settings > About > schema.org Product (CC BY-SA 3.0), for Find my product: opened another app (com.android.chrome)
 

@@ -1,9 +1,9 @@
 # screens-sideways: success
 
-- commit: 008c36cbd525944376704f3d031acdc5e8cc2a39
+- commit: d3881f1f708e7774ed53073634e816c86944cf70
 - ref: main
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/48370659037
-- time: 2026-12-09T19:54:57Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/49176068078
+- time: 2026-12-14T01:09:28Z
 
 ## Errors
 ```
@@ -83,7 +83,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -101,10 +101,10 @@
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 - Settings > About > Privacy: opened another app (com.android.chrome)
 - Settings > About > About Privacy: opened a dialog
-- Settings > About > What's new: opened another app (com.android.chrome)
+- Settings > About > What's new: opened a web page in the browser
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
-- Settings > About > Warracker, by sassanix: the ideas (none of its code): opened a web page in the browser
+- Settings > About > Warracker, by sassanix: the ideas (none of its code): opened another app (com.android.chrome)
 - Settings > About > schema.org Product (CC BY-SA 3.0), for Find my product: opened another app (com.android.chrome)
 
 ## dark (true black)
