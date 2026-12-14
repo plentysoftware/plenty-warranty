@@ -1,9 +1,9 @@
 # household-release: success
 
-- commit: d3881f1f708e7774ed53073634e816c86944cf70
+- commit: 8326969373619065b08d944e6c8d13ced0b21856
 - ref: main
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/49176068084
-- time: 2026-12-14T00:42:11Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/49414374895
+- time: 2026-12-14T23:56:50Z
 
 ## Errors
 ```
@@ -113,7 +113,7 @@
 - Settings > Privacy and security > About Hide from screenshots: opened a dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
-- Settings > About > Version, 0.20.4 (7): changed something on the page
+- Settings > About > Version, 0.21.0 (8): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 - Settings > About > Privacy: opened another app (com.android.chrome)
@@ -121,13 +121,13 @@
 - Settings > About > What's new: opened another app (com.android.chrome)
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
-- Settings > About > Warracker, by sassanix: the ideas (none of its code): opened another app (com.android.chrome)
+- Settings > About > Warracker, by sassanix: the ideas (none of its code): opened a web page in the browser
 - Settings > About > schema.org Product (CC BY-SA 3.0), for Find my product: opened another app (com.android.chrome)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:894gQxovKJMSubQAkCCNmkD72RgAKSl3mYb-033g5z6Ut3PvOA", "dev_kQCu42AB.", "removed", null], ["s1:ctEGsF2pU1-PBlbwSnfMIwS3-N3z6sbCzKLuXkSeORHVdvbgJLA", "dev_NLdfJEV5.", "on", null], ["s1:6Jg8wBeeDI9sPwxX0JZQQo59ebwgrh5xNjlrksSZ2CpQkQYdsz602mQrmGSzk_p86IvNKY5-", "dev_M_pj58BC.", "on", null]], "records": {"warranties": {"dev_M_pj58BC.": 2, "dev_NLdfJEV5.": 1}}}
-- uninstalled and installed again: {"devices": [["s1:894gQxovKJMSubQAkCCNmkD72RgAKSl3mYb-033g5z6Ut3PvOA", "dev_kQCu42AB.", "removed", null], ["s1:ctEGsF2pU1-PBlbwSnfMIwS3-N3z6sbCzKLuXkSeORHVdvbgJLA", "dev_NLdfJEV5.", "on", null], ["s1:6Jg8wBeeDI9sPwxX0JZQQo59ebwgrh5xNjlrksSZ2CpQkQYdsz602mQrmGSzk_p86IvNKY5-", "dev_M_pj58BC.", "removed", "dev_clBZjOg-cGBH"], ["s1:6Jg8wBeeDI9sPwxX0JZQQo59ebwgrh5xNjlrksSZ2CpQkQYdsz602mQrmGSzk_p86IvNKY5-", "dev_clBZjOg-.", "on", null]], "records": {"warranties": {"dev_NLdfJEV5.": 1, "dev_clBZjOg-.": 2}}}
-- left and joined again: {"devices": [["s1:894gQxovKJMSubQAkCCNmkD72RgAKSl3mYb-033g5z6Ut3PvOA", "dev_kQCu42AB.", "removed", null], ["s1:ctEGsF2pU1-PBlbwSnfMIwS3-N3z6sbCzKLuXkSeORHVdvbgJLA", "dev_NLdfJEV5.", "on", null], ["s1:6Jg8wBeeDI9sPwxX0JZQQo59ebwgrh5xNjlrksSZ2CpQkQYdsz602mQrmGSzk_p86IvNKY5-", "dev_M_pj58BC.", "removed", "dev_clBZjOg-cGBH"], ["s1:6Jg8wBeeDI9sPwxX0JZQQo59ebwgrh5xNjlrksSZ2CpQkQYdsz602mQrmGSzk_p86IvNKY5-", "dev_clBZjOg-.", "on", null]], "records": {"warranties": {"dev_NLdfJEV5.": 1, "dev_clBZjOg-.": 2}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:rk-E38u2SobWFNbCu-hLkHkRi7CltXmTM46YzQUAjR9OPfEE3Q", "dev_n9-4OTMM.", "removed", null], ["s1:4MgKLL8Z-Inz8jrJ3I2tSM6x4mGzIEfE9PK22Y2clpduoHyThZo", "dev_Bi1FGGUc.", "on", null], ["s1:qbKyfprD2w18CtI6ImSwHR-6N-TZYxNfyvhq-Ve5ktBa_3YVNR6hEwSiOpl8YneDGUbXhc9o", "dev_IaWYcYnP.", "on", null]], "records": {"warranties": {"dev_Bi1FGGUc.": 1, "dev_IaWYcYnP.": 2}}}
+- uninstalled and installed again: {"devices": [["s1:rk-E38u2SobWFNbCu-hLkHkRi7CltXmTM46YzQUAjR9OPfEE3Q", "dev_n9-4OTMM.", "removed", null], ["s1:4MgKLL8Z-Inz8jrJ3I2tSM6x4mGzIEfE9PK22Y2clpduoHyThZo", "dev_Bi1FGGUc.", "on", null], ["s1:qbKyfprD2w18CtI6ImSwHR-6N-TZYxNfyvhq-Ve5ktBa_3YVNR6hEwSiOpl8YneDGUbXhc9o", "dev_IaWYcYnP.", "removed", "dev_COF-oR9eIIC9"], ["s1:qbKyfprD2w18CtI6ImSwHR-6N-TZYxNfyvhq-Ve5ktBa_3YVNR6hEwSiOpl8YneDGUbXhc9o", "dev_COF-oR9e.", "on", null]], "records": {"warranties": {"dev_Bi1FGGUc.": 1, "dev_COF-oR9e.": 2}}}
+- left and joined again: {"devices": [["s1:rk-E38u2SobWFNbCu-hLkHkRi7CltXmTM46YzQUAjR9OPfEE3Q", "dev_n9-4OTMM.", "removed", null], ["s1:4MgKLL8Z-Inz8jrJ3I2tSM6x4mGzIEfE9PK22Y2clpduoHyThZo", "dev_Bi1FGGUc.", "on", null], ["s1:qbKyfprD2w18CtI6ImSwHR-6N-TZYxNfyvhq-Ve5ktBa_3YVNR6hEwSiOpl8YneDGUbXhc9o", "dev_IaWYcYnP.", "removed", "dev_COF-oR9eIIC9"], ["s1:qbKyfprD2w18CtI6ImSwHR-6N-TZYxNfyvhq-Ve5ktBa_3YVNR6hEwSiOpl8YneDGUbXhc9o", "dev_COF-oR9e.", "on", null]], "records": {"warranties": {"dev_Bi1FGGUc.": 1, "dev_COF-oR9e.": 2}}}
 0 problems
 ```
