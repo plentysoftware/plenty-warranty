@@ -1,0 +1,20 @@
+[package]
+name = "warranty"
+description = "Plenty Warranty's engine: warranties, claims, files and receipts, their rules, reminders, Find my product, Plenty Connect's records, Warracker, import and export, the takeover of 0.20.4, and the words"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+jiff = { version = "0.2", default-features = false, features = ["std"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+scraper = { version = "0.29", default-features = false }
+regex = { version = "1", default-features = false, features = ["std", "unicode-perl", "unicode-case"] }
+zip = { version = "9", default-features = false, features = ["deflate-flate2"] }
+# the pure-Rust deflate for zip (as Plenty Core's plenty-crypto)
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+sha2 = "0.10"
+base64 = "0.22"
+
+[lints]
+workspace = true
