@@ -1,9 +1,9 @@
 # screens: success
 
-- commit: 008c36cbd525944376704f3d031acdc5e8cc2a39
+- commit: d3881f1f708e7774ed53073634e816c86944cf70
 - ref: main
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/48370659037
-- time: 2026-12-09T20:25:33Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/49176068078
+- time: 2026-12-14T01:09:03Z
 
 ## Errors
 ```
@@ -79,7 +79,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -109,7 +109,7 @@
 - dark (true black): main screen: opened Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days
 - dark (true black): main screen: opened Kettle. Breville BKE830. Covered. Ends in 11 months
 - dark (true black): tab Warranties, tab 1 of 4: opened Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days
-- dark (true black): tab Claims, tab 2 of 4: opened Cordless drill kit. 11/19/2026 · RY-55821 · Chuck slips under load.
+- dark (true black): tab Claims, tab 2 of 4: opened Cordless drill kit. 11/24/2026 · RY-55821 · Chuck slips under load.
 - Settings > Plenty Connect: opened a new screen
 - Settings > Other ways to sync: opened a new screen
 - Settings > Your data: opened a new screen
