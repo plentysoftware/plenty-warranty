@@ -639,10 +639,10 @@ Settings > About
 
 - Settings > About: opened a new screen
 
-- Settings > About > Version, 0.20.4 (7): changed something on the page
+- Settings > About > Version, 0.21.0 (8): changed something on the page
 
-![Settings > About > Version, 0.20.4 (7) (changed)](shots/125-settings-about-version-0-20-4-7-changed.png)  
-Settings > About > Version, 0.20.4 (7) (changed)
+![Settings > About > Version, 0.21.0 (8) (changed)](shots/125-settings-about-version-0-21-0-8-changed.png)  
+Settings > About > Version, 0.21.0 (8) (changed)
 
 ![Settings > About > About Version](shots/126-settings-about-about-version.png)  
 Settings > About > About Version
@@ -658,7 +658,7 @@ Settings > About > About Privacy
 
 - Settings > About > About Privacy: opened a dialog
 
-- Settings > About > What's new: opened a web page in the browser
+- Settings > About > What's new: opened another app (com.android.chrome)
 
 - Settings > About > Fossify: opened another app (com.android.chrome)
 
