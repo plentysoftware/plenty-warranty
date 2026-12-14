@@ -28,21 +28,35 @@
 
 use flate2 as _;
 
+pub mod backup;
+pub mod calendar;
+pub mod categories;
+pub mod csv;
 pub mod dates;
+pub mod find;
 pub mod json;
 pub mod money;
 pub mod record;
 pub mod remind;
 pub mod say;
 pub mod settings;
+pub mod share;
+pub mod sheet;
 pub mod stats;
 pub mod views;
+pub mod warracker;
 pub mod words;
 
 /// The engine's sources, so a test can check every word they ask for is there.
 #[cfg(test)]
 pub(crate) const SOURCES: &[&str] = &[
+    include_str!("backup.rs"),
+    include_str!("calendar.rs"),
+    include_str!("find.rs"),
     include_str!("record.rs"),
+    include_str!("share.rs"),
+    include_str!("sheet.rs"),
+    include_str!("warracker.rs"),
     include_str!("remind.rs"),
     include_str!("say.rs"),
     include_str!("settings.rs"),
