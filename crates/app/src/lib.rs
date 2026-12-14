@@ -1575,7 +1575,7 @@ fn wire_dialogs(win: &WarrantyWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPh
         win.set_dialog(0);
     });
     on!(win, st, phone, on_pw_done, |text| {
-        let mut s = st.borrow_mut();
+        let s = st.borrow_mut();
         let what = s.pass_for.clone();
         if what == "folder_pw" {
             if text.trim().is_empty() {
