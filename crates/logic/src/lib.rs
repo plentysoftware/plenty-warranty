@@ -9,6 +9,14 @@
 //! - [`act`]: the changes people make: save, archive, delete to the bin with Undo (warranties, claims and files),
 //!   receipts on their own put on a warranty (a move, not a delete), Make a copy.
 //! - [`remind`]: the daily check, each reminder said once, and the notification buttons' jobs (Archive).
+//! - [`connect`]: one round with Plenty Connect (files up, warranties, receipts, deletes and reminder settings up,
+//!   everyone else's changes down, the files the records here don't have yet), the household's starting point,
+//!   leaving.
+//! - [`data`]: Your data (bring in a backup or a spreadsheet, save out a spreadsheet, a backup or the list on
+//!   paper), Backups, the settings file, What's stored.
+//! - [`devices`]: Sync with another device and through a folder (Plenty Core's runner, Warranty's records and files).
+//! - [`pages`]: Warranty's own Settings pages and what the shared ones need.
+//! - [`widgets`]: the Ending soon widget and the icon's three shortcuts.
 
 #![cfg_attr(
     test,
@@ -21,10 +29,15 @@
 )]
 
 pub mod act;
+pub mod connect;
+pub mod data;
+pub mod devices;
 pub mod keep;
+pub mod pages;
 pub mod phone;
 pub mod remind;
 pub mod takeover;
+pub mod widgets;
 
 #[cfg(test)]
 pub mod fake;
@@ -41,3 +54,25 @@ pub const APP_ID: &str = "org.plentysoftware.warranty";
 pub const VERSION: &str = "0.21.0";
 /// The most one file may be (50 MB).
 pub const MAX_FILE: u64 = 50 * 1024 * 1024;
+
+/// A word: Warranty's own (the engine's words), else Plenty Core's.
+pub fn w(key: &str) -> String {
+    if key == "app_name" {
+        return warranty::words::w("app_launcher_name");
+    }
+    if warranty::words::has(key) {
+        warranty::words::w(key)
+    } else {
+        plenty_ui::words::word(key).to_string()
+    }
+}
+
+/// A word with its blanks filled (`%s`, `%1$s`, `%d`).
+pub fn fill(key: &str, args: &[&str]) -> String {
+    warranty::words::fill_text(&w(key), args)
+}
+
+/// A counted word (`key#one` or `key#other`).
+pub fn count(key: &str, n: i64) -> String {
+    warranty::words::count(key, n)
+}

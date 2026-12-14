@@ -118,6 +118,16 @@ pub fn run(k: &mut Kept, phone: &dyn Phone) -> Result<Report, Problem> {
             }
         }
     }
+    // the shared settings (look, region, screenshots, the bin) and App lock, as Plenty Core reads them for every app;
+    // someone who had App lock on stays locked
+    let main = prefs(&dir, plenty_store::takeover::MAIN_PREFS);
+    if !main.is_empty() {
+        k.state.shared = plenty_ui::shared::Shared::from_prefs(&main);
+        k.state.lock = plenty_ui::lock::Lock::from_prefs(&main);
+    }
+    // someone updating from 0.20.4 has seen first open already
+    k.state.own.welcomed =
+        k.state.own.welcomed || report.warranties > 0 || !p.is_empty() || !main.is_empty();
     k.state.took_over = true;
     k.save_state()?;
     phone.log(&format!(
