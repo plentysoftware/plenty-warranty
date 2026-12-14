@@ -317,7 +317,7 @@ fn files_down(k: &mut Kept, phone: &dyn Phone, server: &dyn Server) {
     for h in wanted {
         if let Ok(bytes) = server.download(&format!("/api/v1/files/{h}")) {
             if bytes.len() as u64 <= crate::MAX_FILE {
-                let _ = k.store.keep_file(&mut &bytes[..], crate::MAX_FILE);
+                let _ = k.store.keep_file(&mut bytes.as_slice(), crate::MAX_FILE);
             }
         }
     }

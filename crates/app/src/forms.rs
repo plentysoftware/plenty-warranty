@@ -647,7 +647,7 @@ pub(crate) fn found(win: &WarrantyWindow, st: &mut Ui, phone: &dyn AppPhone) {
         let name = find::picture_name(&it.found, mime);
         st.t()
             .keep_file(
-                &mut &bytes[..],
+                &mut bytes.as_slice(),
                 &c.new_id(),
                 &name,
                 warranty::record::PHOTO,
@@ -807,9 +807,11 @@ fn claim_save(win: &WarrantyWindow, st: &mut Ui, phone: &dyn AppPhone) {
 /// day), all day, with a reminder that morning.
 fn claim_calendar(win: &WarrantyWindow, st: &mut Ui, phone: &dyn AppPhone) {
     collect_claim(win, st);
-    let Some(c) = st.claim.as_mut() else { return };
+    let Some(wid) = st.claim.as_ref().map(|c| c.wid.clone()) else {
+        return;
+    };
     let cx = ctx(phone);
-    let Some(x) = st.t().warranty(&c.wid, &cx) else {
+    let Some(x) = st.t().warranty(&wid, &cx) else {
         return;
     };
     let nudge = {

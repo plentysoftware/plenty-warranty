@@ -293,10 +293,13 @@ pub(crate) fn take_files(
         } else {
             f.name.clone()
         };
-        match st
-            .t()
-            .keep_file(&mut &f.bytes[..], &c.new_id(), &name, &adding.kind, &mime)
-        {
+        match st.t().keep_file(
+            &mut f.bytes.as_slice(),
+            &c.new_id(),
+            &name,
+            &adding.kind,
+            &mime,
+        ) {
             Ok(a) => kept.push(a),
             Err(p) => say(win, Some(p.0)),
         }

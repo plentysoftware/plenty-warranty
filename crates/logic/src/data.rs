@@ -244,7 +244,7 @@ pub fn bring_in_warracker(
                 continue;
             }
             if let Some(bytes) = fetch(&a.file) {
-                if let Ok((h, _)) = k.store.keep_file(&mut &bytes[..], crate::MAX_FILE) {
+                if let Ok((h, _)) = k.store.keep_file(&mut bytes.as_slice(), crate::MAX_FILE) {
                     hashes.insert(a.file.clone(), h.as_str().to_string());
                 }
             }

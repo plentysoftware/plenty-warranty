@@ -113,7 +113,9 @@ fn clear_empty(win: &WarrantyWindow) {
 pub(crate) fn show_main(win: &WarrantyWindow, st: &mut Ui, phone: &dyn AppPhone) {
     let tab = win.get_tab().clamp(0, 3) as usize;
     win.set_screen(0);
-    win.set_across(plenty_ui::receipts::across(win.get_width().max(1.0)) as i32);
+    win.set_across(plenty_ui::receipts::across(
+        (win.window().size().width as f32 / win.window().scale_factor()).max(1.0),
+    ) as i32);
     clear_empty(win);
     let c = ctx(phone);
     let today = c.today;
