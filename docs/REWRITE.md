@@ -34,9 +34,11 @@ only: no screens, no phone calls, no Plenty Core.
 - [ ] Receipts and files: photo, PDF, manuals, documents; shared in from any app (one or several); "What is this file?"; use as its picture; up to 50 MB
   - Engine: [x] kinds, names, endings (`record`) · [x] 50 MB limit (`backup::MAX_FILE`)
 - [ ] Reminders: 30 and 7 days and on the day by default, any set, per warranty; household defaults from admins; whose warranties
+  - Logic: [x] the daily check after the hour, said once across starts, Archive from the button (`remind`)
   - Engine: [x] marks reached, said once with 0.20.4's keys, late days, claim nudges, chase-up days (`remind::due`) · [x] whose (`remind::whose`) · [x] household and own settings, between devices (`settings`)
 - [ ] Claims: when, number, status (Warracker's six), what's wrong, what happened, finished on, documents; nudge when open a while
   - Engine: [x] `record::Claim` with `followUp` · [x] nudges (`remind`)
+  - Logic: [x] delete a claim to the bin, bring it back (`act::delete_claim`, `bring_back`)
 - [ ] Stats: four tiles, still covered worth, next 12 months, by category, shop, whose, claims
   - Engine: [x] `stats::page`
 - [ ] Household sharing: private, household, chosen people (can edit, view only); This phone only; receipts come too
@@ -56,6 +58,8 @@ only: no screens, no phone calls, no Plenty Core.
   - Engine: [x] receipts on their own · [x] tile lines · [x] notification buttons · [x] widget rows · [x] shortcuts · [x] chase-up day and its calendar event · [x] `scan_as`, `scan_edges` · [x] bin kinds · [x] selection actions (`views::selection_actions`)
 
 ## The takeover (handover §9.1)
+
+- Logic: [x] run once from 0.20.4's folder: warranties, files moved into the store by hash, deletes, settings, server state, told keys, uploads, bin entries; old files untouched; a damaged file left alone (`crates/logic/src/takeover.rs`)
 
 - Engine: [x] `warranties.json` read with every field, a damaged one never written over (`takeover::warranties`, vector `tests/vectors/warranties-0.20.4.json`) · [x] files to move by hash (`files_to_move`, `set_hashes`) · [x] remote deletes · [x] settings with 0.20.0's moves · [x] server state · [x] uploads · [x] told keys · [x] bin entries brought back
 

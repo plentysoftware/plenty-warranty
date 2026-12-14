@@ -7,7 +7,7 @@ Released: **0.20.4 (beta)**, Kotlin, on `main`. In the works: **0.21.0 (beta), r
 ## The Rust rewrite (branch `rust`)
 
 - **15 Dec:** the outline (`docs/20261215 Plenty Warranty Rust outline 1.0.0.md`, also in the inbox) was written, and work went straight ahead on the family's earlier answers (Declan asleep, "keep flowing when the answers exist").
-- **Part 1 (15 Dec):** the engine (`crates/warranty`), Plenty Core's pieces (branch `warranty-core`), the app logic (`crates/logic`).
+- **Part 1 (15 Dec, done):** the engine (`crates/warranty`, 111 tests), Plenty Core's pieces (branch `warranty-core`), the app logic (`crates/logic`: what's kept, the takeover, the changes with the bin, the daily check; 7 tests through a fake phone).
 - **Part 2:** the app crate (`crates/app`), `android/`, the workflows, GitHub's APK. **Part 3:** Pixel 9a checks, then the release.
 - `docs/REWRITE.md` is the inventory (handover §10) with ticks.
 
@@ -22,6 +22,12 @@ Released: **0.20.4 (beta)**, Kotlin, on `main`. In the works: **0.21.0 (beta), r
 - 15 Dec: a reminder's notification says the end day as "24 December" (handover §6.5), not with the year.
 - 15 Dec: records are written with plain `/` (0.20.4's Android JSON wrote `\/`); every reader takes both. Reason: same data, no reader cares.
 - 15 Dec: status colours lightened for true black (green #4CAF7A, amber #E0A030, red #F07060, blue #6FA8E8, grey #A0A0A0), each with its words. Reason: handover §5.1, Standard §5.2.
+
+- 15 Dec: Plenty Core is pinned (submodule) at `warranty-core` ba9bec8, not a release, so the app logic can use the new pieces (files kept by hash, the scanner). It moves to the Plenty Core release that carries them before 0.21.0 goes out.
+- 15 Dec: what's kept lives in Plenty Core's store (handover §9.1): collection `warranties`, each record's data in 0.20.4's shape with where it lives; claims and files in the bin in a collection of their own kept on this phone only (`warranty_bin`); settings, server state, reminders said, deletes and uploads in `warranty-app.json` beside the store. Records reach Plenty Connect through the engine's `sync` shapes, never the store's own sync source. Reason: 0.20.4's shapes on the server unchanged (protocol v1).
+- 15 Dec: the takeover clears each file's old folder name once its file is in the store (the store knows it by hash); a file named but not on the phone keeps its hash and is fetched by the next sync. The old files stay untouched.
+- 15 Dec (people may notice): a claim or file brought back from the bin brings its warranty back too when that's in the bin; a file whose warranty is gone for good comes back as a receipt on its own (handover §4 #9).
+- 15 Dec: the backup file is named `plenty-warranty-YYYY-MM-DD.zip` (handover §9.4; 0.20.4 added the time).
 
 ## Held (waiting for Declan's go)
 

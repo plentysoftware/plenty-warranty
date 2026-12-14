@@ -6,7 +6,7 @@ edition.workspace = true
 license.workspace = true
 
 [dependencies]
-jiff = { version = "0.2", default-features = false, features = ["std"] }
+jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 scraper = { version = "0.29", default-features = false }
 regex = { version = "1", default-features = false, features = ["std", "unicode-perl", "unicode-case"] }
