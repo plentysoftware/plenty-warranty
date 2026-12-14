@@ -1,9 +1,9 @@
 # household: success
 
-- commit: d3881f1f708e7774ed53073634e816c86944cf70
+- commit: 8326969373619065b08d944e6c8d13ced0b21856
 - ref: main
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/49176068084
-- time: 2026-12-14T00:17:25Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/49414374895
+- time: 2026-12-14T23:55:00Z
 
 ## Errors
 ```
@@ -113,7 +113,7 @@
 - Settings > Privacy and security > About Hide from screenshots: opened a dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
-- Settings > About > Version, 0.20.4 (7): changed something on the page
+- Settings > About > Version, 0.21.0 (8): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 - Settings > About > Privacy: opened another app (com.android.chrome)
@@ -126,8 +126,8 @@
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:Zd0fiD3lZ1qtyDSm-WqHMegnu8qTy2FgYJoct64lNbgj6MTwYw", "dev_4VPrEmPS.", "removed", null], ["s1:qngYUm5C3mVjg-IRyWY-SXlxaLUqGL_eKZn6UFn9_EkkEwlD-ug", "dev_6bC5sMMP.", "on", null], ["s1:L5GW3nrzj_dzKCKS1ExRuwSn-MQGraZX5jJXWImLKHU9Fr1owDprrA0iAmRSdDClHD_hw-4E", "dev_zObQrXzA.", "on", null]], "records": {"warranties": {"dev_6bC5sMMP.": 1, "dev_zObQrXzA.": 2}}}
-- uninstalled and installed again: {"devices": [["s1:Zd0fiD3lZ1qtyDSm-WqHMegnu8qTy2FgYJoct64lNbgj6MTwYw", "dev_4VPrEmPS.", "removed", null], ["s1:qngYUm5C3mVjg-IRyWY-SXlxaLUqGL_eKZn6UFn9_EkkEwlD-ug", "dev_6bC5sMMP.", "on", null], ["s1:L5GW3nrzj_dzKCKS1ExRuwSn-MQGraZX5jJXWImLKHU9Fr1owDprrA0iAmRSdDClHD_hw-4E", "dev_zObQrXzA.", "removed", "dev_HkQfO1DEbq58"], ["s1:L5GW3nrzj_dzKCKS1ExRuwSn-MQGraZX5jJXWImLKHU9Fr1owDprrA0iAmRSdDClHD_hw-4E", "dev_HkQfO1DE.", "on", null]], "records": {"warranties": {"dev_6bC5sMMP.": 1, "dev_HkQfO1DE.": 2}}}
-- left and joined again: {"devices": [["s1:Zd0fiD3lZ1qtyDSm-WqHMegnu8qTy2FgYJoct64lNbgj6MTwYw", "dev_4VPrEmPS.", "removed", null], ["s1:qngYUm5C3mVjg-IRyWY-SXlxaLUqGL_eKZn6UFn9_EkkEwlD-ug", "dev_6bC5sMMP.", "on", null], ["s1:L5GW3nrzj_dzKCKS1ExRuwSn-MQGraZX5jJXWImLKHU9Fr1owDprrA0iAmRSdDClHD_hw-4E", "dev_zObQrXzA.", "removed", "dev_HkQfO1DEbq58"], ["s1:L5GW3nrzj_dzKCKS1ExRuwSn-MQGraZX5jJXWImLKHU9Fr1owDprrA0iAmRSdDClHD_hw-4E", "dev_HkQfO1DE.", "on", null]], "records": {"warranties": {"dev_6bC5sMMP.": 1, "dev_HkQfO1DE.": 2}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:ZkAr21NCgrOFDxacNnpRE0CIksoEA4FqmFTc1LBFtscemjbeSw", "dev_BO4i5J2k.", "removed", null], ["s1:He5-eucV6fyzhBJY7rPldaUxminGru5w9qy6uji5rc6OdwyMLLE", "dev_PtoQgE87.", "on", null], ["s1:Tmr193sSXKSKRSVqyuJcLgZmI5qta0dMUPbc3Apvte9Nyr7p_hZj-BWRI6xeL92mprIO2rnp", "dev_ncsmzHVt.", "on", null]], "records": {"warranties": {"dev_PtoQgE87.": 1, "dev_ncsmzHVt.": 2}}}
+- uninstalled and installed again: {"devices": [["s1:ZkAr21NCgrOFDxacNnpRE0CIksoEA4FqmFTc1LBFtscemjbeSw", "dev_BO4i5J2k.", "removed", null], ["s1:He5-eucV6fyzhBJY7rPldaUxminGru5w9qy6uji5rc6OdwyMLLE", "dev_PtoQgE87.", "on", null], ["s1:Tmr193sSXKSKRSVqyuJcLgZmI5qta0dMUPbc3Apvte9Nyr7p_hZj-BWRI6xeL92mprIO2rnp", "dev_ncsmzHVt.", "removed", "dev_fqRsMUN3O8xK"], ["s1:Tmr193sSXKSKRSVqyuJcLgZmI5qta0dMUPbc3Apvte9Nyr7p_hZj-BWRI6xeL92mprIO2rnp", "dev_fqRsMUN3.", "on", null]], "records": {"warranties": {"dev_PtoQgE87.": 1, "dev_fqRsMUN3.": 2}}}
+- left and joined again: {"devices": [["s1:ZkAr21NCgrOFDxacNnpRE0CIksoEA4FqmFTc1LBFtscemjbeSw", "dev_BO4i5J2k.", "removed", null], ["s1:He5-eucV6fyzhBJY7rPldaUxminGru5w9qy6uji5rc6OdwyMLLE", "dev_PtoQgE87.", "on", null], ["s1:Tmr193sSXKSKRSVqyuJcLgZmI5qta0dMUPbc3Apvte9Nyr7p_hZj-BWRI6xeL92mprIO2rnp", "dev_ncsmzHVt.", "removed", "dev_fqRsMUN3O8xK"], ["s1:Tmr193sSXKSKRSVqyuJcLgZmI5qta0dMUPbc3Apvte9Nyr7p_hZj-BWRI6xeL92mprIO2rnp", "dev_fqRsMUN3.", "on", null]], "records": {"warranties": {"dev_PtoQgE87.": 1, "dev_fqRsMUN3.": 2}}}
 0 problems
 ```
