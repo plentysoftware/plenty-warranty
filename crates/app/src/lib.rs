@@ -165,6 +165,16 @@ pub trait AppPhone: Phone {
     fn scan_code(&self, _prompt: &str, then: GotText) {
         then(None);
     }
+    /// A kept PDF's first page drawn `width` pixels wide, away from the screen (a receipt tile's thumbnail), from its
+    /// file in the app's own folder; None when it can't be read.
+    fn pdf_first_page(
+        &self,
+        _path: PathBuf,
+        _width: u32,
+        then: Box<dyn FnOnce(Option<PagePicture>) + Send>,
+    ) {
+        then(None);
+    }
     /// A PDF's pages drawn `width` pixels wide, away from the screen (Android's own PDF reader), from its bytes.
     fn pdf_pages(
         &self,
@@ -202,6 +212,11 @@ pub trait AppPhone: Phone {
     }
     /// Words shared to the app (a shop's page from the browser), read once.
     fn handed_text(&self) -> Option<String> {
+        None
+    }
+    /// Android handed the open app a new intent (something shared to it, a shortcut) since this was last asked:
+    /// where it asks to open (or None for a plain open). None when nothing new came.
+    fn new_opening(&self) -> Option<Option<String>> {
         None
     }
     /// Whether an address is on this phone's own network (Find my product's typed home address).
@@ -447,10 +462,18 @@ pub(crate) fn now_ms() -> i64 {
         .unwrap_or(0)
 }
 
+/// The phone's time zone name, noted at start (`run`): jiff's own "system" zone is UTC on Android, which made the
+/// date pickers start on yesterday before 10 am in Brisbane (the Pixel check, 15 Dec 2026).
+static ZONE: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+
 fn today() -> (i32, u32, u32) {
+    let tz = ZONE
+        .get()
+        .and_then(|z| jiff::tz::TimeZone::get(z).ok())
+        .unwrap_or_else(jiff::tz::TimeZone::system);
     jiff::Timestamp::from_millisecond(now_ms())
         .map(|t| {
-            let d = t.to_zoned(jiff::tz::TimeZone::system()).date();
+            let d = t.to_zoned(tz).date();
             (i32::from(d.year()), d.month() as u32, d.day() as u32)
         })
         .unwrap_or((2026, 1, 1))
@@ -1134,6 +1157,31 @@ pub(crate) use on;
 
 thread_local! {
     static LIFE: Life = const { RefCell::new(None) };
+    static AFTER_CAMERA: AfterCamera = const { RefCell::new(None) };
+}
+
+type AfterCamera = RefCell<Option<Box<dyn FnOnce(&dyn AppPhone)>>>;
+
+/// Runs `go` with the camera: now when it's allowed; otherwise Android asks first, and `go` runs when the person
+/// comes back having allowed it (asking and opening the camera app together lost the camera app under Android's
+/// question: the Pixel check, 15 Dec 2026).
+pub(crate) fn with_camera(phone: &dyn AppPhone, go: Box<dyn FnOnce(&dyn AppPhone)>) {
+    if phone.camera_allowed() {
+        go(phone);
+        return;
+    }
+    AFTER_CAMERA.with(|a| *a.borrow_mut() = Some(go));
+    phone.ask("camera");
+}
+
+/// Back in front: the camera step that waited for Android's answer, when the camera was allowed.
+fn camera_answered(phone: &dyn AppPhone) {
+    let Some(go) = AFTER_CAMERA.with(|a| a.borrow_mut().take()) else {
+        return;
+    };
+    if phone.camera_allowed() {
+        go(phone);
+    }
 }
 
 /// Android's Stop (false) and Start (true), from the app's start-up (android.rs).
@@ -1198,6 +1246,7 @@ pub fn run(
     opened_at: Option<String>,
 ) {
     phone.log("start 1 kept");
+    let _ = ZONE.set(phone.zone());
     let k = kept::kept(files_dir.as_deref(), phone.as_ref());
     {
         let mut t = kept::lock(&k);
@@ -1297,28 +1346,55 @@ pub fn run(
     wire(win, &st, &phone);
     othersync::set_screen(win, &st, &phone);
     othersync::schedule(phone.as_ref(), st.borrow().t().state.own.sync_minutes);
-    if let Some(link) = opened_at
-        .as_deref()
-        .and_then(|p| p.strip_prefix(JOIN_PLACE))
-    {
-        start_join(win, &mut st.borrow_mut(), phone.as_ref(), link);
-    } else if !first {
-        if let Some(place) = opened_at.as_deref() {
-            open_at(win, &mut st.borrow_mut(), phone.as_ref(), place);
-        }
-        // a shop's page or receipts shared to Warranty
-        if let Some(text) = phone.handed_text() {
-            forms::shared_link(win, &mut st.borrow_mut(), phone.as_ref(), &text);
-        }
-        let handed = phone.handed();
-        if !handed.is_empty() {
-            files::handed_in(win, &mut st.borrow_mut(), phone.as_ref(), handed);
-        }
-    }
+    handle_opened(
+        win,
+        &mut st.borrow_mut(),
+        phone.as_ref(),
+        opened_at.as_deref(),
+        first,
+    );
     let lock = st.borrow().t().state.lock.clone();
     if lock.locks(now_ms()) {
         open_lock(win, plenty_ui::lock::Purpose::Open, &lock);
     }
+}
+
+/// What the app was opened with: a join link, a place (`open_at`), a shop's page or receipts shared to it.
+fn handle_opened(
+    win: &WarrantyWindow,
+    st: &mut Ui,
+    phone: &dyn AppPhone,
+    opened_at: Option<&str>,
+    first: bool,
+) {
+    if let Some(link) = opened_at.and_then(|p| p.strip_prefix(JOIN_PLACE)) {
+        start_join(win, st, phone, link);
+    } else if !first {
+        if let Some(place) = opened_at {
+            open_at(win, st, phone, place);
+        }
+        // a shop's page or receipts shared to Warranty
+        if let Some(text) = phone.handed_text() {
+            forms::shared_link(win, st, phone, &text);
+        }
+        let handed = phone.handed();
+        if !handed.is_empty() {
+            files::handed_in(win, st, phone, handed);
+        }
+    }
+}
+
+/// Back in front with something new from Android (a page or receipts shared to Warranty while it was already open,
+/// which 0.21.0's first build lost: the Pixel check, 15 Dec 2026): handled as at start.
+fn opened_again(win: &WarrantyWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) {
+    let Some(opened) = phone.new_opening() else {
+        return;
+    };
+    let Ok(mut s) = st.try_borrow_mut() else {
+        return;
+    };
+    let first = !s.t().state.own.welcomed;
+    handle_opened(win, &mut s, phone.as_ref(), opened.as_deref(), first);
 }
 
 /// First open's promise (handover §5.8).
@@ -1806,25 +1882,30 @@ fn settings_action(win: &WarrantyWindow, st: &mut Ui, phone: &dyn AppPhone, id: 
         "scan" | "move_scan" | "connect_scan" => {
             let w3 = win.as_weak();
             let scan_move = id == "move_scan";
-            if !phone.camera_allowed() {
-                phone.ask("camera");
-            }
-            phone.scan_code(
-                &w(if scan_move {
-                    "plenty_scan_receive_prompt"
-                } else {
-                    "plenty_scan_join_prompt"
-                }),
-                Box::new(move |code| {
-                    let Some(code) = code else { return };
-                    let _ = slint::invoke_from_event_loop(move || {
-                        if let Some(win) = w3.upgrade() {
-                            win.invoke_file_in(
-                                format!("{}{code}", if scan_move { "move:" } else { "join:" })
-                                    .into(),
-                            );
-                        }
-                    });
+            with_camera(
+                phone,
+                Box::new(move |phone: &dyn AppPhone| {
+                    phone.scan_code(
+                        &w(if scan_move {
+                            "plenty_scan_receive_prompt"
+                        } else {
+                            "plenty_scan_join_prompt"
+                        }),
+                        Box::new(move |code| {
+                            let Some(code) = code else { return };
+                            let _ = slint::invoke_from_event_loop(move || {
+                                if let Some(win) = w3.upgrade() {
+                                    win.invoke_file_in(
+                                        format!(
+                                            "{}{code}",
+                                            if scan_move { "move:" } else { "join:" }
+                                        )
+                                        .into(),
+                                    );
+                                }
+                            });
+                        }),
+                    );
                 }),
             );
         }
@@ -2381,6 +2462,9 @@ fn wire_start(win: &WarrantyWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhon
                     if win.get_dialog() == 0 && win.get_menu() == 0 {
                         refresh(&win, &mut s, phone2.as_ref());
                     }
+                    drop(s);
+                    camera_answered(phone2.as_ref());
+                    opened_again(&win, &st_life, &phone2);
                 } else if !win.get_lock_shown() {
                     let mut t = s.t();
                     t.state.lock.left(now);

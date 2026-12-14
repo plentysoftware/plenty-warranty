@@ -36,6 +36,8 @@ pub(crate) struct ClaimSt {
     pub(crate) was: Claim,
     pub(crate) new: bool,
     pub(crate) view_only: bool,
+    /// Opened from the Claims tab (not a warranty): Back and Save go back there.
+    pub(crate) from_list: bool,
 }
 
 /// The receipt's details in hand.
@@ -758,13 +760,19 @@ pub(crate) fn open_claim(
         claim,
         new,
         view_only: x.place.view_only,
+        // the main screen (the Claims tab, or its + picker) is screen 0
+        from_list: win.get_screen() == 0,
     });
     show_claim(win, st, phone);
 }
 
 fn claim_leave(win: &WarrantyWindow, st: &mut Ui, phone: &dyn AppPhone) {
-    st.claim = None;
-    crate::screens::show_warranty(win, st, phone);
+    let from_list = st.claim.take().is_some_and(|c| c.from_list);
+    if from_list {
+        crate::screens::show_main(win, st, phone);
+    } else {
+        crate::screens::show_warranty(win, st, phone);
+    }
 }
 
 fn claim_back(win: &WarrantyWindow, st: &mut Ui, phone: &dyn AppPhone) {

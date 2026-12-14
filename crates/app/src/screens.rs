@@ -46,11 +46,60 @@ fn icon(name: &str) -> Image {
         .unwrap_or_default()
 }
 
+thread_local! {
+    /// PDFs whose first page is being drawn (or couldn't be), so each is asked for once.
+    static PDF_ASKED: std::cell::RefCell<std::collections::HashSet<String>> =
+        std::cell::RefCell::new(std::collections::HashSet::new());
+}
+
+/// A PDF's thumbnail (handover §6.4, "the PDF's first page"): kept by its hash once drawn. The first time it's drawn
+/// away from the screen by Android's own PDF reader and kept, then the screen shows it.
+fn pdf_thumb(st: &Ui, phone: &dyn AppPhone, hash: &str) -> Option<Image> {
+    let h = plenty_model::source::FileHash::parse(hash)?;
+    let side = plenty_ui::receipts::THUMB_SIDE;
+    let (kept, path) = {
+        let t = st.t();
+        (t.store.thumb(&h, side), t.store.kept_path(&h))
+    };
+    if let Some(b) = kept {
+        return crate::picture_image(&b, side).map(|(i, _, _)| i);
+    }
+    // not on this phone yet (still coming from the server), or already asked
+    if !path.exists() || !PDF_ASKED.with(|a| a.borrow_mut().insert(hash.to_string())) {
+        return None;
+    }
+    let k = st.k.clone();
+    phone.pdf_first_page(
+        path,
+        side * 2,
+        Box::new(move |got| {
+            let Some((wd, ht, px)) = got else { return };
+            let Some(page) = plenty_ui::picture::Picture::from_argb(wd, ht, px) else {
+                return;
+            };
+            let Ok(b) = plenty_ui::receipts::thumbnail(&page, side).to_jpeg(80) else {
+                return;
+            };
+            if crate::kept::lock(&k).store.keep_thumb(&h, side, &b).is_ok() {
+                crate::kept::refresh_ui();
+            }
+        }),
+    );
+    None
+}
+
 /// A receipt tile for the shared grid.
-pub(crate) fn tile_data(st: &Ui, t: &views::Tile<'_>, selected: bool) -> ReceiptTileData {
+pub(crate) fn tile_data(
+    st: &Ui,
+    phone: &dyn AppPhone,
+    t: &views::Tile<'_>,
+    selected: bool,
+) -> ReceiptTileData {
     let tile = plenty_ui::receipts::Tile::new(&t.title, &t.line, &t.badge, &t.spoken, &t.file.mime);
     let th = if t.file.is_image() {
         thumb(st, &t.file.hash)
+    } else if t.file.is_pdf() {
+        pdf_thumb(st, phone, &t.file.hash)
     } else {
         None
     };
@@ -243,7 +292,7 @@ pub(crate) fn show_main(win: &WarrantyWindow, st: &mut Ui, phone: &dyn AppPhone)
             win.set_chips(strings(
                 views::FILE_CHIPS
                     .iter()
-                    .map(|c| views::chip_name(c))
+                    .map(|c| views::file_chip_name(c))
                     .collect(),
             ));
             win.set_chip(
@@ -284,11 +333,11 @@ pub(crate) fn show_main(win: &WarrantyWindow, st: &mut Ui, phone: &dyn AppPhone)
             let own_tiles: Vec<ReceiptTileData> = alone
                 .iter()
                 .zip(st.shown_own.iter())
-                .map(|(t, id)| tile_data(st, t, st.selected.contains(id)))
+                .map(|(t, id)| tile_data(st, phone, t, st.selected.contains(id)))
                 .collect();
             let on_tiles: Vec<ReceiptTileData> = on
                 .iter()
-                .map(|t| tile_data(st, t, st.selected.contains(&t.file.id)))
+                .map(|t| tile_data(st, phone, t, st.selected.contains(&t.file.id)))
                 .collect();
             win.set_own_tiles(ModelRc::new(VecModel::from(own_tiles)));
             win.set_on_tiles(ModelRc::new(VecModel::from(on_tiles)));
@@ -430,13 +479,13 @@ pub(crate) fn show_warranty(win: &WarrantyWindow, st: &mut Ui, phone: &dyn AppPh
     let mut tiles = Vec::new();
     for a in &x.files {
         let t = views::tile(a, FileHome::Warranty(&x), &m.home, m.marks);
-        tiles.push(tile_data(st, &t, false));
+        tiles.push(tile_data(st, phone, &t, false));
         st.warranty_tiles.push((a.id.clone(), String::new()));
     }
     for cl in &x.claims {
         for a in &cl.files {
             let t = views::tile(a, FileHome::Claim(&x, cl), &m.home, m.marks);
-            tiles.push(tile_data(st, &t, false));
+            tiles.push(tile_data(st, phone, &t, false));
             st.warranty_tiles.push((a.id.clone(), cl.id.clone()));
         }
     }

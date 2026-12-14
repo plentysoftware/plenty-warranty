@@ -984,7 +984,9 @@ export component WarrantyWindow inherits PlentyWindow {
                                 horizontal-stretch: 1;
                                 alignment: center;
                                 spacing: 4px;
-                                Pill { text: root.x-status; colour: root.x-colour; }
+                                // the pill's own width, kept in a row of its own: alone in this column it made the
+                                // whole column that narrow ("Covered / for life", the brand cut short)
+                                HorizontalLayout { alignment: start; Pill { text: root.x-status; colour: root.x-colour; } }
                                 Text { text: root.x-big; color: PlentyTheme.text; font-size: 1.429rem; font-weight: 700; wrap: word-wrap; accessible-role: AccessibleRole.text; }
                                 if root.x-ends != "": Text { text: root.x-ends; color: PlentyTheme.quiet; font-size: 1.0rem; accessible-role: AccessibleRole.text; }
                                 if root.x-brand != "": Text { text: root.x-brand; color: PlentyTheme.quiet; font-size: 1.0rem; overflow: elide; accessible-role: AccessibleRole.text; }

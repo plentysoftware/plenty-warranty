@@ -34,7 +34,20 @@ pub fn chip_name(chip: &str) -> String {
         "lifetime" => "wr_chip_lifetime",
         "household" => "wr_chip_household",
         "archived" => "wr_chip_archived",
+        // the Claims chips (CLAIM_CHIPS)
+        "open" => "wr_chip_open",
+        "closed" => "wr_chip_closed",
         _ => "wr_chip_all",
+    })
+}
+
+/// A Receipts chip's words ([`FILE_CHIPS`]): Receipts · Photos · Manuals · All files.
+pub fn file_chip_name(chip: &str) -> String {
+    w(match chip {
+        "receipt" => "wr_chip_receipts",
+        "photo" => "wr_chip_photos",
+        "manual" => "wr_chip_manuals",
+        _ => "wr_chip_all_files",
     })
 }
 
@@ -496,11 +509,15 @@ pub fn tile<'a>(
             }
             (say::name_of(x), s, l)
         }
+        // with no shop known, the file's own name, so two receipts on their own can be told apart (the Pixel
+        // check, 15 Dec 2026: every one said "Receipt", the same as its badge)
         FileHome::Own(r) => (
-            if r.shop.is_empty() {
-                w("wr_receipt_title_default")
-            } else {
+            if !r.shop.is_empty() {
                 r.shop.clone()
+            } else if !file.name.trim().is_empty() {
+                file.name.clone()
+            } else {
+                w("wr_receipt_title_default")
             },
             shop_date_price("", &r.date, r.price, &r.currency, money_home, marks, false),
             shop_date_price("", &r.date, r.price, &r.currency, money_home, marks, true),
@@ -864,6 +881,29 @@ mod tests {
             tile(&f, FileHome::Warranty(&bare), "AUD", true).line,
             "thing.pdf"
         );
+        // a receipt on its own with no shop: its file's name, not "Receipt" again
+        let mut plain = own[0].clone();
+        plain.shop.clear();
+        assert_eq!(
+            tile(&plain.file, FileHome::Own(&plain), "AUD", true).title,
+            "scan.pdf"
+        );
+    }
+
+    #[test]
+    fn every_chip_has_its_own_words() {
+        assert_eq!(
+            CLAIM_CHIPS.iter().map(|c| chip_name(c)).collect::<Vec<_>>(),
+            ["Open", "Closed", "All"]
+        );
+        assert_eq!(
+            FILE_CHIPS
+                .iter()
+                .map(|c| file_chip_name(c))
+                .collect::<Vec<_>>(),
+            ["Receipts", "Photos", "Manuals", "All files"]
+        );
+        assert_eq!(chip_name("soon"), "Ending soon");
     }
 
     #[test]
