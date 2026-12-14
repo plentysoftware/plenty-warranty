@@ -2,7 +2,7 @@
 
 ## Version
 
-Released: **0.20.4 (beta)**, Kotlin, on `main`. In the works: **0.21.0 (beta), rewritten in Rust** on branch `rust`.
+Released: **0.21.0 (beta), rewritten in Rust** (15 Dec 2026), VERSION_CODE 8 (APKs 81, 82, 83), on Plenty Core 0.16.0 (dc95225, Warranty's pieces). Before it: 0.20.4 (beta), Kotlin.
 
 ## The Rust rewrite (branch `rust`)
 
@@ -73,7 +73,7 @@ Released: **0.20.4 (beta)**, Kotlin, on `main`. In the works: **0.21.0 (beta), r
 - Part 3's fixes on `warranty-core` (dcb3757) are family-wide: two-line Settings rows act, settings pages open at their top, one-line text boxes never widen a form, title-only dialogs have no gap, and `PlentyActivity` keeps a new intent (`widget::took_new_intent`). Other Rust apps get them with the Plenty Core release; an app reads things shared while it's open only once its manifest names `org.plentysoftware.shell.PlentyActivity` and it asks `took_new_intent` on Resume (Wallet's manifest still names NativeActivity).
 - Privacy's Going online intro says "Switch off any you don't want", but an app with notes only (Warranty, Wallet) has nothing to switch off.
 
-- The pieces on `warranty-core` (see its STATUS) need a Plenty Core release before Warranty's app moves to it.
+- `warranty-core` released as Plenty Core 0.16.0 (dc95225); Warranty is on it.
 - Part 2 will need from Plenty Core: a fetch step that may use plain http to the one home address the person typed and hands back the answer's content type (Find my product; `http::fetch_step` is https only), and a picker for several files at once (Choose a file, handover §3). Both go on `warranty-core` first.
 
 ## For the Plenty Connect chat
