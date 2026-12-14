@@ -1,9 +1,9 @@
 # screens-tablet: success
 
-- commit: d3881f1f708e7774ed53073634e816c86944cf70
+- commit: 8326969373619065b08d944e6c8d13ced0b21856
 - ref: main
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/49176068078
-- time: 2026-12-14T00:53:50Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/49414374962
+- time: 2026-12-14T23:48:07Z
 
 ## Errors
 ```
@@ -93,7 +93,7 @@
 - Settings > Privacy and security > About Hide from screenshots: opened a dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
-- Settings > About > Version, 0.20.4 (7): changed something on the page
+- Settings > About > Version, 0.21.0 (8): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 - Settings > About > Privacy: opened another app (com.android.chrome)
