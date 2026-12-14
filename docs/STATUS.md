@@ -22,7 +22,6 @@ Released: **0.20.4 (beta)**, Kotlin, on `main`. In the works: **0.21.0 (beta), r
 - 15 Dec: a reminder's notification says the end day as "24 December" (handover §6.5), not with the year.
 - 15 Dec: records are written with plain `/` (0.20.4's Android JSON wrote `\/`); every reader takes both. Reason: same data, no reader cares.
 - 15 Dec: status colours lightened for true black (green #4CAF7A, amber #E0A030, red #F07060, blue #6FA8E8, grey #A0A0A0), each with its words. Reason: handover §5.1, Standard §5.2.
-
 - 15 Dec: Plenty Core is pinned (submodule) at `warranty-core` ba9bec8, not a release, so the app logic can use the new pieces (files kept by hash, the scanner). It moves to the Plenty Core release that carries them before 0.21.0 goes out.
 - 15 Dec: what's kept lives in Plenty Core's store (handover §9.1): collection `warranties`, each record's data in 0.20.4's shape with where it lives; claims and files in the bin in a collection of their own kept on this phone only (`warranty_bin`); settings, server state, reminders said, deletes and uploads in `warranty-app.json` beside the store. Records reach Plenty Connect through the engine's `sync` shapes, never the store's own sync source. Reason: 0.20.4's shapes on the server unchanged (protocol v1).
 - 15 Dec: the takeover clears each file's old folder name once its file is in the store (the store knows it by hash); a file named but not on the phone keeps its hash and is fetched by the next sync. The old files stay untouched.
@@ -40,6 +39,7 @@ Released: **0.20.4 (beta)**, Kotlin, on `main`. In the works: **0.21.0 (beta), r
 ## For the Plenty Core chat
 
 - The pieces on `warranty-core` (see its STATUS) need a Plenty Core release before Warranty's app moves to it.
+- Part 2 will need from Plenty Core: a fetch step that may use plain http to the one home address the person typed and hands back the answer's content type (Find my product; `http::fetch_step` is https only), and a picker for several files at once (Choose a file, handover §3). Both go on `warranty-core` first.
 
 ## For the Plenty Connect chat
 
