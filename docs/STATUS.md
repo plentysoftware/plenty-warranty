@@ -9,7 +9,8 @@ Released: **0.20.4 (beta)**, Kotlin, on `main`. In the works: **0.21.0 (beta), r
 - **15 Dec:** the outline (`docs/20261215 Plenty Warranty Rust outline 1.0.0.md`, also in the inbox) was written, and work went straight ahead on the family's earlier answers (Declan asleep, "keep flowing when the answers exist").
 - **Part 1 (15 Dec, done):** the engine (`crates/warranty`, 111 tests), Plenty Core's pieces (branch `warranty-core`), the app logic (`crates/logic`: what's kept, the takeover, the changes with the bin, the daily check; 7 tests through a fake phone).
 - **Part 2 (15 Dec, done):** Plenty Core's last pieces on `warranty-core` (`fetch_hop` for Find my product, `Pick::OpenMany`, `share_files`, `open_file`; Check now compiles the shell's Java); `crates/logic` finished (Plenty Connect's round, Your data and Backups, Other ways to sync, Warranty's Settings pages, the widget and shortcuts); `crates/app` with every screen of handover §5 to §7; `android/` (0.20.4's names, one APK per processor, 0.21.0 code 8); Build and Release as Wallet's; GitHub's Build green with three debug APKs.
-- **Part 3:** Pixel 9a checks (see "Check first" below), Plenty Core released with Warranty's pieces and the submodule moved to it, then the release.
+- **Part 3 (15 Dec, the Pixel 9a check, done):** GitHub's debug APK checked on the Pixel (below); 14 things fixed, on `rust` and on Plenty Core's `warranty-core` (dcb3757, Check green; the submodule points at it). Screenshots (made-up data only) in `the inbox/4-Apps/Warranty/20261215 Warranty 0.21.0 Pixel screenshots/`.
+- **Next:** Plenty Core released with Warranty's pieces and the submodule moved to it, then the release (not done here).
 - `docs/REWRITE.md` is the inventory (handover §10) with ticks.
 
 ## Decisions made for Declan
@@ -40,23 +41,37 @@ Released: **0.20.4 (beta)**, Kotlin, on `main`. In the works: **0.21.0 (beta), r
 - 15 Dec (part 2, people may notice): dates on cards, tiles and reminders read "24 December 2026" (the engine's words, as 0.20.4); dates in forms follow Language and region's format.
 - 15 Dec (part 2): Send its files and sharing selected receipts use Plenty Core's new `share_files` (one share sheet); Open in another app uses `open_file`. PDFs in the viewer are drawn by Android's `PdfRenderer` from a copy in the app's cache.
 
+- 15 Dec (part 3, people may notice): Choose what to export asks which kind of file (Backup, Spreadsheet, A list on paper), then goes on as that Save out row. Its Settings and Plenty Connect details ticks are held (below).
+- 15 Dec (part 3, people may notice): a claim opened from the Claims tab goes back there after Back or Save (it went to its warranty); from a warranty it goes back to the warranty.
+- 15 Dec (part 3, people may notice): a receipt on its own with no shop is titled with its file's name ("Receipt" was on every tile, the same as its badge).
+- 15 Dec (part 3): Scan this photo keeps the photo and adds the scan beside it as a new receipt (nothing is lost; Remove the photo if it isn't wanted).
+- 15 Dec (part 3): a PDF tile shows the PDF's first page, drawn once by Android's PdfRenderer from the kept file and kept by hash (handover §6.4).
+- 15 Dec (part 3): Privacy's Going online lists the three places the app reaches (your Plenty Connect server, the shop page you give Find my product, the Warracker address you type), as notes: none of them can be switched off on its own. Plenty Core's line above them still says "Switch off any you don't want" (for the Plenty Core chat).
+- 15 Dec (part 3): the app's screen is now plenty-shell's `PlentyActivity` (the manifest), which keeps a page or receipts shared while Warranty is already open; plain NativeActivity dropped them.
+- 15 Dec (part 3, as every Rust app): About follows Plenty Core's family order (Version, Made by, Privacy, Licence, Source code, What's new, Credits), not the handover's "Privacy last"; the bottom bar's chosen tab has Plenty Core's light pill (Standard 3.1.0 look), not an accent-filled one.
+
+## Checked on the Pixel 9a (15 Dec, part 3)
+
+- **Works:** first open (one screen; Use Plenty Connect? not shown as Connect isn't joined for a debug build), Hide from screenshots on by default (shots black) and off; Settings in the family order ending Help, Send feedback (the phone's email chooser, cancelled), About and Plenty Software; Add a warranty with the pinned Save, Find my product on The Good Guys (typed and shared from another app: name, brand, model, category, shop, price, length, kind, picture as a Photo, web page); a warranty (top card, details, Reminders, tiles, claims, foot line, ⋮, Share's three ways); Claims with Open · Closed · All, a claim's chase-up day, its ⋮ Add to calendar (Android's chooser, cancelled), "Save your changes?" (Don't save · Cancel · Save); Receipts with its chips, Not on a warranty yet, Choose a file with two files and Which warranty?; Stats (tiles, still covered, 12 months, bars, archived foot); delete to the bin with Undo, Bring it back from the Recycle bin; Bring in a 0.20.4-shaped backup (7 warranties, files, claims) and a Warracker spreadsheet (3); A list on paper (PDF) saved and read.
+- **Camera and scanner:** the camera app opens (after Allow too), a shot of a plain grey surface, edges found, a corner dragged, Turn, Whole photo, Add a page (camera again, Page 2 of 2), Take again (cancelled, pages kept), Keep: one straightened two-page PDF; a test receipt picture through Choose a file (kept as it is) then Scan this photo: its edges found exactly.
+- **Viewer and sharing:** a photo, a PDF (Page 1 of 2 · pinch to zoom, from a file:// copy in the cache), a Word file (its card, Open in another app: Android's Open with, cancelled); share_files with one and three files (Android's share sheet, cancelled).
+- **Reminders:** with At about 6:00 am, the daily check showed "Washing machine: warranty ends in 9 days" and the Television's, each with Start a claim and Add to calendar; those buttons' intents open a new claim on it, and the warranty with Android's calendar chooser. The three shortcuts (add, receipt, find) are set with their icons and each opens its place.
+- **Fixed (on `rust` 59f3e8d and a7b0fdf, Plenty Core `warranty-core` 35f7aa2, f99b153, dcb3757):** Your data's two-line rows (Bring in ×3, Save out ×3) did nothing (Core's `Nav::tap`); a settings page opened scrolled to where the last one was (Core); a pasted link widened Add a warranty, which then scrolled sideways (Core's one-line `TextBox`); a gap in a dialog that's only its question (Core); a page shared to the open app was lost (Core's `PlentyActivity`, the app's manifest); Claims and Receipts chips all said "All"; PDF tiles had no first page; the camera app didn't open after Allow; Choose what to export went straight to a backup; a claim from the Claims tab went back to its warranty; date pickers started on yesterday before 10 am (UTC on Android); Going online showed the Add form's note; receipts on their own all titled "Receipt"; the warranty's top card squeezed to its pill's width.
+- **Not checked, and why:** the update over 0.20.4 (a 0.20.4 debug build can't go beside Declan's real apps: it declares `org.plentysoftware.permission.FAMILY` and `SHARE_PAIR`, and each GitHub debug build has its own key, so 0.21.0's debug can't update over it; the takeover is covered by `crates/logic`'s tests). Archive from an ended reminder (its receiver isn't reachable from adb; `remind::button` is tested). The widget (Declan's home screen is off limits; its rows are tested). Plenty Connect (sync, Share on Plenty Connect, household admins), phone to phone, folder sync and From a Warracker server (no server or second phone for a debug build). JB Hi-Fi answered 429 (too many requests, from this laptop's own checks), Officeworks 404 (an old product): both shown in 0.20.4's words.
+- `screens.yml` and `household.yml` (main and `p*` branches only) still build the Kotlin app at the root, as Wallet's do: the shared workflows in plenty-apps don't take the Rust app yet.
+
 ## Held (waiting for Declan's go)
 
-- Nothing new: every part works as the family's earlier answers say.
-
-## Check first (part 3, on the Pixel)
-
-- The update over 0.20.4 with real data: warranties, files, claims, settings, App lock and the join all there; Sync now sends nothing twice.
-- Scan a receipt (camera app → edges → Keep), Take a photo, Choose a file with several; the viewer (photo, PDF, a Word file → Open in another app).
-- A reminder's buttons (Archive in place; Start a claim; Add to calendar), the widget (add, rows, +), the three shortcuts.
-- Find my product on a few real shops; From a Warracker server; Bring in a backup made by 0.20.4.
-- `screens.yml` and `household.yml` (main and `p*` branches only) still build the Kotlin app at the root, as Wallet's do: the shared workflows in plenty-apps don't take the Rust app yet.
+- Choose what to export's **Settings** and **Plenty Connect details** ticks (handover §7.5): Warranty's exports (and Transfer between devices) carry the warranties, receipts and claims only, as 0.20.4's backup did; a settings file in them is new work.
 
 ## Open questions
 
 - None.
 
 ## For the Plenty Core chat
+
+- Part 3's fixes on `warranty-core` (dcb3757) are family-wide: two-line Settings rows act, settings pages open at their top, one-line text boxes never widen a form, title-only dialogs have no gap, and `PlentyActivity` keeps a new intent (`widget::took_new_intent`). Other Rust apps get them with the Plenty Core release; an app reads things shared while it's open only once its manifest names `org.plentysoftware.shell.PlentyActivity` and it asks `took_new_intent` on Resume (Wallet's manifest still names NativeActivity).
+- Privacy's Going online intro says "Switch off any you don't want", but an app with notes only (Warranty, Wallet) has nothing to switch off.
 
 - The pieces on `warranty-core` (see its STATUS) need a Plenty Core release before Warranty's app moves to it.
 - Part 2 will need from Plenty Core: a fetch step that may use plain http to the one home address the person typed and hands back the answer's content type (Find my product; `http::fetch_step` is https only), and a picker for several files at once (Choose a file, handover §3). Both go on `warranty-core` first.

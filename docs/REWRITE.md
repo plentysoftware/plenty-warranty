@@ -9,31 +9,41 @@ only: no screens, no phone calls, no Plenty Core.
 GitHub builds the APKs; a line is ticked once the Pixel 9a check in part 3 shows the whole of it working. What part 2
 built for a line is noted under it as "App:".
 
+**Part 3 (15 December 2026):** the Pixel 9a check of GitHub's debug APK. What it showed is noted under each screen as "Pixel:"; a line is ticked when all of it was seen working. 14 problems found were fixed (docs/STATUS.md).
+
 ## Screens
 
 - [ ] Warranties (grouped, chips, sort, search, empty, no match)
+  - Pixel (15 Dec): grouped, chips, count, empty, cards with colours, whose and open claims, delete with Undo. Sort, search and no match not tried on the phone.
   - App: `screens::show_main` tab 0, long-press selecting (Archive, Share, Delete with Undo)
   - Engine: [x] chips, search, the five orders, Ending soon / Covered / Ended groups on All with no search, "5 warranties", empty and no match (`views::warranty_list`) · [x] cards with time left, whose, open claims, Archived, spoken (`views::card`)
 - [ ] A warranty (with its ⋮, Share and Reminders pickers)
+  - Pixel (15 Dec): top card, details, Reminders row, tiles, claims, foot, ⋮ (Add to calendar's chooser, Delete), Share's three ways (not joined). Reminders picker and Make a copy not tried.
   - App: `screens::show_warranty`, ⋮ (Archive, Add to calendar, Make a copy, Delete), Share (Plenty Connect, a phone nearby, details, files), Reminders picker
   - Engine: [x] top card words, "Covered for life" (`say::top_card`) · [x] details, only the filled ones (`views::details`) · [x] whose · view only line (`views::top_line`) · [x] foot line (`views::foot`) · [x] Reminders row and choices (`remind::row`, `OWN_CHOICES`) · [x] Make a copy (`Warranty::copy_of`) · [x] Send its details (`share::details`)
 - [ ] Add a warranty and Change warranty (Find my product open and folded)
+  - Pixel (15 Dec): Add with Find my product open (typed and shared links), pinned Save, Save your changes?. Change warranty's folded card not tried.
   - App: `forms` (pinned Save, Save your changes?, Find my product through Plenty Core's `fetch_hop`, Paste link, Search the web, length chips, Where it's kept)
   - Engine: [x] Find my product (`find`) · [x] usual length (`settings::pick_months`, `say::months`) · [x] categories and kinds (`categories`) · [x] the length line (`say`)
 - [ ] Claims · A claim (new, open, closed, view only)
+  - Pixel (15 Dec): Claims with its chips, a claim with chase-up day, ⋮ Add to calendar (chooser), Save your changes?. View only not tried (needs Plenty Connect).
   - App: Claims tab, `forms::show_claim` (chase-up day, ⋮ Add to calendar and Delete claim, view only read-only)
   - Engine: [x] rows open first, newest first, chase-up line, search (`views::claim_rows`) · [x] Warracker's six statuses, words and colours (`record`, `say`)
-- [ ] Receipts (with Not on a warranty yet) · Viewer (photo, PDF, other) · Scan a receipt
+- [x] Receipts (with Not on a warranty yet) · Viewer (photo, PDF, other) · Scan a receipt
+  - Pixel (15 Dec): all of it: tiles, Not on a warranty yet, the viewer (photo, PDF, Word file), the scanner from the camera app and from Scan this photo.
   - App: Receipts tab, `files` (viewer with ⋮, the scanner, Which warranty?, Put it on a warranty)
   - Engine: [x] tiles with shop · date · price, claim lines, spoken words, chips, receipts on their own first (`views::receipt_tiles`, `views::tile`) · [x] receipt record (`record::Receipt`)
   - Core: scanner, viewer and tiles on `warranty-core` (see Plenty Core's STATUS)
 - [ ] Stats · First open (and "Use Plenty Connect?")
+  - Pixel (15 Dec): Stats whole; first open's one screen. Use Plenty Connect? not shown (a debug build isn't joined).
   - App: Stats tab (tiles, worth, 12 months, bars), first open and Use Plenty Connect? from Plenty Core
   - Engine: [x] four tiles, worth per currency, next 12 months with spoken words, bars top 8, archived (`stats`)
 - [ ] Settings and every page in §7 · From a Warracker server · Recycle bin
+  - Pixel (15 Dec): the main page's order, Privacy, About, Notifications, Your data (Bring in, Save out, Choose what to export), the Recycle bin. From a Warracker server not tried (no server).
   - App: `pages` (New warranties, Warranty list, Receipts, Notifications, Permissions, Privacy with What leaves this phone, Your data's Bring in and Save out), From a Warracker server's page, the bin (warranties, receipts, claims, files)
   - Engine: [x] every key, default and check (`settings`) · [x] household defaults (`settings::Household`) · [x] Warracker's facts (`warracker`) · [x] bin kinds and bringing back (`takeover::from_bin`, `BIN_CLAIM`, `BIN_FILE`)
 - [ ] Widget · notifications (three kinds)
+  - Pixel (15 Dec): two ending reminders with Start a claim and Add to calendar, their intents open the right place; three shortcuts. Widget not placed (Declan's home screen); Archive's receiver not reachable from adb.
   - App: `EndingSoonWidget` (new receiver), notifications with buttons (`show_at`; Archive done in the notification hook), three shortcuts
   - Engine: [x] widget rows (`views::widget_rows`) · [x] notices with buttons (`remind::notice`) · [x] shortcut ids (`views::SHORTCUTS`)
 
