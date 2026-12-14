@@ -692,10 +692,10 @@ Settings > About
 
 - Settings > About: opened a new screen
 
-- Settings > About > Version, 0.20.4 (7): changed something on the page
+- Settings > About > Version, 0.21.0 (8): changed something on the page
 
-![Settings > About > Version, 0.20.4 (7) (changed)](shots/140-settings-about-version-0-20-4-7-changed.png)  
-Settings > About > Version, 0.20.4 (7) (changed)
+![Settings > About > Version, 0.21.0 (8) (changed)](shots/140-settings-about-version-0-21-0-8-changed.png)  
+Settings > About > Version, 0.21.0 (8) (changed)
 
 ![Settings > About > About Version](shots/141-settings-about-about-version.png)  
 Settings > About > About Version
@@ -720,7 +720,7 @@ Settings > About > About Fossify
 
 - Settings > About > About Fossify: opened a dialog
 
-- Settings > About > Warracker, by sassanix: the ideas (none of its code): opened a web page in the browser
+- Settings > About > Warracker, by sassanix: the ideas (none of its code): opened another app (com.android.chrome)
 
 - Settings > About > schema.org Product (CC BY-SA 3.0), for Find my product: opened another app (com.android.chrome)
 
