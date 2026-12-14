@@ -36,6 +36,8 @@ pub mod dates;
 pub mod find;
 pub mod json;
 pub mod money;
+pub mod paper;
+pub mod phone;
 pub mod record;
 pub mod remind;
 pub mod say;
@@ -43,6 +45,8 @@ pub mod settings;
 pub mod share;
 pub mod sheet;
 pub mod stats;
+pub mod sync;
+pub mod takeover;
 pub mod views;
 pub mod warracker;
 pub mod words;
@@ -53,8 +57,11 @@ pub(crate) const SOURCES: &[&str] = &[
     include_str!("backup.rs"),
     include_str!("calendar.rs"),
     include_str!("find.rs"),
+    include_str!("paper.rs"),
     include_str!("record.rs"),
     include_str!("share.rs"),
+    include_str!("sync.rs"),
+    include_str!("takeover.rs"),
     include_str!("sheet.rs"),
     include_str!("warracker.rs"),
     include_str!("remind.rs"),
