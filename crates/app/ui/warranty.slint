@@ -153,21 +153,21 @@ component ClaimCard inherits Rectangle {
 
 // A row of bars (Stats): a heading above when it has one, the label, a bar in the accent, the count.
 component BarRowView inherits VerticalLayout {
-    in property <WPair> row;
+    in property <WPair> bar;
     spacing: 4px;
-    if root.row.heading != "": SectionTitle { text: root.row.heading; }
+    if root.bar.heading != "": SectionTitle { text: root.bar.heading; }
     Rectangle {
       accessible-role: AccessibleRole.text;
-      accessible-label: root.row.label + ": " + root.row.value;
+      accessible-label: root.bar.label + ": " + root.bar.value;
       HorizontalLayout {
         spacing: 8px;
-        Text { text: root.row.label; color: PlentyTheme.text; font-size: 1.0rem; width: 40%; overflow: elide; accessible-role: none; }
+        Text { text: root.bar.label; color: PlentyTheme.text; font-size: 1.0rem; width: 40%; overflow: elide; accessible-role: none; }
         Rectangle {
             horizontal-stretch: 1;
             height: 14px;
-            Rectangle { x: 0; width: parent.width * root.row.frac; height: 14px; border-radius: 7px; background: PlentyTheme.accent; }
+            Rectangle { x: 0; width: parent.width * root.bar.frac; height: 14px; border-radius: 7px; background: PlentyTheme.accent; }
         }
-        Text { text: root.row.value; color: PlentyTheme.text; font-size: 1.0rem; min-width: 32px; horizontal-alignment: right; accessible-role: none; }
+        Text { text: root.bar.value; color: PlentyTheme.text; font-size: 1.0rem; min-width: 32px; horizontal-alignment: right; accessible-role: none; }
       }
     }
 }
@@ -912,7 +912,7 @@ export component WarrantyWindow inherits PlentyWindow {
                     }
                     if root.tab == 3: VerticalLayout {
                         spacing: 6px;
-                        for b in root.stat-bars: BarRowView { row: b; }
+                        for b in root.stat-bars: BarRowView { bar: b; }
                     }
                     if root.tab == 3 && root.stat-foot != "": Text { text: root.stat-foot; color: PlentyTheme.quiet; font-size: 0.929rem; horizontal-alignment: center; accessible-role: AccessibleRole.text; }
                 }
@@ -973,7 +973,7 @@ export component WarrantyWindow inherits PlentyWindow {
                                 border-radius: 14px * PlentyTheme.corner;
                                 background: root.x-colour.with-alpha(0.18);
                                 clip: true;
-                                accessible-role: root.x-has-picture ? AccessibleRole.button : AccessibleRole.none;
+                                accessible-role: button;
                                 accessible-label: root.x-name;
                                 accessible-action-default => { root.warranty-picture(); }
                                 if root.x-has-picture: Image { source: root.x-picture; width: 84px; height: 84px; image-fit: cover; accessible-role: none; }
@@ -1096,11 +1096,11 @@ export component WarrantyWindow inherits PlentyWindow {
         SectionTitle { text: root.fm-s-cover; }
         VerticalLayout {
             spacing: 6px;
-            for row in [0, 1, 2]: HorizontalLayout {
+            for ln in [0, 1, 2]: HorizontalLayout {
                 spacing: 6px;
                 alignment: start;
                 for l[i] in root.fm-lengths: Chip {
-                    visible: i >= row * 4 && i < row * 4 + 4;
+                    visible: i >= ln * 4 && i < ln * 4 + 4;
                     width: self.visible ? self.preferred-width : 0px;
                     label: l;
                     chosen: root.fm-length == i;
@@ -1152,11 +1152,11 @@ export component WarrantyWindow inherits PlentyWindow {
         SectionTitle { text: root.cl-status-label; }
         VerticalLayout {
             spacing: 6px;
-            for row in [0, 1]: HorizontalLayout {
+            for ln in [0, 1]: HorizontalLayout {
                 spacing: 6px;
                 alignment: start;
                 for l[i] in root.cl-statuses: Chip {
-                    visible: i >= row * 3 && i < row * 3 + 3;
+                    visible: i >= ln * 3 && i < ln * 3 + 3;
                     width: self.visible ? self.preferred-width : 0px;
                     label: l;
                     chosen: root.cl-status == i;
