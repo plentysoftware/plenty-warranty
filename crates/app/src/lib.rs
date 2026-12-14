@@ -1160,12 +1160,14 @@ thread_local! {
     static AFTER_CAMERA: AfterCamera = const { RefCell::new(None) };
 }
 
-type AfterCamera = RefCell<Option<Box<dyn FnOnce(&dyn AppPhone)>>>;
+/// A step that needs the camera.
+pub(crate) type CameraStep = Box<dyn FnOnce(&dyn AppPhone)>;
+type AfterCamera = RefCell<Option<CameraStep>>;
 
 /// Runs `go` with the camera: now when it's allowed; otherwise Android asks first, and `go` runs when the person
 /// comes back having allowed it (asking and opening the camera app together lost the camera app under Android's
 /// question: the Pixel check, 15 Dec 2026).
-pub(crate) fn with_camera(phone: &dyn AppPhone, go: Box<dyn FnOnce(&dyn AppPhone)>) {
+pub(crate) fn with_camera(phone: &dyn AppPhone, go: CameraStep) {
     if phone.camera_allowed() {
         go(phone);
         return;
