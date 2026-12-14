@@ -1,5 +1,4 @@
 TextView: Add a warranty
-TextView: Category
 TextView: WHEN AND WHERE
 TextView: Bought
 TextView: 12/14/2026
@@ -19,3 +18,5 @@ TextView: For life
 TextView: Other
 TextView: Until a date
 TextView: None
+TextView: Ends 12/14/2027 · Ends in 12 months
+TextView: Kind of warranty

@@ -692,10 +692,10 @@ Settings > About
 
 - Settings > About: opened a new screen
 
-- Settings > About > Version, 0.20.4 (7): changed something on the page
+- Settings > About > Version, 0.21.0 (8): changed something on the page
 
-![Settings > About > Version, 0.20.4 (7) (changed)](shots/140-settings-about-version-0-20-4-7-changed.png)  
-Settings > About > Version, 0.20.4 (7) (changed)
+![Settings > About > Version, 0.21.0 (8) (changed)](shots/140-settings-about-version-0-21-0-8-changed.png)  
+Settings > About > Version, 0.21.0 (8) (changed)
 
 ![Settings > About > About Version](shots/141-settings-about-about-version.png)  
 Settings > About > About Version
@@ -880,7 +880,7 @@ Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen
 
-- Settings > Help: opened another app (com.android.chrome)
+- Settings > Help: opened a web page in the browser
 
 ![Settings > About](shots/182-settings-about.png)  
 Settings > About
