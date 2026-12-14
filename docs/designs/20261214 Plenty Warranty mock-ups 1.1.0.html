@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+:root{--app:#A9481F;--app2:#C0612F;--acc:#2F5D50;--accT:#7CC4AC;--bg:#000;--card:#161618;--card2:#222226;--line:#2C2C30;--t:#F4F4F5;--t2:#B4B4BC;--t3:#9A9AA3;
+--ok:#57C98F;--soon:#F2B451;--end:#FF8070;--life:#7FB2FF;--red:#FF7A70}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#2a2a2a;font-family:Inter,Roboto,sans-serif;color:var(--t);padding:20px;display:flex;flex-wrap:wrap;gap:20px}
+.ph{width:390px;height:844px;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.ph.tall{height:auto;min-height:844px}
+.sb{height:34px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:13px;font-weight:500;color:#fff}
+.top{background:var(--app);border-radius:0 0 26px 26px;padding-bottom:14px;flex:none}
+.tb{display:flex;align-items:center;gap:6px;padding:4px 10px 0 18px;min-height:52px}
+.tb .ttl{flex:1;min-width:0}
+.tb h1{font-size:23px;font-weight:700;color:#fff;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb .sub{font-size:12.5px;color:#FBE3D6}
+.ib{width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex:none}
+.ib svg{width:24px;height:24px;fill:none;stroke:#fff;color:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tb.back{padding-left:4px}.tb.back h1{font-size:21px}
+.search{margin:8px 16px 0;background:rgba(255,255,255,.18);border-radius:24px;height:46px;display:flex;align-items:center;gap:10px;padding:0 16px;color:#FBE7DC;font-size:15px}
+.search svg{width:20px;height:20px;stroke:#FBE7DC;color:#FBE7DC;fill:none;stroke-width:2.2}
+.chips{display:flex;gap:8px;padding:12px 16px 0;overflow:hidden}
+.chip{flex:none;height:36px;border-radius:18px;padding:0 15px;display:flex;align-items:center;font-size:14px;background:rgba(255,255,255,.16);color:#fff;white-space:nowrap}
+.chip.on{background:var(--acc);font-weight:600}
+.chip.o{background:transparent;border:1.5px solid var(--line);color:var(--t)}
+.chip.oo{background:var(--acc);color:#fff;font-weight:600;border:none}
+.body{flex:1;overflow:hidden;padding:4px 14px 0;position:relative}
+.lbl{font-size:11.5px;font-weight:700;letter-spacing:.07em;color:var(--t3);text-transform:uppercase;margin:16px 6px 8px}
+.card{background:var(--card);border-radius:18px;padding:14px;margin-bottom:9px}
+.wc{display:flex;gap:14px;align-items:center}
+.pic{width:56px;height:56px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pic svg{width:26px;height:26px;stroke:#1d1d1d;color:#1d1d1d;fill:none;stroke-width:2}
+.wn{font-size:16px;font-weight:700}
+.ws{font-size:13px;color:var(--t2);margin-top:1px}
+.wl{font-size:12.5px;font-weight:700;margin-top:2px}
+.fab{position:absolute;right:18px;bottom:108px;width:64px;height:64px;border-radius:32px;background:var(--acc);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,.5)}
+.fab svg{width:28px;height:28px;stroke:#fff;color:#fff;stroke-width:2.4;fill:none}
+.bb{background:var(--app);border-radius:26px 26px 0 0;height:92px;display:flex;justify-content:space-around;padding:10px 6px 0;flex:none}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:#FBE3D6;width:80px}
+.tab .pill{width:56px;height:30px;border-radius:15px;display:flex;align-items:center;justify-content:center}
+.tab.on .pill{background:var(--acc)}
+.tab.on{color:#fff;font-weight:700}
+.tab svg{width:23px;height:23px;stroke:#fff;color:#fff;fill:none;stroke-width:2}
+.pillst{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:10px}
+.big{font-size:22px;font-weight:700;margin-top:4px}
+.fact{padding:7px 0;border-bottom:1px solid var(--line)}
+.fact:last-child{border:none}
+.fact .k{font-size:12.5px;color:var(--t3)}
+.fact .v{font-size:15.5px}
+.row{display:flex;align-items:center;gap:14px;min-height:48px}
+.row svg.i{width:24px;height:24px;stroke:var(--accT);color:var(--accT);fill:none;stroke-width:2;flex:none}
+.row .rt{flex:1;min-width:0}
+.row .rt b{font-weight:600;font-size:15.5px;display:block}
+.row .rt span{font-size:13px;color:var(--t2)}
+.val{font-size:14.5px;color:var(--accT);text-align:right;flex:none;max-width:150px}
+.chev{width:18px;height:18px;stroke:var(--t3);fill:none;stroke-width:2.2;flex:none}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.tile{background:var(--card);border-radius:16px;padding:6px 6px 10px}
+.thumb{height:118px;border-radius:12px;background:#EDE7DF;position:relative;overflow:hidden}
+.tile b{display:block;font-size:14px;margin:7px 4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile span{display:block;font-size:12px;color:var(--t2);margin:1px 4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.paper{position:absolute;left:22%;right:22%;top:12px;bottom:-4px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.paper i{display:block;height:4px;background:#cfc8bf;margin:9px 10px 0;border-radius:2px}
+.paper i.s{width:50%}
+.badge{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.65);color:#fff;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:8px}
+.field{margin-bottom:10px}
+.field .k{font-size:13px;font-weight:600;margin:0 2px 5px}
+.box{height:48px;border-radius:14px;background:#0B0B0C;border:1.5px solid var(--line);display:flex;align-items:center;padding:0 14px;font-size:15.5px}
+.box.h{color:#8E8E96}
+.two{display:flex;gap:10px}.two>*{flex:1}
+.btn{height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:600}
+.btn.f{background:var(--acc);color:#fff}
+.btn.o{border:1.5px solid #5A5A62;color:var(--t)}
+.btn svg{width:20px;height:20px;stroke:currentColor;color:currentColor;fill:none;stroke-width:2.2}
+.pin{position:absolute;left:0;right:0;bottom:0;padding:12px 16px 26px;background:linear-gradient(to top,#000 75%,rgba(0,0,0,0))}
+.note{font-size:13px;color:var(--t2);margin:6px 4px 4px;line-height:1.4}
+.link{color:var(--accT);font-weight:600;font-size:14.5px}
+.sw{width:50px;height:30px;border-radius:15px;background:var(--acc);position:relative;flex:none}
+.sw:after{content:"";position:absolute;right:4px;top:4px;width:22px;height:22px;border-radius:11px;background:#fff}
+.sw.off{background:#3A3A40}.sw.off:after{left:4px;right:auto;background:#9A9AA3}
+.hcard{background:var(--card);border-radius:20px;padding:18px;text-align:center;margin:12px 0 10px}
+.hcard .ic{width:60px;height:60px;border-radius:18px;background:var(--app);margin:0 auto 10px;display:flex;align-items:center;justify-content:center}
+.hcard .ic svg{width:30px;height:30px;stroke:#fff;color:#fff;fill:none;stroke-width:2}
+.hcard b{font-size:19px;display:block}
+.hcard span{font-size:13.5px;color:var(--t2)}
+.srow{display:flex;align-items:center;gap:14px;min-height:54px;padding:0 14px;border-bottom:1px solid var(--line)}
+.srow:last-child{border:none}
+.srow .t{flex:1;font-size:15.5px}
+.srow .t small{display:block;font-size:12.5px;color:var(--t2)}
+.sico{width:24px;height:24px;display:flex;align-items:center;justify-content:center;flex:none}
+.sico svg{width:24px;height:24px;stroke:var(--accT);color:var(--accT);fill:none;stroke-width:2}
+.scard{background:var(--card);border-radius:18px;margin-bottom:10px;overflow:hidden}
+.slbl{font-size:13px;color:var(--t3);font-weight:600;margin:14px 8px 7px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:110px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:10px;color:var(--t2);gap:3px}
+.bars i{display:block;width:13px;border-radius:4px;background:var(--accT)}
+.bars i.z{background:#2E2E33}
+.br{display:flex;align-items:center;gap:10px;font-size:14px;padding:4px 0}
+.br .n{width:42%}.br .tr{flex:1;height:12px}.br .tr i{display:block;height:12px;border-radius:6px;background:var(--accT)}
+.br b{width:22px;text-align:right}
+.stat{background:var(--card);border-radius:18px;padding:12px 14px}
+.stat b{font-size:28px;display:block}
+.stat span{font-size:13px;color:var(--t2)}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute">
+<defs>
+<symbol id="back" viewBox="0 0 24 24"><path d="M20 12H5M11 5.5 4.5 12l6.5 6.5"/></symbol>
+<symbol id="cog" viewBox="0 0 24 24"><path d="M9.72 5.38 L10.33 2.55 L13.67 2.55 L14.28 5.38 L16.59 6.72 L19.35 5.83 L21.02 8.72 L18.87 10.66 L18.87 13.34 L21.02 15.28 L19.35 18.17 L16.59 17.28 L14.28 18.62 L13.67 21.45 L10.33 21.45 L9.72 18.62 L7.41 17.28 L4.65 18.17 L2.98 15.28 L5.13 13.34 L5.13 10.66 L2.98 8.72 L4.65 5.83 L7.41 6.72 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/>
+</symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></symbol>
+<symbol id="sort" viewBox="0 0 24 24"><path d="M7,19V5M3.5,8.5L7,5l3.5,3.5M17,5v14M13.5,15.5L17,19l3.5,-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+<symbol id="more" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12,3l8,3v6c0,5 -3.5,8 -8,9c-4.5,-1 -8,-4 -8,-9V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M9,12l2,2l4,-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+<symbol id="claim" viewBox="0 0 24 24"><path d="M14.7,6.3a1,1 0,0 0,0 1.4l1.6,1.6a1,1 0,0 0,1.4 0l3.77,-3.77a6,6 0,0 1,-7.94 7.94l-6.91,6.91a2.12,2.12 0,0 1,-3 -3l6.91,-6.91a6,6 0,0 1,7.94 -7.94l-3.76,3.76z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+<symbol id="receipt" viewBox="0 0 24 24"><path d="M6,3h12v18l-2,-1.5l-2,1.5l-2,-1.5l-2,1.5l-2,-1.5l-2,1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M9,8h6M9,12h6M9,16h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+<symbol id="stats" viewBox="0 0 24 24"><path d="M4,20V10M10,20V4M16,20v-7M22,20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+<symbol id="edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M 6 9 a 6 6 0 0 1 12 0 c 0 6 2.5 7.5 2.5 7.5 h -17 S 6 15 6 9 z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 10 20 a 2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+<symbol id="cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="scan" viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M7 12h10"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+<symbol id="sync" viewBox="0 0 24 24"><path d="M 20 12 a 8 8 0 0 1 -14 5.3 M 4 12 a 8 8 0 0 1 14 -5.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 18 3 v 4 h -4 M 6 21 v -4 h 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+<symbol id="connect" viewBox="0 0 24 24"><path d="M19.4 9.2a8 8 0 0 0 -13.6 -2.9 M4.6 14.8a8 8 0 0 0 13.6 2.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M5.8 2.8v3.5h3.5 M18.2 21.2v-3.5h-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12 8.7l2.6 1v2c0 1.6 -1.1 2.8 -2.6 3.4c-1.5 -0.6 -2.6 -1.8 -2.6 -3.4v-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+<symbol id="data" viewBox="0 0 24 24"><path d="M4.0,5.5 a8.0,2.5 0 1,0 16.0,0 a8.0,2.5 0 1,0 -16.0,0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 4 5.5 v 13 c 0 1.4 3.6 2.5 8 2.5 s 8 -1.1 8 -2.5 v -13 M 4 12 c 0 1.4 3.6 2.5 8 2.5 s 8 -1.1 8 -2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+<symbol id="backup" viewBox="0 0 24 24"><path d="M 12 3 v 12 M 7 10 l 5 5 5 -5 M 5 20 h 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+<symbol id="bin" viewBox="0 0 24 24"><path d="M9,3h6l1,1.5h4a1,1 0 0 1 0,2H4a1,1 0 0 1 0,-2h4zM5.5,8h13l-0.9,11.2A2,2 0 0 1 15.6,21H8.4a2,2 0 0 1 -2,-1.8zM10,10.5a0.8,0.8 0 0 0 -0.8,0.8v6a0.8,0.8 0 0 0 1.6,0v-6A0.8,0.8 0 0 0 10,10.5zM14,10.5a0.8,0.8 0 0 0 -0.8,0.8v6a0.8,0.8 0 0 0 1.6,0v-6A0.8,0.8 0 0 0 14,10.5z" fill="currentColor"/>
+</symbol>
+<symbol id="perm" viewBox="0 0 24 24"><path d="M 12 3 L 19 6 L 19 11 C 19 15.5 16 19 12 21 C 8 19 5 15.5 5 11 L 5 6 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 9 12 l 2 2 l 4 -4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+<symbol id="brush" viewBox="0 0 24 24"><path d="M19.5 3.5l-8.2 8.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M11.3 11.7c-2.3 -0.3 -4.3 1.4 -4.3 3.8c0 1.7 -1 3 -2.5 3.8c3.2 1 6.6 0.4 8.3 -1.5c1.4 -1.6 1.3 -4 -1.5 -6.1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+<symbol id="a11y" viewBox="0 0 24 24"><path d="M10.2,4.5 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 5 8 l 7 1.5 L 19 8 M 12 9.5 V 14 l -3 6 M 12 14 l 3 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+<symbol id="globe" viewBox="0 0 24 24"><path d="M12,2a10,10 0 1 0 0,20 10,10 0 1 0 0,-20zM12,4c0.9,1.2 1.6,2.9 1.9,5H10.1C10.4,6.9 11.1,5.2 12,4zM9.3,4.5C8.8,5.8 8.4,7.3 8.2,9H5.1A8,8 0 0 1 9.3,4.5zM14.7,4.5A8,8 0 0 1 18.9,9h-3.1C15.6,7.3 15.2,5.8 14.7,4.5zM4.3,11h3.8a17,17 0 0 0 0,2H4.3A8,8 0 0 1 4.3,11zM10,11h4a15,15 0 0 1 0,2h-4a15,15 0 0 1 0,-2zM15.9,11h3.8a8,8 0 0 1 0,2h-3.8a17,17 0 0 0 0,-2zM5.1,15h3.1c0.2,1.7 0.6,3.2 1.1,4.5A8,8 0 0 1 5.1,15zM10.1,15h3.8c-0.3,2.1 -1,3.8 -1.9,5C11.1,18.8 10.4,17.1 10.1,15zM15.8,15h3.1a8,8 0 0 1 -4.2,4.5C15.2,18.2 15.6,16.7 15.8,15z" fill="currentColor"/>
+</symbol>
+<symbol id="ruler" viewBox="0 0 24 24"><rect x="2.5" y="7.5" width="19" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M7 7.5v3.5 M12 7.5v4.5 M17 7.5v3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+</symbol>
+<symbol id="lock" viewBox="0 0 24 24"><path d="M7.0,11.0 h10.0 a2.0,2.0 0 0,1 2.0,2.0 v6.0 a2.0,2.0 0 0,1 -2.0,2.0 h-10.0 a2.0,2.0 0 0,1 -2.0,-2.0 v-6.0 a2.0,2.0 0 0,1 2.0,-2.0 z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 8 11 V 8 a 4 4 0 0 1 8 0 v 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+<symbol id="help" viewBox="0 0 24 24"><path d="M3.0,12.0 a9.0,9.0 0 1,0 18.0,0 a9.0,9.0 0 1,0 -18.0,0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 9.5 9 a 2.5 2.5 0 1 1 3.5 2.3 c -.6 .3 -1 .8 -1 1.5 v .7 M 12 17 v .5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+<symbol id="fb" viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2H9l-4 4v-4a2 2 0 0 1 -2 -2V5a2 2 0 0 1 2 -2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12 7v4 M12 14h0.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+<symbol id="info" viewBox="0 0 24 24"><path d="M3.0,12.0 a9.0,9.0 0 1,0 18.0,0 a9.0,9.0 0 1,0 -18.0,0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 12 11 v 6 M 12 7.5 v .5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+<symbol id="rotate" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7L4 8.5M4 4v4.5h4.5"/></symbol>
+<symbol id="crop" viewBox="0 0 24 24"><path d="M6 2v16h16M2 6h16v16"/></symbol>
+<symbol id="addpage" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M12 10v7M8.5 13.5h7"/></symbol>
+<symbol id="retake" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><path d="M9 13a3 3 0 1 0 1-2.2M9 9v2h2"/></symbol>
+<symbol id="open" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></symbol>
+<symbol id="checklist" viewBox="0 0 24 24">
+  <path d="M 3 6 l 2 2 3 -3 M 3 13 l 2 2 3 -3 M 11 7 h 10 M 11 14 h 10 M 11 20 h 10 M 4 20 h 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+</symbol></defs></svg>
+
+<!-- 1 WARRANTIES -->
+<div class="ph" id="s-warranties">
+ <div class="top"><div class="sb"><span>9:30</span><span>▾◢ ▮</span></div>
+  <div class="tb"><div class="ttl"><h1>Warranties</h1><div class="sub">5 warranties</div></div>
+   <div class="ib"><svg><use href="#sort"/></svg></div><div class="ib"><svg><use href="#cog"/></svg></div></div>
+  <div class="search"><svg><use href="#search"/></svg>Search warranties</div>
+  <div class="chips"><div class="chip on">All</div><div class="chip">Ending soon</div><div class="chip">Covered</div><div class="chip">Ended</div><div class="chip">For life</div></div>
+ </div>
+ <div class="body">
+  <div class="lbl">Ending soon</div>
+  <div class="card wc"><div class="pic" style="background:#DCE6F2"><svg><use href="#shield"/></svg></div><div><div class="wn">Washing machine</div><div class="ws">Fisher &amp; Paykel WH1060SG1</div><div class="wl" style="color:var(--soon)">Ends in 15 days · Household</div></div></div>
+  <div class="lbl">Covered</div>
+  <div class="card wc"><div class="pic" style="background:#D7EBD8"><svg><use href="#shield"/></svg></div><div><div class="wn">Kettle</div><div class="ws">Breville BKE830</div><div class="wl" style="color:var(--ok)">Ends in 11 months</div></div></div>
+  <div class="card wc"><div class="pic" style="background:#E9DDF1"><svg><use href="#shield"/></svg></div><div><div class="wn">65" TV</div><div class="ws">Samsung QA65Q80DAWXXY</div><div class="wl" style="color:var(--ok)">Ends in 22 months · Emily's</div></div></div>
+  <div class="card wc"><div class="pic" style="background:#D8E7F7"><svg><use href="#shield"/></svg></div><div><div class="wn">Mattress</div><div class="ws">Koala</div><div class="wl" style="color:var(--ok)">Ends in 8 years</div></div></div>
+  <div class="lbl">Ended</div>
+  <div class="card wc"><div class="pic" style="background:#F2E5C9"><svg><use href="#shield"/></svg></div><div><div class="wn">Cordless drill kit</div><div class="ws">Ryobi R18DDBL-220S</div><div class="wl" style="color:var(--end)">Ended 17 months ago · 1 open claim</div></div></div>
+ </div>
+ <div class="fab"><svg><use href="#plus"/></svg></div>
+ <div class="bb"><div class="tab on"><div class="pill"><svg><use href="#shield"/></svg></div>Warranties</div><div class="tab"><div class="pill"><svg><use href="#claim"/></svg></div>Claims</div><div class="tab"><div class="pill"><svg><use href="#receipt"/></svg></div>Receipts</div><div class="tab"><div class="pill"><svg><use href="#stats"/></svg></div>Stats</div></div>
+</div>
+
+<!-- 2 WARRANTY -->
+<div class="ph" id="s-warranty">
+ <div class="top"><div class="sb"><span>9:30</span><span>▾◢ ▮</span></div>
+  <div class="tb back"><div class="ib"><svg><use href="#back"/></svg></div><div class="ttl"><h1>Washing machine</h1><div class="sub">Household</div></div>
+   <div class="ib"><svg><use href="#edit"/></svg></div><div class="ib"><svg><use href="#share"/></svg></div><div class="ib"><svg><use href="#more"/></svg></div></div>
+ </div>
+ <div class="body" style="padding-top:12px">
+  <div class="card wc"><div class="pic" style="width:84px;height:84px;border-radius:18px;background:#DCE6F2"><svg style="width:34px;height:34px"><use href="#shield"/></svg></div>
+   <div><span class="pillst" style="background:rgba(242,180,81,.18);color:var(--soon)">Ending soon</span><div class="big">Ends in 15 days</div><div class="ws">Ends 24 December 2026</div><div class="ws">Fisher &amp; Paykel WH1060SG1</div></div></div>
+  <div class="lbl">Details</div>
+  <div class="card" style="padding:6px 16px">
+   <div class="fact"><div class="k">Bought</div><div class="v">24 December 2025</div></div>
+   <div class="fact"><div class="k">Bought from</div><div class="v">The Good Guys</div></div>
+   <div class="fact"><div class="k">Price</div><div class="v">$1,149.00</div></div>
+   <div class="fact"><div class="k">Warranty</div><div class="v">1 year · Manufacturer</div></div>
+  </div>
+  <div class="card row"><svg class="i"><use href="#bell"/></svg><div class="rt"><b>Reminders</b><span>The usual · 30 and 7 days before</span></div><svg class="chev"><use href="#chev"/></svg></div>
+  <div class="lbl">Receipts and files</div>
+  <div class="grid">
+   <div class="tile"><div class="thumb"><div class="paper"><i></i><i></i><i class="s"></i><i></i><i></i><i class="s"></i><i></i></div><div class="badge">Receipt</div></div><b>Receipt</b><span>The Good Guys · 2 pages</span></div>
+   <div class="tile"><div class="thumb" style="background:#3B4250"><div class="badge">Manual</div><svg style="position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;stroke:#C8D1E0;color:#C8D1E0;fill:none;stroke-width:1.6"><use href="#file"/></svg></div><b>Manual</b><span>WH1060SG1 manual.pdf</span></div>
+  </div>
+ </div>
+</div>
+
+<!-- 3 ADD A WARRANTY -->
+<div class="ph" id="s-add">
+ <div class="top"><div class="sb"><span>9:30</span><span>▾◢ ▮</span></div>
+  <div class="tb back"><div class="ib"><svg><use href="#back"/></svg></div><div class="ttl"><h1>Add a warranty</h1></div></div>
+ </div>
+ <div class="body" style="padding-top:12px">
+  <div class="card">
+   <div class="row" style="min-height:0;align-items:flex-start"><svg class="i"><use href="#search"/></svg><div class="rt"><b>Find my product</b><span>Paste the shop's page for it and the details fill themselves in. Check them over before you save.</span></div></div>
+   <div class="field" style="margin-top:12px"><div class="k">The product's web page</div><div class="box h">https://www.shop.com.au/product…</div></div>
+   <div class="two"><div class="btn f"><svg><use href="#search"/></svg>Fill in</div><div class="btn o"><svg><use href="#copy"/></svg>Paste link</div></div>
+   <div style="margin:12px 4px 2px" class="link">No link? Search the web for it</div>
+  </div>
+  <div class="note">Only a name is needed. Everything else can be filled in now or later.</div>
+  <div class="lbl">What</div>
+  <div class="card">
+   <div class="field"><div class="k">What is it?</div><div class="box h">Washing machine, laptop, drill…</div></div>
+   <div class="two"><div class="field"><div class="k">Brand</div><div class="box"></div></div><div class="field"><div class="k">Model</div><div class="box"></div></div></div>
+   <div class="field"><div class="k">Serial numbers</div><div class="box h">Commas between more than one</div></div>
+  </div>
+ </div>
+ <div class="pin"><div class="btn f"><svg><use href="#plus" style="display:none"/></svg>Save</div></div>
+</div>
+
+<!-- 4 CLAIMS -->
+<div class="ph" id="s-claims">
+ <div class="top"><div class="sb"><span>9:30</span><span>▾◢ ▮</span></div>
+  <div class="tb"><div class="ttl"><h1>Claims</h1><div class="sub">1 open claim</div></div><div class="ib"><svg><use href="#cog"/></svg></div></div>
+  <div class="search"><svg><use href="#search"/></svg>Search claims</div>
+  <div class="chips"><div class="chip on">Open</div><div class="chip">Closed</div><div class="chip">All</div></div>
+ </div>
+ <div class="body">
+  <div class="lbl">Open</div>
+  <div class="card row" style="align-items:flex-start"><svg class="i" style="margin-top:2px"><use href="#claim"/></svg><div class="rt"><b>Cordless drill kit</b><span>19 November 2026 · RY-55821 · Chuck slips under load.</span><div style="font-size:12.5px;color:var(--soon);font-weight:700;margin-top:3px">Chase it up 3 December</div></div><span class="pillst" style="background:rgba(242,180,81,.18);color:var(--soon)">In progress</span></div>
+  <div class="lbl">Closed</div>
+  <div class="card row" style="align-items:flex-start"><svg class="i" style="margin-top:2px"><use href="#claim"/></svg><div class="rt"><b>Kettle</b><span>2 March 2026 · BV-10427 · Lid hinge cracked.</span></div><span class="pillst" style="background:rgba(87,201,143,.16);color:var(--ok)">Resolved</span></div>
+  <div class="note" style="text-align:center;margin-top:14px">Hold a claim to select it.</div>
+ </div>
+ <div class="fab"><svg><use href="#plus"/></svg></div>
+ <div class="bb"><div class="tab"><div class="pill"><svg><use href="#shield"/></svg></div>Warranties</div><div class="tab on"><div class="pill"><svg><use href="#claim"/></svg></div>Claims</div><div class="tab"><div class="pill"><svg><use href="#receipt"/></svg></div>Receipts</div><div class="tab"><div class="pill"><svg><use href="#stats"/></svg></div>Stats</div></div>
+</div>
+
+<!-- 5 CLAIM -->
+<div class="ph" id="s-claim">
+ <div class="top"><div class="sb"><span>9:30</span><span>▾◢ ▮</span></div>
+  <div class="tb back"><div class="ib"><svg><use href="#back"/></svg></div><div class="ttl"><h1>Claim</h1><div class="sub">Cordless drill kit</div></div><div class="ib"><svg><use href="#more"/></svg></div></div>
+ </div>
+ <div class="body" style="padding-top:6px">
+  <div class="lbl">How it's going</div>
+  <div class="chips" style="padding:0 2px;flex-wrap:wrap"><div class="chip o">Submitted</div><div class="chip oo">In progress</div><div class="chip o">Approved</div><div class="chip o">Denied</div><div class="chip o">Resolved</div><div class="chip o">Cancelled</div></div>
+  <div class="card" style="margin-top:12px">
+   <div class="two"><div class="field"><div class="k">Claimed on</div><div class="box">19 Nov 2026</div></div><div class="field"><div class="k">Chase it up on</div><div class="box">3 Dec 2026</div></div></div>
+   <div class="field"><div class="k">Claim or case number</div><div class="box">RY-55821</div></div>
+   <div class="field" style="margin:0"><div class="k">What's wrong</div><div class="box" style="height:70px;align-items:flex-start;padding-top:12px">Chuck slips under load. Spoke to Ben at Bunnings Aitkenvale.</div></div>
+  </div>
+  <div class="lbl">Receipts and files</div>
+  <div class="card row"><svg class="i"><use href="#file"/></svg><div class="rt"><b>Service report.pdf</b><span>Document · 220 KB</span></div></div>
+  <div class="link" style="margin:6px 6px">+ Add a document</div>
+ </div>
+ <div class="pin"><div class="btn f">Save</div></div>
+</div>
+
+<!-- 6 RECEIPTS -->
+<div class="ph" id="s-receipts">
+ <div class="top"><div class="sb"><span>9:30</span><span>▾◢ ▮</span></div>
+  <div class="tb"><div class="ttl"><h1>Receipts</h1><div class="sub">9 files</div></div><div class="ib"><svg><use href="#cog"/></svg></div></div>
+  <div class="search"><svg><use href="#search"/></svg>Search receipts</div>
+  <div class="chips"><div class="chip on">Receipts</div><div class="chip">Photos</div><div class="chip">Manuals</div><div class="chip">All files</div></div>
+ </div>
+ <div class="body">
+  <div class="lbl">Not on a warranty yet</div>
+  <div class="grid">
+   <div class="tile"><div class="thumb"><div class="paper"><i></i><i class="s"></i><i></i><i></i><i class="s"></i><i></i></div></div><b>JB Hi-Fi</b><span>12 Dec 2026 · $279.00</span></div>
+   <div class="tile"><div class="thumb"><div class="paper"><i class="s"></i><i></i><i></i><i></i><i class="s"></i></div></div><b>Bunnings</b><span>9 Dec 2026 · $64.98</span></div>
+  </div>
+  <div class="note">Tap one to see it, then Put it on a warranty.</div><div class="lbl">On a warranty</div>
+  <div class="grid">
+   <div class="tile"><div class="thumb"><div class="paper"><i></i><i></i><i class="s"></i><i></i><i></i><i class="s"></i><i></i></div></div><b>Washing machine</b><span>The Good Guys · 24 Dec 2025 · $1,149.00</span></div>
+   <div class="tile"><div class="thumb"><div class="paper"><i class="s"></i><i></i><i></i><i class="s"></i><i></i></div></div><b>Kettle</b><span>Myer · 3 Nov 2025 · $199.00</span></div>
+  </div>
+ </div>
+ <div class="fab"><svg><use href="#plus"/></svg></div>
+ <div class="bb"><div class="tab"><div class="pill"><svg><use href="#shield"/></svg></div>Warranties</div><div class="tab"><div class="pill"><svg><use href="#claim"/></svg></div>Claims</div><div class="tab on"><div class="pill"><svg><use href="#receipt"/></svg></div>Receipts</div><div class="tab"><div class="pill"><svg><use href="#stats"/></svg></div>Stats</div></div>
+</div>
+
+<!-- 7 RECEIPT VIEWER -->
+<div class="ph" id="s-viewer">
+ <div class="top"><div class="sb"><span>9:30</span><span>▾◢ ▮</span></div>
+  <div class="tb back"><div class="ib"><svg><use href="#back"/></svg></div><div class="ttl"><h1>Receipt</h1><div class="sub">Washing machine</div></div><div class="ib"><svg><use href="#share"/></svg></div><div class="ib"><svg><use href="#more"/></svg></div></div>
+ </div>
+ <div class="body" style="padding:16px 14px 0">
+  <div style="height:440px;background:#111;border-radius:18px;position:relative;overflow:hidden">
+   <div style="position:absolute;left:58px;right:58px;top:18px;bottom:18px;background:#fff;padding:18px 16px;color:#222;font:11px/1.55 'Roboto Mono',monospace">
+    <div style="text-align:center;font-weight:700;font-size:13px">THE GOOD GUYS</div><div style="text-align:center">Aitkenvale QLD</div><br>
+    <div>24/12/2025 14:02</div><br>
+    <div style="display:flex;justify-content:space-between"><span>F&amp;P WH1060SG1</span><span>1149.00</span></div>
+    <div style="display:flex;justify-content:space-between"><span>Delivery</span><span>0.00</span></div><br>
+    <div style="display:flex;justify-content:space-between;font-weight:700"><span>TOTAL</span><span>$1149.00</span></div>
+    <div style="display:flex;justify-content:space-between"><span>GST incl.</span><span>104.45</span></div><br>
+    <div style="text-align:center">Keep this receipt for warranty</div>
+   </div>
+  </div>
+  <div style="text-align:center;font-size:13px;color:var(--t2);margin:10px 0">Page 1 of 2 · pinch to zoom</div>
+  <div class="card" style="padding:6px 16px">
+   <div class="fact"><div class="k">From</div><div class="v">The Good Guys · 24 December 2025 · $1,149.00</div></div>
+   <div class="row" style="min-height:48px"><svg class="i"><use href="#shield"/></svg><div class="rt"><b style="color:var(--accT)">Go to the warranty</b></div><svg class="chev"><use href="#chev"/></svg></div>
+  </div>
+ </div>
+</div>
+
+<!-- 8 SCAN -->
+<div class="ph" id="s-scan">
+ <div class="top"><div class="sb"><span>9:30</span><span>▾◢ ▮</span></div>
+  <div class="tb back"><div class="ib"><svg><use href="#back"/></svg></div><div class="ttl"><h1>Scan a receipt</h1><div class="sub">Page 1 of 1 · edges found</div></div></div>
+ </div>
+ <div class="body" style="padding:16px 14px 0">
+  <div style="height:430px;border-radius:18px;position:relative;overflow:hidden;background:linear-gradient(135deg,#5a4a3a,#3b3027)">
+   <div style="position:absolute;left:86px;top:40px;width:200px;height:340px;background:#f4f1ea;transform:rotate(-6deg);box-shadow:0 4px 12px rgba(0,0,0,.4)">
+    <div style="padding:18px 14px"><i style="display:block;height:5px;background:#bbb;margin:8px 0"></i><i style="display:block;height:5px;background:#bbb;margin:8px 0;width:60%"></i><i style="display:block;height:5px;background:#bbb;margin:8px 0"></i><i style="display:block;height:5px;background:#bbb;margin:8px 0"></i><i style="display:block;height:5px;background:#bbb;margin:8px 0;width:50%"></i></div></div>
+   <svg viewBox="0 0 362 430" style="position:absolute;inset:0;width:100%;height:100%"><polygon points="70,58 268,37 304,374 106,395" fill="rgba(124,196,172,.14)" stroke="#7CC4AC" stroke-width="3"/>
+   <g fill="#fff" stroke="#2F5D50" stroke-width="3"><circle cx="70" cy="58" r="11"/><circle cx="268" cy="37" r="11"/><circle cx="304" cy="374" r="11"/><circle cx="106" cy="395" r="11"/></g></svg>
+  </div>
+  <div class="note" style="text-align:center">Drag a corner to fit the receipt's edge.</div>
+  <div style="display:flex;justify-content:space-around;margin:12px 0">
+   <div style="text-align:center;font-size:12.5px;color:var(--t2)"><div class="ib" style="margin:auto"><svg style="stroke:var(--accT);color:var(--accT)"><use href="#rotate"/></svg></div>Turn</div>
+   <div style="text-align:center;font-size:12.5px;color:var(--t2)"><div class="ib" style="margin:auto"><svg style="stroke:var(--accT);color:var(--accT)"><use href="#crop"/></svg></div>Whole photo</div>
+   <div style="text-align:center;font-size:12.5px;color:var(--t2)"><div class="ib" style="margin:auto"><svg style="stroke:var(--accT);color:var(--accT)"><use href="#addpage"/></svg></div>Add a page</div>
+   <div style="text-align:center;font-size:12.5px;color:var(--t2)"><div class="ib" style="margin:auto"><svg style="stroke:var(--accT);color:var(--accT)"><use href="#retake"/></svg></div>Take again</div>
+  </div>
+ </div>
+ <div class="pin"><div class="btn f">Keep this receipt</div></div>
+</div>
+
+<!-- 9 STATS -->
+<div class="ph" id="s-stats">
+ <div class="top"><div class="sb"><span>9:30</span><span>▾◢ ▮</span></div>
+  <div class="tb"><div class="ttl"><h1>Stats</h1></div><div class="ib"><svg><use href="#cog"/></svg></div></div>
+ </div>
+ <div class="body" style="padding-top:12px">
+  <div class="grid">
+   <div class="stat"><b style="color:var(--ok)">3</b><span>Covered</span></div><div class="stat"><b style="color:var(--soon)">1</b><span>Ending soon</span></div>
+   <div class="stat"><b style="color:var(--end)">1</b><span>Ended</span></div><div class="stat"><b style="color:var(--soon)">1</b><span>Open claims</span></div>
+  </div>
+  <div class="lbl">Still covered</div>
+  <div class="card"><div style="font-size:24px;font-weight:700">$5,013.00</div><div class="ws">What the things still under warranty cost, together.</div></div>
+  <div class="lbl">Ending in the next 12 months</div>
+  <div class="card"><div class="bars">
+   <div>1<i style="height:70px"></i>Dec</div><div><i class="z" style="height:3px"></i>Jan</div><div><i class="z" style="height:3px"></i>Feb</div><div><i class="z" style="height:3px"></i>Mar</div><div><i class="z" style="height:3px"></i>Apr</div><div><i class="z" style="height:3px"></i>May</div><div><i class="z" style="height:3px"></i>Jun</div><div><i class="z" style="height:3px"></i>Jul</div><div><i class="z" style="height:3px"></i>Aug</div><div><i class="z" style="height:3px"></i>Sep</div><div>1<i style="height:70px"></i>Oct</div><div><i class="z" style="height:3px"></i>Nov</div>
+  </div></div>
+  <div class="lbl">By category</div>
+  <div class="card"><div class="br"><span class="n">Laundry</span><span class="tr"><i style="width:100%"></i></span><b>1</b></div><div class="br"><span class="n">TV and audio</span><span class="tr"><i style="width:100%"></i></span><b>1</b></div></div>
+ </div>
+ <div class="bb"><div class="tab"><div class="pill"><svg><use href="#shield"/></svg></div>Warranties</div><div class="tab"><div class="pill"><svg><use href="#claim"/></svg></div>Claims</div><div class="tab"><div class="pill"><svg><use href="#receipt"/></svg></div>Receipts</div><div class="tab on"><div class="pill"><svg><use href="#stats"/></svg></div>Stats</div></div>
+</div>
+
+<!-- 10 FIRST OPEN -->
+<div class="ph" id="s-first">
+ <div class="sb"><span>9:30</span><span>▾◢ ▮</span></div>
+ <div style="flex:1;display:flex;flex-direction:column;align-items:center;padding:110px 30px 0;text-align:center">
+  <img src="Plenty Warranty.svg" style="width:104px;height:104px">
+  <div style="font-size:26px;font-weight:700;margin-top:20px">Plenty Warranty</div>
+  <div style="font-size:15.5px;color:var(--t2);margin-top:12px;line-height:1.5">Your warranties, receipts and claims stay on this phone, and on your own Plenty Connect server if you join one. No account, no ads, no tracking.</div>
+ </div>
+ <div style="padding:0 24px 40px;display:flex;flex-direction:column;gap:12px">
+  <div class="btn f">Start fresh</div><div class="btn o">Bring in a backup</div><div class="btn o">Join Plenty Connect</div>
+  <div class="link" style="text-align:center;margin-top:6px">Read the privacy policy</div>
+ </div>
+</div>
+
+<!-- 11 SETTINGS MAIN -->
+<div class="ph tall" id="s-settings">
+ <div class="top"><div class="sb"><span>9:30</span><span>▾◢ ▮</span></div>
+  <div class="tb back"><div class="ib"><svg><use href="#back"/></svg></div><div class="ttl"><h1>Settings</h1></div></div>
+  <div class="search"><svg><use href="#search"/></svg>Search settings</div>
+ </div>
+ <div class="body" style="padding-bottom:30px">
+  <div class="hcard"><div class="ic" style="background:var(--app)"><svg><use href="#shield"/></svg></div><b>Warranty</b><span>Warranties, receipts, reminders, your data and sync</span></div>
+  <div class="scard"><div class="srow"><div class="sico"><svg><use href="#connect"/></svg></div><div class="t">Plenty Connect</div><svg class="chev"><use href="#chev"/></svg></div><div class="srow"><div class="sico"><svg><use href="#sync"/></svg></div><div class="t">Other ways to sync</div><svg class="chev"><use href="#chev"/></svg></div></div>
+  <div class="scard"><div class="srow"><div class="sico"><svg><use href="#data"/></svg></div><div class="t">Your data</div><svg class="chev"><use href="#chev"/></svg></div><div class="srow"><div class="sico"><svg><use href="#backup"/></svg></div><div class="t">Backups</div><svg class="chev"><use href="#chev"/></svg></div><div class="srow"><div class="sico"><svg><use href="#bin"/></svg></div><div class="t">Recycle bin</div><svg class="chev"><use href="#chev"/></svg></div></div>
+  <div class="slbl">Warranty</div>
+  <div class="scard"><div class="srow"><div class="sico"><svg><use href="#checklist"/></svg></div><div class="t">New warranties</div><svg class="chev"><use href="#chev"/></svg></div><div class="srow"><div class="sico"><svg><use href="#sort"/></svg></div><div class="t">Warranty list</div><svg class="chev"><use href="#chev"/></svg></div><div class="srow"><div class="sico"><svg><use href="#receipt"/></svg></div><div class="t">Receipts</div><svg class="chev"><use href="#chev"/></svg></div></div>
+  <div class="scard"><div class="srow"><div class="sico"><svg><use href="#bell"/></svg></div><div class="t">Notifications</div><svg class="chev"><use href="#chev"/></svg></div></div>
+  <div class="scard"><div class="srow"><div class="sico"><svg><use href="#perm"/></svg></div><div class="t">Permissions</div><svg class="chev"><use href="#chev"/></svg></div></div>
+  <div class="slbl">Look and feel</div>
+  <div class="scard"><div class="srow"><div class="sico"><svg><use href="#brush"/></svg></div><div class="t">Make it yours</div><svg class="chev"><use href="#chev"/></svg></div><div class="srow"><div class="sico"><svg><use href="#a11y"/></svg></div><div class="t">Accessibility</div><svg class="chev"><use href="#chev"/></svg></div><div class="srow"><div class="sico"><svg><use href="#globe"/></svg></div><div class="t">Language and region</div><svg class="chev"><use href="#chev"/></svg></div><div class="srow"><div class="sico"><svg><use href="#ruler"/></svg></div><div class="t">Format</div><svg class="chev"><use href="#chev"/></svg></div></div>
+  <div class="scard"><div class="srow"><div class="sico"><svg><use href="#lock"/></svg></div><div class="t">Privacy and security</div><svg class="chev"><use href="#chev"/></svg></div></div>
+  <div class="slbl">Help and About</div>
+  <div class="scard"><div class="srow"><div class="sico"><svg><use href="#help"/></svg></div><div class="t">Help</div><svg class="chev"><use href="#chev"/></svg></div><div class="srow"><div class="sico"><svg><use href="#fb"/></svg></div><div class="t">Send feedback</div><svg class="chev"><use href="#chev"/></svg></div><div class="srow"><div class="sico"><svg><use href="#info"/></svg></div><div class="t">About</div><svg class="chev"><use href="#chev"/></svg></div></div>
+ </div>
+</div>
+
+<!-- 12 NOTIFICATIONS -->
+<div class="ph tall" id="s-notify">
+ <div class="top"><div class="sb"><span>9:30</span><span>▾◢ ▮</span></div>
+  <div class="tb back"><div class="ib"><svg><use href="#back"/></svg></div><div class="ttl"><h1>Notifications</h1></div></div>
+  <div class="search"><svg><use href="#search"/></svg>Search settings</div>
+ </div>
+ <div class="body" style="padding-bottom:30px">
+  <div class="hcard"><div class="ic"><svg><use href="#bell"/></svg></div><b>Notifications</b><span>When Plenty Warranty reminds you, and about what</span></div>
+  <div class="slbl">Reminders</div>
+  <div class="scard">
+   <div class="srow"><div class="t">Remind me</div><div class="val">30 and 7 days before</div></div>
+   <div class="srow"><div class="t">At about</div><div class="val">9:00 am</div></div>
+   <div class="srow"><div class="t">On the day it ends</div><div class="sw"></div></div>
+   <div class="srow"><div class="t">Nudge about open claims</div><div class="val">Every 14 days</div></div>
+   <div class="srow"><div class="t">Whose warranties</div><div class="val">Just mine</div></div>
+  </div>
+  <div class="note" style="margin:-2px 8px 8px">A warranty can have its own reminders: open it, then Reminders.</div>
+  <div class="slbl">For everyone (admins)</div>
+  <div class="scard">
+   <div class="srow"><div class="t"><small style="font-size:13px;color:var(--t2)">You're an admin: these are everyone's reminder settings until they change their own.</small></div></div>
+   <div class="srow"><div class="t">Remind me</div><div class="val">30 and 7 days before</div></div>
+   <div class="srow"><div class="t">At about</div><div class="val">9:00 am</div></div>
+   <div class="srow"><div class="t">On the day it ends</div><div class="sw"></div></div>
+   <div class="srow"><div class="t">Nudge about open claims</div><div class="val">Every 14 days</div></div>
+  </div>
+  <div class="scard"><div class="srow"><div class="t">Android's notification settings</div><svg class="chev"><use href="#open"/></svg></div></div>
+ </div>
+</div>
+
+<!-- 13 HOME SCREEN: WIDGET + NOTIFICATION -->
+<div class="ph" id="s-home" style="background:linear-gradient(160deg,#1f2a36,#0d1218)">
+ <div class="sb"><span>9:30</span><span>▾◢ ▮</span></div>
+ <div style="margin:14px 14px 0;background:#1B1B1E;border-radius:22px;padding:14px 16px">
+  <div style="display:flex;align-items:center;gap:10px"><img src="Plenty Warranty.svg" style="width:26px;height:26px"><div style="flex:1"><b style="font-size:14px">Plenty Warranty</b> <span style="font-size:12px;color:var(--t2)">· now</span></div></div>
+  <div style="font-size:15px;font-weight:700;margin-top:8px">Washing machine: warranty ends in 7 days</div>
+  <div style="font-size:13.5px;color:var(--t2);margin-top:2px">It ends on 24 December. If anything's wrong with it, now's the time to claim.</div>
+  <div style="display:flex;gap:22px;margin-top:12px;font-size:14px;font-weight:700;color:var(--accT)"><span>Start a claim</span><span>Add to calendar</span></div>
+ </div>
+ <div style="margin:250px 18px 0;background:var(--app);border-radius:26px;padding:14px 16px 10px">
+  <div style="display:flex;align-items:center;justify-content:space-between"><b style="color:#fff;font-size:16px">Ending soon</b><span style="width:34px;height:34px;border-radius:12px;background:var(--acc);display:flex;align-items:center;justify-content:center"><svg style="width:20px;height:20px;stroke:#fff;color:#fff;fill:none;stroke-width:2.4"><use href="#plus"/></svg></span></div>
+  <div style="background:rgba(0,0,0,.22);border-radius:16px;margin-top:10px;padding:10px 12px;color:#fff"><b style="font-size:14.5px">Washing machine</b><div style="font-size:12.5px;color:#FFD9A0;font-weight:700">Ends in 15 days</div></div>
+  <div style="background:rgba(0,0,0,.22);border-radius:16px;margin-top:8px;padding:10px 12px;color:#fff"><b style="font-size:14.5px">Kettle</b><div style="font-size:12.5px;color:#C9F0D9;font-weight:700">Ends in 11 months</div></div>
+ </div>
+ <div style="position:absolute;left:40px;bottom:50px">
+  <div style="text-align:center;font-size:12px;color:#fff"><img src="Plenty Warranty.svg" style="width:56px;height:56px"><br>Warranty</div>
+ </div>
+ <div style="position:absolute;left:110px;bottom:70px;background:#2B2B30;border-radius:16px;padding:6px 0;width:200px;box-shadow:0 8px 20px rgba(0,0,0,.5)">
+  <div style="padding:9px 14px;font-size:14px">Add a warranty</div><div style="padding:9px 14px;font-size:14px">Add a receipt</div><div style="padding:9px 14px;font-size:14px">Find my product</div>
+ </div>
+</div>
+
+</body></html>
