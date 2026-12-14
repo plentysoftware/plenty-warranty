@@ -244,14 +244,16 @@ pub(crate) fn action(win: &WarrantyWindow, st: &mut Ui, phone: &dyn AppPhone, id
         "phone_sync_now" | "folder_sync_now" => sync_now(win, st, phone),
         "pair_show" => pair_show(phone),
         "pair_scan" => {
-            if !phone.camera_allowed() {
-                phone.ask("camera");
-            }
-            phone.scan_code(
-                &w("plenty_sync_scan_prompt"),
-                Box::new(move |code| {
-                    let Some(code) = code else { return };
-                    later(move |win, _st, phone| pair_scan(win, phone, code));
+            crate::with_camera(
+                phone,
+                Box::new(|phone: &dyn AppPhone| {
+                    phone.scan_code(
+                        &w("plenty_sync_scan_prompt"),
+                        Box::new(move |code| {
+                            let Some(code) = code else { return };
+                            later(move |win, _st, phone| pair_scan(win, phone, code));
+                        }),
+                    );
                 }),
             );
         }

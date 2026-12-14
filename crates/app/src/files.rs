@@ -123,14 +123,16 @@ pub(crate) fn scan(win: &WarrantyWindow, _st: &mut Ui, phone: &dyn AppPhone) {
 }
 
 fn take_for_scan(win: &WarrantyWindow, phone: &dyn AppPhone, keep_pages: bool) {
-    if !phone.camera_allowed() {
-        phone.ask("camera");
-    }
     let weak = win.as_weak();
-    phone.take_photo(Box::new(move |got| {
-        let Some(bytes) = got else { return };
-        start_scan(weak, bytes, keep_pages);
-    }));
+    crate::with_camera(
+        phone,
+        Box::new(move |phone: &dyn AppPhone| {
+            phone.take_photo(Box::new(move |got| {
+                let Some(bytes) = got else { return };
+                start_scan(weak, bytes, keep_pages);
+            }));
+        }),
+    );
 }
 
 /// A photo in hand: made a phone-screen size to fit the corners on, edges looked for.
@@ -927,12 +929,20 @@ pub(crate) fn settings_action(
                 }),
             );
         }
-        "wr_to_sheet" | "wr_to_backup" | "wr_to_pdf" | "choose_export" => {
-            let id = if id == "choose_export" {
-                "wr_to_backup"
-            } else {
-                id
-            };
+        // Choose what to export: which kind of file (a backup, the spreadsheet or the list on paper), then as each
+        // of Save out's rows (the Pixel check, 15 Dec 2026: it went straight to a backup)
+        "choose_export" => choose(
+            win,
+            st,
+            "export_kind",
+            &w("wr_export_pick_title"),
+            ["wr_to_backup", "wr_to_sheet", "wr_to_pdf"]
+                .iter()
+                .map(|k| ((*k).to_string(), w(k)))
+                .collect(),
+            "wr_to_backup",
+        ),
+        "wr_to_sheet" | "wr_to_backup" | "wr_to_pdf" => {
             if phone.has_backup_password() && id != "wr_to_pdf" {
                 st.pending_export = Some(id.into());
                 crate::confirm(
@@ -1007,24 +1017,26 @@ pub(crate) fn menu_picked(
             match v {
                 "scan" => scan(win, st, phone),
                 "photo" => {
-                    if !phone.camera_allowed() {
-                        phone.ask("camera");
-                    }
                     let weak = win.as_weak();
-                    phone.take_photo(Box::new(move |got| {
-                        if let Some(bytes) = got {
-                            hand_in(
-                                &weak,
-                                "add:",
-                                vec![Picked {
-                                    bytes,
-                                    name: String::new(),
-                                    mime: "image/jpeg".into(),
-                                    address: String::new(),
-                                }],
-                            );
-                        }
-                    }));
+                    crate::with_camera(
+                        phone,
+                        Box::new(move |phone: &dyn AppPhone| {
+                            phone.take_photo(Box::new(move |got| {
+                                if let Some(bytes) = got {
+                                    hand_in(
+                                        &weak,
+                                        "add:",
+                                        vec![Picked {
+                                            bytes,
+                                            name: String::new(),
+                                            mime: "image/jpeg".into(),
+                                            address: String::new(),
+                                        }],
+                                    );
+                                }
+                            }));
+                        }),
+                    );
                 }
                 _ => {
                     let weak = win.as_weak();
@@ -1180,6 +1192,9 @@ pub(crate) fn chose(
     match what {
         "which_warranty" => which_chosen(win, st, phone, v),
         "file_kind" => kind_chosen(win, st, phone, v),
+        "export_kind" => {
+            settings_action(win, st, phone, v);
+        }
         _ => return false,
     }
     true

@@ -22,7 +22,9 @@
         android:appCategory="productivity">
         <!-- the Rust library plenty-shell loads when the app isn't open (reminders, the widget, the door, sync) -->
         <meta-data android:name="org.plentysoftware.rust_lib" android:value="plenty_warranty" />
-        <activity android:name="android.app.NativeActivity" android:exported="true" android:label="@string/app_home_name"
+        <!-- plenty-shell's PlentyActivity: Android's NativeActivity, which also keeps a page or receipts shared while the
+             app is already open (plain NativeActivity drops them) -->
+        <activity android:name="org.plentysoftware.shell.PlentyActivity" android:exported="true" android:label="@string/app_home_name"
             android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|density|fontScale|uiMode">
             <meta-data android:name="android.app.lib_name" android:value="plenty_warranty" />
@@ -30,7 +32,7 @@
         <!-- 0.20.4's main activity's name, kept so home-screen icons keep working; receipts and shop pages shared from
              other apps come in here (0.20.4's filters) -->
         <activity-alias android:name="org.plentysoftware.warranty.MainActivity" android:exported="true"
-            android:label="@string/app_home_name" android:targetActivity="android.app.NativeActivity">
+            android:label="@string/app_home_name" android:targetActivity="org.plentysoftware.shell.PlentyActivity">
             <meta-data android:name="android.app.lib_name" android:value="plenty_warranty" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

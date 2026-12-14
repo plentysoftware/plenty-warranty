@@ -524,9 +524,13 @@ pub fn privacy(k: &Kept, online: &[Row]) -> Page {
     p
 }
 
-/// Privacy's Going online rows.
+/// Privacy's Going online rows: each address the app can reach (handover §3), and what for.
 pub fn online() -> Vec<Row> {
-    vec![make::note(&w("wr_find_info"))]
+    vec![
+        make::note(&w("wr_online_connect")),
+        make::note(&w("wr_online_find")),
+        make::note(&w("wr_online_warracker")),
+    ]
 }
 
 /// What this app sends, for Plenty Connect's page: (kind, words, on).

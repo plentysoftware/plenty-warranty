@@ -341,6 +341,24 @@ impl crate::AppPhone for Android<'static> {
             then,
         );
     }
+    fn pdf_first_page(
+        &self,
+        path: PathBuf,
+        width: u32,
+        then: Box<dyn FnOnce(Option<crate::PagePicture>) + Send>,
+    ) {
+        let p = self.0;
+        std::thread::spawn(move || {
+            // a path in the app's own files: the shell opens it as it is (no copy)
+            let address = path.display().to_string();
+            let got = plenty_shell::pdf::sizes(p, &address)
+                .ok()
+                .filter(|s| !s.is_empty())
+                .and_then(|_| plenty_shell::pdf::page(p, &address, 0, width).ok())
+                .map(|pic| (pic.width, pic.height, pic.pixels));
+            then(got);
+        });
+    }
     fn pdf_pages(
         &self,
         bytes: Vec<u8>,
@@ -430,6 +448,9 @@ impl crate::AppPhone for Android<'static> {
     }
     fn handed_text(&self) -> Option<String> {
         plenty_shell::widget::opened_text(self.0)
+    }
+    fn new_opening(&self) -> Option<Option<String>> {
+        plenty_shell::widget::took_new_intent(self.0).then(|| opened_place(self.0))
     }
     fn has_backup_password(&self) -> bool {
         plenty_shell::secret::has_backup_password(self.0)
@@ -779,6 +800,20 @@ impl plenty_sync::family::Door for WarrantyDoor<'_> {
     }
 }
 
+/// Where the screen's intent asks the app to open (`crate::open_at`'s places, a join link, Settings), or None.
+fn opened_place(phone: &ShellPhone) -> Option<String> {
+    plenty_shell::widget::opened_at(phone, &[])
+        .or_else(|| {
+            plenty_shell::widget::opened_link(phone, "plentyconnect")
+                .map(|l| format!("{}{l}", crate::JOIN_PLACE))
+        })
+        .or_else(|| {
+            (plenty_shell::widget::opened_action(phone).as_deref()
+                == Some(plenty_shell::widget::SETTINGS_ACTION))
+            .then(|| crate::SETTINGS_PLACE.to_string())
+        })
+}
+
 fn door_hook(p: &ShellPhone) -> Option<Box<dyn plenty_sync::family::Door + '_>> {
     Some(Box::new(WarrantyDoor(p)))
 }
@@ -806,16 +841,7 @@ fn android_main(app: slint::android::AndroidApp) {
     };
     channels(phone);
     let files = phone.files();
-    let opened = plenty_shell::widget::opened_at(phone, &[])
-        .or_else(|| {
-            plenty_shell::widget::opened_link(phone, "plentyconnect")
-                .map(|l| format!("{}{l}", crate::JOIN_PLACE))
-        })
-        .or_else(|| {
-            (plenty_shell::widget::opened_action(phone).as_deref()
-                == Some(plenty_shell::widget::SETTINGS_ACTION))
-            .then(|| crate::SETTINGS_PLACE.to_string())
-        });
+    let opened = opened_place(phone);
     if let Ok(w) = WarrantyWindow::new() {
         crate::run(&w, files, Rc::new(Android(phone)), opened);
         let _ = slint::ComponentHandle::run(&w);
