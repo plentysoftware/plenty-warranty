@@ -1,9 +1,9 @@
 # screens-small-phone: success
 
-- commit: 8326969373619065b08d944e6c8d13ced0b21856
+- commit: 9c5f4e2a68372e27d3f2c43e140794544fcb6200
 - ref: main
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/49414374962
-- time: 2026-12-14T23:51:05Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/49438787595
+- time: 2026-12-15T02:23:19Z
 
 ## Errors
 ```
@@ -80,7 +80,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/15/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -93,7 +93,7 @@
 - Settings > Privacy and security > About Hide from screenshots: opened a dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
-- Settings > About > Version, 0.21.0 (8): changed something on the page
+- Settings > About > Version, 0.21.1 (9): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 - Settings > About > Privacy: opened another app (com.android.chrome)
@@ -109,7 +109,7 @@
 - test data from tools/screens_seed.sh: added
 - dark (true black): main screen: opened Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days
 - dark (true black): tab Warranties, tab 1 of 4: opened Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days
-- dark (true black): tab Claims, tab 2 of 4: opened Cordless drill kit. 11/24/2026 · RY-55821 · Chuck slips under load.
+- dark (true black): tab Claims, tab 2 of 4: opened Cordless drill kit. 11/25/2026 · RY-55821 · Chuck slips under load.
 - Settings > Plenty Connect: opened a new screen
 - Settings > Other ways to sync: opened a new screen
 - Settings > Your data: opened a new screen
