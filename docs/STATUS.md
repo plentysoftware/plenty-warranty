@@ -2,7 +2,7 @@
 
 ## Version
 
-Released: **0.21.0 (beta), rewritten in Rust** (15 Dec 2026), VERSION_CODE 8 (APKs 81, 82, 83), on Plenty Core 0.16.0 (dc95225, Warranty's pieces). Before it: 0.20.4 (beta), Kotlin.
+Released: **0.21.1 (beta)** (15 Dec 2026), VERSION_CODE 9 (APKs 91, 92, 93), on Plenty Core 0.16.1 (b3b67c8): four words that showed as their code names (Permissions, Allow notifications, a Your data line, Back) now use Plenty Core's words. Before it: **0.21.0 (beta), rewritten in Rust**, on Plenty Core 0.16.0. Before it: 0.20.4 (beta), Kotlin.
 
 ## The Rust rewrite (branch `rust`)
 
