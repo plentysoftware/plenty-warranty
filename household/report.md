@@ -907,7 +907,7 @@ Settings > About > About Fossify
 
 - Settings > About > About Fossify: opened a dialog
 
-- Settings > About > Warracker, by sassanix: the ideas (none of its code): opened another app (com.android.chrome)
+- Settings > About > Warracker, by sassanix: the ideas (none of its code): opened a web page in the browser
 
 - Settings > About > schema.org Product (CC BY-SA 3.0), for Find my product: opened another app (com.android.chrome)
 
@@ -915,7 +915,7 @@ Settings > About > About Fossify
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:CSbryx6DQf3ulxRbgUJ_sN9-bwEnzwuftLBSL8A9sUBQOlQkNA", "dev_b8u_2RUC.", "removed", null], ["s1:q2x6KSLD0giDdfyyvt08q2tICIKZYQJphn00IF2rgGyE_VH90iQ", "dev_e2aSvahI.", "on", null], ["s1:i3ioCGuNm1uvbm6yg7eiaPEty3iFi4sHZZK0B1bTtGqdMc2g0niScZ3m73m14WOYP8nxtfO7", "dev_eBb5yAYa.", "on", null]], "records": {"warranties": {"dev_e2aSvahI.": 1, "dev_eBb5yAYa.": 2}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:3x5msgUQB02dJEVVAqLL7Yz1_HemvXt5ij29gAxF12FSWFnB9g", "dev_qdb1o5yB.", "removed", null], ["s1:hxIUQxk4VvZMQhaHp1cN9JGhidbuaVMzlJ7nFlIgSufQ0_bI3uk", "dev_UFAEsaR4.", "on", null], ["s1:EIva-GNMW9nBL3-AJt1uVrKhFtD32Rc4eCJUDUQgkkt6FkYasii8KRdIsxxyXMfwdANHXkme", "dev_Vkb3-Stl.", "on", null]], "records": {"warranties": {"dev_UFAEsaR4.": 1, "dev_Vkb3-Stl.": 2}}}
 
 ![reinstalled: first open 1](shots/179-reinstalled-first-open-1.png)  
 reinstalled: first open 1
@@ -929,7 +929,7 @@ reinstalled: first open 3
 ![reinstalled: after Use Plenty Connect](shots/182-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["s1:CSbryx6DQf3ulxRbgUJ_sN9-bwEnzwuftLBSL8A9sUBQOlQkNA", "dev_b8u_2RUC.", "removed", null], ["s1:q2x6KSLD0giDdfyyvt08q2tICIKZYQJphn00IF2rgGyE_VH90iQ", "dev_e2aSvahI.", "on", null], ["s1:i3ioCGuNm1uvbm6yg7eiaPEty3iFi4sHZZK0B1bTtGqdMc2g0niScZ3m73m14WOYP8nxtfO7", "dev_eBb5yAYa.", "removed", "dev_CrAZ1PDD05xh"], ["s1:i3ioCGuNm1uvbm6yg7eiaPEty3iFi4sHZZK0B1bTtGqdMc2g0niScZ3m73m14WOYP8nxtfO7", "dev_CrAZ1PDD.", "on", null]], "records": {"warranties": {"dev_CrAZ1PDD.": 2, "dev_e2aSvahI.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:3x5msgUQB02dJEVVAqLL7Yz1_HemvXt5ij29gAxF12FSWFnB9g", "dev_qdb1o5yB.", "removed", null], ["s1:hxIUQxk4VvZMQhaHp1cN9JGhidbuaVMzlJ7nFlIgSufQ0_bI3uk", "dev_UFAEsaR4.", "on", null], ["s1:EIva-GNMW9nBL3-AJt1uVrKhFtD32Rc4eCJUDUQgkkt6FkYasii8KRdIsxxyXMfwdANHXkme", "dev_Vkb3-Stl.", "removed", "dev_lvGSN8KQ9N6j"], ["s1:EIva-GNMW9nBL3-AJt1uVrKhFtD32Rc4eCJUDUQgkkt6FkYasii8KRdIsxxyXMfwdANHXkme", "dev_lvGSN8KQ.", "on", null]], "records": {"warranties": {"dev_UFAEsaR4.": 1, "dev_lvGSN8KQ.": 2}}}
 
 ![reinstalled: main screen](shots/183-reinstalled-main-screen.png)  
 reinstalled: main screen
@@ -943,7 +943,7 @@ left Plenty Connect
 ![join screen](shots/186-join-screen.png)  
 join screen
 
-- left and joined again: {"devices": [["s1:CSbryx6DQf3ulxRbgUJ_sN9-bwEnzwuftLBSL8A9sUBQOlQkNA", "dev_b8u_2RUC.", "removed", null], ["s1:q2x6KSLD0giDdfyyvt08q2tICIKZYQJphn00IF2rgGyE_VH90iQ", "dev_e2aSvahI.", "on", null], ["s1:i3ioCGuNm1uvbm6yg7eiaPEty3iFi4sHZZK0B1bTtGqdMc2g0niScZ3m73m14WOYP8nxtfO7", "dev_eBb5yAYa.", "removed", "dev_CrAZ1PDD05xh"], ["s1:i3ioCGuNm1uvbm6yg7eiaPEty3iFi4sHZZK0B1bTtGqdMc2g0niScZ3m73m14WOYP8nxtfO7", "dev_CrAZ1PDD.", "on", null]], "records": {"warranties": {"dev_CrAZ1PDD.": 2, "dev_e2aSvahI.": 1}}}
+- left and joined again: {"devices": [["s1:3x5msgUQB02dJEVVAqLL7Yz1_HemvXt5ij29gAxF12FSWFnB9g", "dev_qdb1o5yB.", "removed", null], ["s1:hxIUQxk4VvZMQhaHp1cN9JGhidbuaVMzlJ7nFlIgSufQ0_bI3uk", "dev_UFAEsaR4.", "on", null], ["s1:EIva-GNMW9nBL3-AJt1uVrKhFtD32Rc4eCJUDUQgkkt6FkYasii8KRdIsxxyXMfwdANHXkme", "dev_Vkb3-Stl.", "removed", "dev_lvGSN8KQ9N6j"], ["s1:EIva-GNMW9nBL3-AJt1uVrKhFtD32Rc4eCJUDUQgkkt6FkYasii8KRdIsxxyXMfwdANHXkme", "dev_lvGSN8KQ.", "on", null]], "records": {"warranties": {"dev_UFAEsaR4.": 1, "dev_lvGSN8KQ.": 2}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -961,5 +961,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.31.0 on port 8787, data in /tmp/household-qzyU4u
+Plenty Connect 0.31.0 on port 8787, data in /tmp/household-LFJblt
 ```
