@@ -658,7 +658,7 @@ Settings > About > About Privacy
 
 - Settings > About > About Privacy: opened a dialog
 
-- Settings > About > What's new: opened a web page in the browser
+- Settings > About > What's new: opened another app (com.android.chrome)
 
 - Settings > About > Fossify: opened another app (com.android.chrome)
 
@@ -667,7 +667,7 @@ Settings > About > About Fossify
 
 - Settings > About > About Fossify: opened a dialog
 
-- Settings > About > Warracker, by sassanix: the ideas (none of its code): opened another app (com.android.chrome)
+- Settings > About > Warracker, by sassanix: the ideas (none of its code): opened a web page in the browser
 
 - Settings > About > schema.org Product (CC BY-SA 3.0), for Find my product: opened another app (com.android.chrome)
 
@@ -774,7 +774,7 @@ Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen
 
-- Settings > Help: opened another app (com.android.chrome)
+- Settings > Help: opened a web page in the browser
 
 ![Settings > About](shots/152-settings-about.png)  
 Settings > About
