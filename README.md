@@ -382,6 +382,19 @@ Yes: report bugs, suggest ideas, or send a pull request. Every app builds with A
 
 Still stuck? [Open an issue](https://github.com/plentysoftware/plenty-warranty/issues/new) or email [support@plentysoftware.org](mailto:support@plentysoftware.org).
 
+## Build
+
+Plenty Warranty is written in Rust on [Plenty Core](https://github.com/plentysoftware/plenty-core) (its screens in
+[Slint](https://slint.dev)). GitHub Actions builds every APK (`.github/workflows/build.yml`); to build one yourself:
+
+```
+git clone --recurse-submodules https://github.com/plentysoftware/plenty-warranty
+cd plenty-warranty
+cargo test --workspace
+(cd crates/app && cargo ndk --platform 26 -t arm64-v8a -o jniLibs build --release)
+./gradlew -p android assembleDebug
+```
+
 ## Credits
 
 Built on [Warracker (what it does, written again)](https://github.com/sassanix/Warracker). Thank you to everyone who made them.
