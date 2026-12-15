@@ -752,10 +752,10 @@ Settings > Language and region > Format > About Currency
 
 - Settings > Language and region > Format > About Currency: opened a dialog
 
-![Settings > Language and region > Format > Date format, Region default: 12/14/2026](shots/150-settings-language-and-region-format-date-format-region-defau.png)  
-Settings > Language and region > Format > Date format, Region default: 12/14/2026
+![Settings > Language and region > Format > Date format, Region default: 12/15/2026](shots/150-settings-language-and-region-format-date-format-region-defau.png)  
+Settings > Language and region > Format > Date format, Region default: 12/15/2026
 
-- Settings > Language and region > Format > Date format, Region default: 12/14/2026: opened a dialog
+- Settings > Language and region > Format > Date format, Region default: 12/15/2026: opened a dialog
 
 ![Settings > Language and region > Format > About Date format](shots/151-settings-language-and-region-format-about-date-format.png)  
 Settings > Language and region > Format > About Date format
@@ -817,10 +817,10 @@ Settings > Format > About Currency
 
 - Settings > Format > About Currency: opened a dialog
 
-![Settings > Format > Date format, Region default: 12/14/2026](shots/163-settings-format-date-format-region-default-12-14-2026.png)  
-Settings > Format > Date format, Region default: 12/14/2026
+![Settings > Format > Date format, Region default: 12/15/2026](shots/163-settings-format-date-format-region-default-12-15-2026.png)  
+Settings > Format > Date format, Region default: 12/15/2026
 
-- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/15/2026: opened a dialog
 
 ![Settings > Format > About Date format](shots/164-settings-format-about-date-format.png)  
 Settings > Format > About Date format
@@ -879,10 +879,10 @@ Settings > About
 
 - Settings > About: opened a new screen
 
-- Settings > About > Version, 0.21.0 (8): changed something on the page
+- Settings > About > Version, 0.21.1 (9): changed something on the page
 
-![Settings > About > Version, 0.21.0 (8) (changed)](shots/175-settings-about-version-0-21-0-8-changed.png)  
-Settings > About > Version, 0.21.0 (8) (changed)
+![Settings > About > Version, 0.21.1 (9) (changed)](shots/175-settings-about-version-0-21-1-9-changed.png)  
+Settings > About > Version, 0.21.1 (9) (changed)
 
 ![Settings > About > About Version](shots/176-settings-about-about-version.png)  
 Settings > About > About Version
@@ -915,7 +915,7 @@ Settings > About > About Fossify
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:ZkAr21NCgrOFDxacNnpRE0CIksoEA4FqmFTc1LBFtscemjbeSw", "dev_BO4i5J2k.", "removed", null], ["s1:He5-eucV6fyzhBJY7rPldaUxminGru5w9qy6uji5rc6OdwyMLLE", "dev_PtoQgE87.", "on", null], ["s1:Tmr193sSXKSKRSVqyuJcLgZmI5qta0dMUPbc3Apvte9Nyr7p_hZj-BWRI6xeL92mprIO2rnp", "dev_ncsmzHVt.", "on", null]], "records": {"warranties": {"dev_PtoQgE87.": 1, "dev_ncsmzHVt.": 2}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:CSbryx6DQf3ulxRbgUJ_sN9-bwEnzwuftLBSL8A9sUBQOlQkNA", "dev_b8u_2RUC.", "removed", null], ["s1:q2x6KSLD0giDdfyyvt08q2tICIKZYQJphn00IF2rgGyE_VH90iQ", "dev_e2aSvahI.", "on", null], ["s1:i3ioCGuNm1uvbm6yg7eiaPEty3iFi4sHZZK0B1bTtGqdMc2g0niScZ3m73m14WOYP8nxtfO7", "dev_eBb5yAYa.", "on", null]], "records": {"warranties": {"dev_e2aSvahI.": 1, "dev_eBb5yAYa.": 2}}}
 
 ![reinstalled: first open 1](shots/179-reinstalled-first-open-1.png)  
 reinstalled: first open 1
@@ -929,7 +929,7 @@ reinstalled: first open 3
 ![reinstalled: after Use Plenty Connect](shots/182-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["s1:ZkAr21NCgrOFDxacNnpRE0CIksoEA4FqmFTc1LBFtscemjbeSw", "dev_BO4i5J2k.", "removed", null], ["s1:He5-eucV6fyzhBJY7rPldaUxminGru5w9qy6uji5rc6OdwyMLLE", "dev_PtoQgE87.", "on", null], ["s1:Tmr193sSXKSKRSVqyuJcLgZmI5qta0dMUPbc3Apvte9Nyr7p_hZj-BWRI6xeL92mprIO2rnp", "dev_ncsmzHVt.", "removed", "dev_fqRsMUN3O8xK"], ["s1:Tmr193sSXKSKRSVqyuJcLgZmI5qta0dMUPbc3Apvte9Nyr7p_hZj-BWRI6xeL92mprIO2rnp", "dev_fqRsMUN3.", "on", null]], "records": {"warranties": {"dev_PtoQgE87.": 1, "dev_fqRsMUN3.": 2}}}
+- uninstalled and installed again: {"devices": [["s1:CSbryx6DQf3ulxRbgUJ_sN9-bwEnzwuftLBSL8A9sUBQOlQkNA", "dev_b8u_2RUC.", "removed", null], ["s1:q2x6KSLD0giDdfyyvt08q2tICIKZYQJphn00IF2rgGyE_VH90iQ", "dev_e2aSvahI.", "on", null], ["s1:i3ioCGuNm1uvbm6yg7eiaPEty3iFi4sHZZK0B1bTtGqdMc2g0niScZ3m73m14WOYP8nxtfO7", "dev_eBb5yAYa.", "removed", "dev_CrAZ1PDD05xh"], ["s1:i3ioCGuNm1uvbm6yg7eiaPEty3iFi4sHZZK0B1bTtGqdMc2g0niScZ3m73m14WOYP8nxtfO7", "dev_CrAZ1PDD.", "on", null]], "records": {"warranties": {"dev_CrAZ1PDD.": 2, "dev_e2aSvahI.": 1}}}
 
 ![reinstalled: main screen](shots/183-reinstalled-main-screen.png)  
 reinstalled: main screen
@@ -943,7 +943,7 @@ left Plenty Connect
 ![join screen](shots/186-join-screen.png)  
 join screen
 
-- left and joined again: {"devices": [["s1:ZkAr21NCgrOFDxacNnpRE0CIksoEA4FqmFTc1LBFtscemjbeSw", "dev_BO4i5J2k.", "removed", null], ["s1:He5-eucV6fyzhBJY7rPldaUxminGru5w9qy6uji5rc6OdwyMLLE", "dev_PtoQgE87.", "on", null], ["s1:Tmr193sSXKSKRSVqyuJcLgZmI5qta0dMUPbc3Apvte9Nyr7p_hZj-BWRI6xeL92mprIO2rnp", "dev_ncsmzHVt.", "removed", "dev_fqRsMUN3O8xK"], ["s1:Tmr193sSXKSKRSVqyuJcLgZmI5qta0dMUPbc3Apvte9Nyr7p_hZj-BWRI6xeL92mprIO2rnp", "dev_fqRsMUN3.", "on", null]], "records": {"warranties": {"dev_PtoQgE87.": 1, "dev_fqRsMUN3.": 2}}}
+- left and joined again: {"devices": [["s1:CSbryx6DQf3ulxRbgUJ_sN9-bwEnzwuftLBSL8A9sUBQOlQkNA", "dev_b8u_2RUC.", "removed", null], ["s1:q2x6KSLD0giDdfyyvt08q2tICIKZYQJphn00IF2rgGyE_VH90iQ", "dev_e2aSvahI.", "on", null], ["s1:i3ioCGuNm1uvbm6yg7eiaPEty3iFi4sHZZK0B1bTtGqdMc2g0niScZ3m73m14WOYP8nxtfO7", "dev_eBb5yAYa.", "removed", "dev_CrAZ1PDD05xh"], ["s1:i3ioCGuNm1uvbm6yg7eiaPEty3iFi4sHZZK0B1bTtGqdMc2g0niScZ3m73m14WOYP8nxtfO7", "dev_CrAZ1PDD.", "on", null]], "records": {"warranties": {"dev_CrAZ1PDD.": 2, "dev_e2aSvahI.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -961,5 +961,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.31.0 on port 8787, data in /tmp/household-LMIBEN
+Plenty Connect 0.31.0 on port 8787, data in /tmp/household-qzyU4u
 ```
