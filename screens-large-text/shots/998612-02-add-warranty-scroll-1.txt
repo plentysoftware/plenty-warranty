@@ -1,7 +1,10 @@
 TextView: Add a warranty
+TextView: Serial numbers
+EditText: Commas between more than one
+TextView: Category
 TextView: WHEN AND WHERE
 TextView: Bought
-TextView: 12/14/2026
+TextView: 12/15/2026
 TextView: Bought from
 TextView: Price
 EditText: Price
@@ -17,6 +20,3 @@ TextView: 5 years
 TextView: For life
 TextView: Other
 TextView: Until a date
-TextView: None
-TextView: Ends 12/14/2027 · Ends in 12 months
-TextView: Kind of warranty
