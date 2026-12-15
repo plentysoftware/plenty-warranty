@@ -706,7 +706,7 @@ Settings > About > About Fossify
 
 - Settings > About > About Fossify: opened a dialog
 
-- Settings > About > Warracker, by sassanix: the ideas (none of its code): opened a web page in the browser
+- Settings > About > Warracker, by sassanix: the ideas (none of its code): opened another app (com.android.chrome)
 
 - Settings > About > schema.org Product (CC BY-SA 3.0), for Find my product: opened another app (com.android.chrome)
 

@@ -1,9 +1,9 @@
 # screens-small-phone: success
 
-- commit: 9c5f4e2a68372e27d3f2c43e140794544fcb6200
+- commit: 7f5c76b9c81308a6b0f27435aa9195dcdcbe732b
 - ref: main
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/49438787595
-- time: 2026-12-15T02:23:19Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/49510235004
+- time: 2026-12-15T12:08:04Z
 
 ## Errors
 ```
@@ -101,7 +101,7 @@
 - Settings > About > What's new: opened another app (com.android.chrome)
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
-- Settings > About > Warracker, by sassanix: the ideas (none of its code): opened a web page in the browser
+- Settings > About > Warracker, by sassanix: the ideas (none of its code): opened another app (com.android.chrome)
 - Settings > About > schema.org Product (CC BY-SA 3.0), for Find my product: opened another app (com.android.chrome)
 
 ## dark (true black)
