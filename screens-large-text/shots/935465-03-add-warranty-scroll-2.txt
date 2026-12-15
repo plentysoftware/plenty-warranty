@@ -19,6 +19,3 @@ TextView: Kind of warranty
 AutoCompleteTextView: Manufacturer, extended…
 TextView: In Australia, the Australian Consumer Law can cover a fault for longer than the maker's warranty. Keep the receipt even after the warranty ends.
 TextView: RECEIPTS AND FILES
-TextView: + receipt
-TextView: + photo
-TextView: + manual

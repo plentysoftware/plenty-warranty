@@ -1,9 +1,9 @@
 # screens-large-text: success
 
-- commit: 9c5f4e2a68372e27d3f2c43e140794544fcb6200
+- commit: 7f5c76b9c81308a6b0f27435aa9195dcdcbe732b
 - ref: main
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/49438787595
-- time: 2026-12-15T02:24:31Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/49510235004
+- time: 2026-12-15T12:01:00Z
 
 ## Errors
 ```
@@ -124,7 +124,7 @@
 - Settings > Language and region: opened a new screen
 - Settings > Format: opened a new screen
 - Settings > Privacy and security: opened a new screen
-- Settings > Help: opened another app (com.android.chrome)
+- Settings > Help: opened a web page in the browser
 - Settings > About: opened a new screen
 
 ## The icon on the home screen
