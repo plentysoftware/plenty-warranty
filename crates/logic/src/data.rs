@@ -337,7 +337,7 @@ pub fn whats_stored(k: &Kept, phone: &dyn Phone) -> String {
         warranty::views::file_count(&all, &own),
         claims,
         w("wr_claims").to_lowercase(),
-        w("plenty_bin_title"),
+        w("plenty_bin"),
         binned
     )
 }

@@ -1,3 +1,7 @@
+**Plenty Warranty 0.21.1 (beta)**
+
+A fix: on Permissions, the ask to allow notifications, one Your data line and the screen reader's Back, a few words showed as their code names (like `plenty_permission_camera`). They read properly now.
+
 **Plenty Warranty 0.21.0 (beta)**
 
 Rewritten in Rust on Plenty Core. Everything 0.20.x did is still here, and your warranties, receipts, photos, manuals, claims, settings and Plenty Connect stay as they were: the update keeps them all.

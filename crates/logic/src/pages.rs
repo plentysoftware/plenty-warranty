@@ -374,7 +374,7 @@ fn notifications_page(k: &Kept, a: Allowed, j: Joined) -> Page {
     }
     if !a.notifications {
         rows.push(make::action(
-            &w("plenty_allow_notifications"),
+            &w("plenty_core_allow_notifications"),
             Some(&w("wr_perm_notifications_why")),
             "notifications",
             None,
@@ -443,13 +443,13 @@ pub fn page(k: &Kept, id: &str, a: Allowed, j: Joined) -> Option<Page> {
                 needs: vec![
                     Need {
                         id: "notifications",
-                        title: w("plenty_permission_notifications"),
+                        title: w("plenty_perm_notifications"),
                         why: w("wr_perm_notifications_why"),
                         allowed: a.notifications,
                     },
                     Need {
                         id: "camera",
-                        title: w("plenty_permission_camera"),
+                        title: w("plenty_perm_camera"),
                         why: w("wr_perm_camera_why"),
                         allowed: a.camera,
                     },
