@@ -1,9 +1,9 @@
 # household-release: success
 
-- commit: 9c5f4e2a68372e27d3f2c43e140794544fcb6200
+- commit: 7f5c76b9c81308a6b0f27435aa9195dcdcbe732b
 - ref: main
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/49438787745
-- time: 2026-12-15T02:26:20Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/49510234893
+- time: 2026-12-15T11:48:21Z
 
 ## Errors
 ```
@@ -126,8 +126,8 @@
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:w1wc6ZJ5i8jhse7awGoXCUzbTyeWj0D1qxwA8Nx45vKEPmALvA", "dev_0JOGhgut.", "removed", null], ["s1:TN8L6dukQaoP1sCTofsZSoYCefXcjPMyrOMFUGT-dZO7m9FxmZY", "dev_JXmxSGpl.", "on", null], ["s1:P4WlHRjec0qXQJJBatpa5_5y264Iie_RTWBRye2tg7jGKnnHGsSNjhgDybpX88Z6QY1EuAaf", "dev_qui9i5n5.", "on", null]], "records": {"warranties": {"dev_JXmxSGpl.": 1, "dev_qui9i5n5.": 2}}}
-- uninstalled and installed again: {"devices": [["s1:w1wc6ZJ5i8jhse7awGoXCUzbTyeWj0D1qxwA8Nx45vKEPmALvA", "dev_0JOGhgut.", "removed", null], ["s1:TN8L6dukQaoP1sCTofsZSoYCefXcjPMyrOMFUGT-dZO7m9FxmZY", "dev_JXmxSGpl.", "on", null], ["s1:P4WlHRjec0qXQJJBatpa5_5y264Iie_RTWBRye2tg7jGKnnHGsSNjhgDybpX88Z6QY1EuAaf", "dev_qui9i5n5.", "removed", "dev_jBijcetWIv-z"], ["s1:P4WlHRjec0qXQJJBatpa5_5y264Iie_RTWBRye2tg7jGKnnHGsSNjhgDybpX88Z6QY1EuAaf", "dev_jBijcetW.", "on", null]], "records": {"warranties": {"dev_JXmxSGpl.": 1, "dev_jBijcetW.": 2}}}
-- left and joined again: {"devices": [["s1:w1wc6ZJ5i8jhse7awGoXCUzbTyeWj0D1qxwA8Nx45vKEPmALvA", "dev_0JOGhgut.", "removed", null], ["s1:TN8L6dukQaoP1sCTofsZSoYCefXcjPMyrOMFUGT-dZO7m9FxmZY", "dev_JXmxSGpl.", "on", null], ["s1:P4WlHRjec0qXQJJBatpa5_5y264Iie_RTWBRye2tg7jGKnnHGsSNjhgDybpX88Z6QY1EuAaf", "dev_qui9i5n5.", "removed", "dev_jBijcetWIv-z"], ["s1:P4WlHRjec0qXQJJBatpa5_5y264Iie_RTWBRye2tg7jGKnnHGsSNjhgDybpX88Z6QY1EuAaf", "dev_jBijcetW.", "on", null]], "records": {"warranties": {"dev_JXmxSGpl.": 1, "dev_jBijcetW.": 2}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:WZTrxnvLW_DEcM_k2vWGDwrjo_2fCF-862UvWpLcUQYYCgAfvg", "dev_DlZqSFzy.", "removed", null], ["s1:j2OHp2MGTgPWHOgk4Tfg_YsuEJfFaCA5G6MnKMInyi1DJAvNKz4", "dev_WCG79-Lx.", "on", null], ["s1:sZ_m5Qhz-GoKY8XU5Z_U9EI1PnxWMimyiG3PAv89WetI5PLeb4GKXJl26ffp66BDKuOZSjNe", "dev_1A0PRz8z.", "on", null]], "records": {"warranties": {"dev_1A0PRz8z.": 2, "dev_WCG79-Lx.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:WZTrxnvLW_DEcM_k2vWGDwrjo_2fCF-862UvWpLcUQYYCgAfvg", "dev_DlZqSFzy.", "removed", null], ["s1:j2OHp2MGTgPWHOgk4Tfg_YsuEJfFaCA5G6MnKMInyi1DJAvNKz4", "dev_WCG79-Lx.", "on", null], ["s1:sZ_m5Qhz-GoKY8XU5Z_U9EI1PnxWMimyiG3PAv89WetI5PLeb4GKXJl26ffp66BDKuOZSjNe", "dev_1A0PRz8z.", "removed", "dev_KoNxTT_ek0mz"], ["s1:sZ_m5Qhz-GoKY8XU5Z_U9EI1PnxWMimyiG3PAv89WetI5PLeb4GKXJl26ffp66BDKuOZSjNe", "dev_KoNxTT_e.", "on", null]], "records": {"warranties": {"dev_KoNxTT_e.": 2, "dev_WCG79-Lx.": 1}}}
+- left and joined again: {"devices": [["s1:WZTrxnvLW_DEcM_k2vWGDwrjo_2fCF-862UvWpLcUQYYCgAfvg", "dev_DlZqSFzy.", "removed", null], ["s1:j2OHp2MGTgPWHOgk4Tfg_YsuEJfFaCA5G6MnKMInyi1DJAvNKz4", "dev_WCG79-Lx.", "on", null], ["s1:sZ_m5Qhz-GoKY8XU5Z_U9EI1PnxWMimyiG3PAv89WetI5PLeb4GKXJl26ffp66BDKuOZSjNe", "dev_1A0PRz8z.", "removed", "dev_KoNxTT_ek0mz"], ["s1:sZ_m5Qhz-GoKY8XU5Z_U9EI1PnxWMimyiG3PAv89WetI5PLeb4GKXJl26ffp66BDKuOZSjNe", "dev_KoNxTT_e.", "on", null]], "records": {"warranties": {"dev_KoNxTT_e.": 2, "dev_WCG79-Lx.": 1}}}
 0 problems
 ```

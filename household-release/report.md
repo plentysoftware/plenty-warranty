@@ -915,7 +915,7 @@ Settings > About > About Fossify
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:w1wc6ZJ5i8jhse7awGoXCUzbTyeWj0D1qxwA8Nx45vKEPmALvA", "dev_0JOGhgut.", "removed", null], ["s1:TN8L6dukQaoP1sCTofsZSoYCefXcjPMyrOMFUGT-dZO7m9FxmZY", "dev_JXmxSGpl.", "on", null], ["s1:P4WlHRjec0qXQJJBatpa5_5y264Iie_RTWBRye2tg7jGKnnHGsSNjhgDybpX88Z6QY1EuAaf", "dev_qui9i5n5.", "on", null]], "records": {"warranties": {"dev_JXmxSGpl.": 1, "dev_qui9i5n5.": 2}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:WZTrxnvLW_DEcM_k2vWGDwrjo_2fCF-862UvWpLcUQYYCgAfvg", "dev_DlZqSFzy.", "removed", null], ["s1:j2OHp2MGTgPWHOgk4Tfg_YsuEJfFaCA5G6MnKMInyi1DJAvNKz4", "dev_WCG79-Lx.", "on", null], ["s1:sZ_m5Qhz-GoKY8XU5Z_U9EI1PnxWMimyiG3PAv89WetI5PLeb4GKXJl26ffp66BDKuOZSjNe", "dev_1A0PRz8z.", "on", null]], "records": {"warranties": {"dev_1A0PRz8z.": 2, "dev_WCG79-Lx.": 1}}}
 
 ![reinstalled: first open 1](shots/179-reinstalled-first-open-1.png)  
 reinstalled: first open 1
@@ -929,7 +929,7 @@ reinstalled: first open 3
 ![reinstalled: after Use Plenty Connect](shots/182-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["s1:w1wc6ZJ5i8jhse7awGoXCUzbTyeWj0D1qxwA8Nx45vKEPmALvA", "dev_0JOGhgut.", "removed", null], ["s1:TN8L6dukQaoP1sCTofsZSoYCefXcjPMyrOMFUGT-dZO7m9FxmZY", "dev_JXmxSGpl.", "on", null], ["s1:P4WlHRjec0qXQJJBatpa5_5y264Iie_RTWBRye2tg7jGKnnHGsSNjhgDybpX88Z6QY1EuAaf", "dev_qui9i5n5.", "removed", "dev_jBijcetWIv-z"], ["s1:P4WlHRjec0qXQJJBatpa5_5y264Iie_RTWBRye2tg7jGKnnHGsSNjhgDybpX88Z6QY1EuAaf", "dev_jBijcetW.", "on", null]], "records": {"warranties": {"dev_JXmxSGpl.": 1, "dev_jBijcetW.": 2}}}
+- uninstalled and installed again: {"devices": [["s1:WZTrxnvLW_DEcM_k2vWGDwrjo_2fCF-862UvWpLcUQYYCgAfvg", "dev_DlZqSFzy.", "removed", null], ["s1:j2OHp2MGTgPWHOgk4Tfg_YsuEJfFaCA5G6MnKMInyi1DJAvNKz4", "dev_WCG79-Lx.", "on", null], ["s1:sZ_m5Qhz-GoKY8XU5Z_U9EI1PnxWMimyiG3PAv89WetI5PLeb4GKXJl26ffp66BDKuOZSjNe", "dev_1A0PRz8z.", "removed", "dev_KoNxTT_ek0mz"], ["s1:sZ_m5Qhz-GoKY8XU5Z_U9EI1PnxWMimyiG3PAv89WetI5PLeb4GKXJl26ffp66BDKuOZSjNe", "dev_KoNxTT_e.", "on", null]], "records": {"warranties": {"dev_KoNxTT_e.": 2, "dev_WCG79-Lx.": 1}}}
 
 ![reinstalled: main screen](shots/183-reinstalled-main-screen.png)  
 reinstalled: main screen
@@ -943,7 +943,7 @@ left Plenty Connect
 ![join screen](shots/186-join-screen.png)  
 join screen
 
-- left and joined again: {"devices": [["s1:w1wc6ZJ5i8jhse7awGoXCUzbTyeWj0D1qxwA8Nx45vKEPmALvA", "dev_0JOGhgut.", "removed", null], ["s1:TN8L6dukQaoP1sCTofsZSoYCefXcjPMyrOMFUGT-dZO7m9FxmZY", "dev_JXmxSGpl.", "on", null], ["s1:P4WlHRjec0qXQJJBatpa5_5y264Iie_RTWBRye2tg7jGKnnHGsSNjhgDybpX88Z6QY1EuAaf", "dev_qui9i5n5.", "removed", "dev_jBijcetWIv-z"], ["s1:P4WlHRjec0qXQJJBatpa5_5y264Iie_RTWBRye2tg7jGKnnHGsSNjhgDybpX88Z6QY1EuAaf", "dev_jBijcetW.", "on", null]], "records": {"warranties": {"dev_JXmxSGpl.": 1, "dev_jBijcetW.": 2}}}
+- left and joined again: {"devices": [["s1:WZTrxnvLW_DEcM_k2vWGDwrjo_2fCF-862UvWpLcUQYYCgAfvg", "dev_DlZqSFzy.", "removed", null], ["s1:j2OHp2MGTgPWHOgk4Tfg_YsuEJfFaCA5G6MnKMInyi1DJAvNKz4", "dev_WCG79-Lx.", "on", null], ["s1:sZ_m5Qhz-GoKY8XU5Z_U9EI1PnxWMimyiG3PAv89WetI5PLeb4GKXJl26ffp66BDKuOZSjNe", "dev_1A0PRz8z.", "removed", "dev_KoNxTT_ek0mz"], ["s1:sZ_m5Qhz-GoKY8XU5Z_U9EI1PnxWMimyiG3PAv89WetI5PLeb4GKXJl26ffp66BDKuOZSjNe", "dev_KoNxTT_e.", "on", null]], "records": {"warranties": {"dev_KoNxTT_e.": 2, "dev_WCG79-Lx.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -961,5 +961,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.31.0 on port 8787, data in /tmp/household-aduERi
+Plenty Connect 0.31.0 on port 8787, data in /tmp/household-NH8LOf
 ```
