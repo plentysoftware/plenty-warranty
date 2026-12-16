@@ -1,9 +1,9 @@
 # household: success
 
-- commit: 7f5c76b9c81308a6b0f27435aa9195dcdcbe732b
+- commit: c75cf23707a24d6907a1528a1c37a4e54f491886
 - ref: main
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/49510234893
-- time: 2026-12-15T10:55:12Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/49731976906
+- time: 2026-12-16T07:01:39Z
 
 ## Errors
 ```
@@ -87,7 +87,7 @@
 - Settings > Language and region > Format > About Temperature: opened a dialog
 - Settings > Language and region > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Language and region > Format > About Currency: opened a dialog
-- Settings > Language and region > Format > Date format, Region default: 12/15/2026: opened a dialog
+- Settings > Language and region > Format > Date format, Region default: 12/16/2026: opened a dialog
 - Settings > Language and region > Format > About Date format: opened a dialog
 - Settings > Language and region > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Language and region > Format > About Time format: opened a dialog
@@ -100,7 +100,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/15/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/16/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -121,13 +121,13 @@
 - Settings > About > What's new: opened another app (com.android.chrome)
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
-- Settings > About > Warracker, by sassanix: the ideas (none of its code): opened a web page in the browser
+- Settings > About > Warracker, by sassanix: the ideas (none of its code): opened another app (com.android.chrome)
 - Settings > About > schema.org Product (CC BY-SA 3.0), for Find my product: opened another app (com.android.chrome)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:3x5msgUQB02dJEVVAqLL7Yz1_HemvXt5ij29gAxF12FSWFnB9g", "dev_qdb1o5yB.", "removed", null], ["s1:hxIUQxk4VvZMQhaHp1cN9JGhidbuaVMzlJ7nFlIgSufQ0_bI3uk", "dev_UFAEsaR4.", "on", null], ["s1:EIva-GNMW9nBL3-AJt1uVrKhFtD32Rc4eCJUDUQgkkt6FkYasii8KRdIsxxyXMfwdANHXkme", "dev_Vkb3-Stl.", "on", null]], "records": {"warranties": {"dev_UFAEsaR4.": 1, "dev_Vkb3-Stl.": 2}}}
-- uninstalled and installed again: {"devices": [["s1:3x5msgUQB02dJEVVAqLL7Yz1_HemvXt5ij29gAxF12FSWFnB9g", "dev_qdb1o5yB.", "removed", null], ["s1:hxIUQxk4VvZMQhaHp1cN9JGhidbuaVMzlJ7nFlIgSufQ0_bI3uk", "dev_UFAEsaR4.", "on", null], ["s1:EIva-GNMW9nBL3-AJt1uVrKhFtD32Rc4eCJUDUQgkkt6FkYasii8KRdIsxxyXMfwdANHXkme", "dev_Vkb3-Stl.", "removed", "dev_lvGSN8KQ9N6j"], ["s1:EIva-GNMW9nBL3-AJt1uVrKhFtD32Rc4eCJUDUQgkkt6FkYasii8KRdIsxxyXMfwdANHXkme", "dev_lvGSN8KQ.", "on", null]], "records": {"warranties": {"dev_UFAEsaR4.": 1, "dev_lvGSN8KQ.": 2}}}
-- left and joined again: {"devices": [["s1:3x5msgUQB02dJEVVAqLL7Yz1_HemvXt5ij29gAxF12FSWFnB9g", "dev_qdb1o5yB.", "removed", null], ["s1:hxIUQxk4VvZMQhaHp1cN9JGhidbuaVMzlJ7nFlIgSufQ0_bI3uk", "dev_UFAEsaR4.", "on", null], ["s1:EIva-GNMW9nBL3-AJt1uVrKhFtD32Rc4eCJUDUQgkkt6FkYasii8KRdIsxxyXMfwdANHXkme", "dev_Vkb3-Stl.", "removed", "dev_lvGSN8KQ9N6j"], ["s1:EIva-GNMW9nBL3-AJt1uVrKhFtD32Rc4eCJUDUQgkkt6FkYasii8KRdIsxxyXMfwdANHXkme", "dev_lvGSN8KQ.", "on", null]], "records": {"warranties": {"dev_UFAEsaR4.": 1, "dev_lvGSN8KQ.": 2}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:qaJ6eNoOQ9hJpB2nYvxoiRV6ZpdvOtmdQ4Nr8_O4SiYGBKn-rg", "dev_xXyU-etL.", "removed", null], ["s1:AJhY_wyTl92HbKyA1X7JnX59-MNXUYr0WRC6rCEn1-JA2431TTw", "dev_4n1mt0Pu.", "on", null], ["s1:oAE7lF_CLDM-YTMNKlkhJw9SQFaqbp8-WxTpE1zhTyG7C8rvZz692J5N64wakQg3xfddh4ne", "dev_rnLcRS3l.", "on", null]], "records": {"warranties": {"dev_4n1mt0Pu.": 1, "dev_rnLcRS3l.": 2}}}
+- uninstalled and installed again: {"devices": [["s1:qaJ6eNoOQ9hJpB2nYvxoiRV6ZpdvOtmdQ4Nr8_O4SiYGBKn-rg", "dev_xXyU-etL.", "removed", null], ["s1:AJhY_wyTl92HbKyA1X7JnX59-MNXUYr0WRC6rCEn1-JA2431TTw", "dev_4n1mt0Pu.", "on", null], ["s1:oAE7lF_CLDM-YTMNKlkhJw9SQFaqbp8-WxTpE1zhTyG7C8rvZz692J5N64wakQg3xfddh4ne", "dev_rnLcRS3l.", "removed", "dev_SsFbTIa8LQPz"], ["s1:oAE7lF_CLDM-YTMNKlkhJw9SQFaqbp8-WxTpE1zhTyG7C8rvZz692J5N64wakQg3xfddh4ne", "dev_SsFbTIa8.", "on", null]], "records": {"warranties": {"dev_4n1mt0Pu.": 1, "dev_SsFbTIa8.": 2}}}
+- left and joined again: {"devices": [["s1:qaJ6eNoOQ9hJpB2nYvxoiRV6ZpdvOtmdQ4Nr8_O4SiYGBKn-rg", "dev_xXyU-etL.", "removed", null], ["s1:AJhY_wyTl92HbKyA1X7JnX59-MNXUYr0WRC6rCEn1-JA2431TTw", "dev_4n1mt0Pu.", "on", null], ["s1:oAE7lF_CLDM-YTMNKlkhJw9SQFaqbp8-WxTpE1zhTyG7C8rvZz692J5N64wakQg3xfddh4ne", "dev_rnLcRS3l.", "removed", "dev_SsFbTIa8LQPz"], ["s1:oAE7lF_CLDM-YTMNKlkhJw9SQFaqbp8-WxTpE1zhTyG7C8rvZz692J5N64wakQg3xfddh4ne", "dev_SsFbTIa8.", "on", null]], "records": {"warranties": {"dev_4n1mt0Pu.": 1, "dev_SsFbTIa8.": 2}}}
 0 problems
 ```

@@ -752,10 +752,10 @@ Settings > Language and region > Format > About Currency
 
 - Settings > Language and region > Format > About Currency: opened a dialog
 
-![Settings > Language and region > Format > Date format, Region default: 12/15/2026](shots/150-settings-language-and-region-format-date-format-region-defau.png)  
-Settings > Language and region > Format > Date format, Region default: 12/15/2026
+![Settings > Language and region > Format > Date format, Region default: 12/16/2026](shots/150-settings-language-and-region-format-date-format-region-defau.png)  
+Settings > Language and region > Format > Date format, Region default: 12/16/2026
 
-- Settings > Language and region > Format > Date format, Region default: 12/15/2026: opened a dialog
+- Settings > Language and region > Format > Date format, Region default: 12/16/2026: opened a dialog
 
 ![Settings > Language and region > Format > About Date format](shots/151-settings-language-and-region-format-about-date-format.png)  
 Settings > Language and region > Format > About Date format
@@ -817,10 +817,10 @@ Settings > Format > About Currency
 
 - Settings > Format > About Currency: opened a dialog
 
-![Settings > Format > Date format, Region default: 12/15/2026](shots/163-settings-format-date-format-region-default-12-15-2026.png)  
-Settings > Format > Date format, Region default: 12/15/2026
+![Settings > Format > Date format, Region default: 12/16/2026](shots/163-settings-format-date-format-region-default-12-16-2026.png)  
+Settings > Format > Date format, Region default: 12/16/2026
 
-- Settings > Format > Date format, Region default: 12/15/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/16/2026: opened a dialog
 
 ![Settings > Format > About Date format](shots/164-settings-format-about-date-format.png)  
 Settings > Format > About Date format
@@ -907,7 +907,7 @@ Settings > About > About Fossify
 
 - Settings > About > About Fossify: opened a dialog
 
-- Settings > About > Warracker, by sassanix: the ideas (none of its code): opened a web page in the browser
+- Settings > About > Warracker, by sassanix: the ideas (none of its code): opened another app (com.android.chrome)
 
 - Settings > About > schema.org Product (CC BY-SA 3.0), for Find my product: opened another app (com.android.chrome)
 
@@ -915,7 +915,7 @@ Settings > About > About Fossify
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:3x5msgUQB02dJEVVAqLL7Yz1_HemvXt5ij29gAxF12FSWFnB9g", "dev_qdb1o5yB.", "removed", null], ["s1:hxIUQxk4VvZMQhaHp1cN9JGhidbuaVMzlJ7nFlIgSufQ0_bI3uk", "dev_UFAEsaR4.", "on", null], ["s1:EIva-GNMW9nBL3-AJt1uVrKhFtD32Rc4eCJUDUQgkkt6FkYasii8KRdIsxxyXMfwdANHXkme", "dev_Vkb3-Stl.", "on", null]], "records": {"warranties": {"dev_UFAEsaR4.": 1, "dev_Vkb3-Stl.": 2}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:qaJ6eNoOQ9hJpB2nYvxoiRV6ZpdvOtmdQ4Nr8_O4SiYGBKn-rg", "dev_xXyU-etL.", "removed", null], ["s1:AJhY_wyTl92HbKyA1X7JnX59-MNXUYr0WRC6rCEn1-JA2431TTw", "dev_4n1mt0Pu.", "on", null], ["s1:oAE7lF_CLDM-YTMNKlkhJw9SQFaqbp8-WxTpE1zhTyG7C8rvZz692J5N64wakQg3xfddh4ne", "dev_rnLcRS3l.", "on", null]], "records": {"warranties": {"dev_4n1mt0Pu.": 1, "dev_rnLcRS3l.": 2}}}
 
 ![reinstalled: first open 1](shots/179-reinstalled-first-open-1.png)  
 reinstalled: first open 1
@@ -929,7 +929,7 @@ reinstalled: first open 3
 ![reinstalled: after Use Plenty Connect](shots/182-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["s1:3x5msgUQB02dJEVVAqLL7Yz1_HemvXt5ij29gAxF12FSWFnB9g", "dev_qdb1o5yB.", "removed", null], ["s1:hxIUQxk4VvZMQhaHp1cN9JGhidbuaVMzlJ7nFlIgSufQ0_bI3uk", "dev_UFAEsaR4.", "on", null], ["s1:EIva-GNMW9nBL3-AJt1uVrKhFtD32Rc4eCJUDUQgkkt6FkYasii8KRdIsxxyXMfwdANHXkme", "dev_Vkb3-Stl.", "removed", "dev_lvGSN8KQ9N6j"], ["s1:EIva-GNMW9nBL3-AJt1uVrKhFtD32Rc4eCJUDUQgkkt6FkYasii8KRdIsxxyXMfwdANHXkme", "dev_lvGSN8KQ.", "on", null]], "records": {"warranties": {"dev_UFAEsaR4.": 1, "dev_lvGSN8KQ.": 2}}}
+- uninstalled and installed again: {"devices": [["s1:qaJ6eNoOQ9hJpB2nYvxoiRV6ZpdvOtmdQ4Nr8_O4SiYGBKn-rg", "dev_xXyU-etL.", "removed", null], ["s1:AJhY_wyTl92HbKyA1X7JnX59-MNXUYr0WRC6rCEn1-JA2431TTw", "dev_4n1mt0Pu.", "on", null], ["s1:oAE7lF_CLDM-YTMNKlkhJw9SQFaqbp8-WxTpE1zhTyG7C8rvZz692J5N64wakQg3xfddh4ne", "dev_rnLcRS3l.", "removed", "dev_SsFbTIa8LQPz"], ["s1:oAE7lF_CLDM-YTMNKlkhJw9SQFaqbp8-WxTpE1zhTyG7C8rvZz692J5N64wakQg3xfddh4ne", "dev_SsFbTIa8.", "on", null]], "records": {"warranties": {"dev_4n1mt0Pu.": 1, "dev_SsFbTIa8.": 2}}}
 
 ![reinstalled: main screen](shots/183-reinstalled-main-screen.png)  
 reinstalled: main screen
@@ -943,7 +943,7 @@ left Plenty Connect
 ![join screen](shots/186-join-screen.png)  
 join screen
 
-- left and joined again: {"devices": [["s1:3x5msgUQB02dJEVVAqLL7Yz1_HemvXt5ij29gAxF12FSWFnB9g", "dev_qdb1o5yB.", "removed", null], ["s1:hxIUQxk4VvZMQhaHp1cN9JGhidbuaVMzlJ7nFlIgSufQ0_bI3uk", "dev_UFAEsaR4.", "on", null], ["s1:EIva-GNMW9nBL3-AJt1uVrKhFtD32Rc4eCJUDUQgkkt6FkYasii8KRdIsxxyXMfwdANHXkme", "dev_Vkb3-Stl.", "removed", "dev_lvGSN8KQ9N6j"], ["s1:EIva-GNMW9nBL3-AJt1uVrKhFtD32Rc4eCJUDUQgkkt6FkYasii8KRdIsxxyXMfwdANHXkme", "dev_lvGSN8KQ.", "on", null]], "records": {"warranties": {"dev_UFAEsaR4.": 1, "dev_lvGSN8KQ.": 2}}}
+- left and joined again: {"devices": [["s1:qaJ6eNoOQ9hJpB2nYvxoiRV6ZpdvOtmdQ4Nr8_O4SiYGBKn-rg", "dev_xXyU-etL.", "removed", null], ["s1:AJhY_wyTl92HbKyA1X7JnX59-MNXUYr0WRC6rCEn1-JA2431TTw", "dev_4n1mt0Pu.", "on", null], ["s1:oAE7lF_CLDM-YTMNKlkhJw9SQFaqbp8-WxTpE1zhTyG7C8rvZz692J5N64wakQg3xfddh4ne", "dev_rnLcRS3l.", "removed", "dev_SsFbTIa8LQPz"], ["s1:oAE7lF_CLDM-YTMNKlkhJw9SQFaqbp8-WxTpE1zhTyG7C8rvZz692J5N64wakQg3xfddh4ne", "dev_SsFbTIa8.", "on", null]], "records": {"warranties": {"dev_4n1mt0Pu.": 1, "dev_SsFbTIa8.": 2}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -961,5 +961,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.31.0 on port 8787, data in /tmp/household-LFJblt
+Plenty Connect 0.31.0 on port 8787, data in /tmp/household-l4shGe
 ```
