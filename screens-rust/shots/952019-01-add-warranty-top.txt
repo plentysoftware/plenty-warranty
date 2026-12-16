@@ -1,0 +1,5 @@
+EditText: The product's web page
+EditText: What is it?
+EditText: Brand
+EditText: Model
+TextView: Warranty

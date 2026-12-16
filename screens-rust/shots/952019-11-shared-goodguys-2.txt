@@ -1,0 +1,3 @@
+EditText: https://www.thegoodguys.com.au/fisher-and-paykel-10kg-front-load-washer-wh1060p4
+EditText: What is it?
+TextView: Warranty
