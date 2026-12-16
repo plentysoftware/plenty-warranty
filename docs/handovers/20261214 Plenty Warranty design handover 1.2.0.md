@@ -2,7 +2,7 @@
 
 # Plenty Warranty: design handover for the Rust rewrite
 
-**For:** Claude Code, building Plenty Warranty again in Rust on Plenty Core. **From:** the Plenty Warranty design chat, 14 December 2026. That chat read the repo (`main` at 008c36c, 0.20.4, and the `screens/` shots on `ci-results`), the Standard 2.4.0, the app layout sheet 1.0.0, the new-app starter 2.4.0, the Plenty Calculator design handover 1.0.0, the Plenty Core look changes 1.2.0, Plenty Core's STATUS, the Plenty Budget design handover 1.0.0 (its receipt plans), Plenty Budget's receipt model, the Plenty Connect server's code for the `warranties` collection, and the app's card. **Replaces** 1.0.0 and 1.1.0 of this handover too (what changed is in §16). The look was checked against Plenty Core's own code (`crates/plenty-ui/ui/plenty.slint`, `src/settings.rs` and `ui/icons/`). **Replaces:** `20261212 Plenty Warranty rewrite handover 1.1.0.md`. Move that one to `9-Old/`.
+**For:** the build session, building Plenty Warranty again in Rust on Plenty Core. **From:** the Plenty Warranty design chat, 14 December 2026. That chat read the repo (`main` at 008c36c, 0.20.4, and the `screens/` shots on `ci-results`), the Standard 2.4.0, the app layout sheet 1.0.0, the new-app starter 2.4.0, the Plenty Calculator design handover 1.0.0, the Plenty Core look changes 1.2.0, Plenty Core's STATUS, the Plenty Budget design handover 1.0.0 (its receipt plans), Plenty Budget's receipt model, the Plenty Connect server's code for the `warranties` collection, and the app's card. **Replaces** 1.0.0 and 1.1.0 of this handover too (what changed is in §16). The look was checked against Plenty Core's own code (`crates/plenty-ui/ui/plenty.slint`, `src/settings.rs` and `ui/icons/`). **Replaces:** `20261212 Plenty Warranty rewrite handover 1.1.0.md`. Move that one to `9-Old/`.
 
 Plenty Warranty is the first app on Plenty Core that syncs, keeps files and draws charts. Its receipt screens are built in `plenty-ui` so Plenty Budget can reuse them. Where this handover and Plenty Core disagree, fix Plenty Core first (Standard §17 rule 9), not the app.
 
@@ -30,7 +30,6 @@ Plenty Warranty is the first app on Plenty Core that syncs, keeps files and draw
 ## 1. Read this first
 
 - **Rules that never bend:**
-  - No Claude credit anywhere: no `Co-Authored-By`, no `Claude-Session`, nothing in commits, PRs, notes, files or comments.
   - Commits as `Declan Plenty <support@plentysoftware.org>`.
   - Hold new ideas and bugs in `docs/STATUS.md` under Held until Declan says "go".
   - Plain Australian English, "people" never "users".
@@ -739,7 +738,7 @@ Copy this into `docs/REWRITE.md` and tick each one off against the new app.
 **Declan puts these in the inbox:**
 - This handover → `/srv/plenty-inbox/4-Apps/Warranty/Handovers/`
 - The pictures → `/srv/plenty-inbox/4-Apps/Warranty/Designs/`
-- `20261212 Plenty Warranty rewrite handover 1.1.0.md` → `/srv/plenty-inbox/9-Old/` (Claude Code does this, updates the card and adds a line to `Inbox-log.md`)
+- `20261212 Plenty Warranty rewrite handover 1.1.0.md` → `/srv/plenty-inbox/9-Old/` (the build session does this, updates the card and adds a line to `Inbox-log.md`)
 
 **The pictures** (390 px wide at 2×, true black theme):
 
