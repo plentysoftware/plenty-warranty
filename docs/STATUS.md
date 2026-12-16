@@ -2,7 +2,7 @@
 
 ## Version
 
-Released: **0.21.1 (beta)** (15 Dec 2026), VERSION_CODE 9 (APKs 91, 92, 93), on Plenty Core 0.16.1 (b3b67c8): four words that showed as their code names (Permissions, Allow notifications, a Your data line, Back) now use Plenty Core's words. Before it: **0.21.0 (beta), rewritten in Rust**, on Plenty Core 0.16.0. Before it: 0.20.4 (beta), Kotlin.
+Released: **0.21.1 (beta)** (15 Dec 2026, `v0.21.1 at 9c5f4e2`), VERSION_CODE 9 (APKs 91, 92, 93), on Plenty Core 0.16.1 (b3b67c8): four words that showed as their code names (Permissions, Allow notifications, a Your data line, Back) now use Plenty Core's words. Before it: **0.21.0 (beta), rewritten in Rust** (`v0.21.0 at 8326969`), on Plenty Core 0.16.0. Before it: 0.20.4 (beta), Kotlin.
 
 ## The Rust rewrite (branch `rust`)
 
@@ -10,7 +10,7 @@ Released: **0.21.1 (beta)** (15 Dec 2026), VERSION_CODE 9 (APKs 91, 92, 93), on 
 - **Part 1 (15 Dec, done):** the engine (`crates/warranty`, 111 tests), Plenty Core's pieces (branch `warranty-core`), the app logic (`crates/logic`: what's kept, the takeover, the changes with the bin, the daily check; 7 tests through a fake phone).
 - **Part 2 (15 Dec, done):** Plenty Core's last pieces on `warranty-core` (`fetch_hop` for Find my product, `Pick::OpenMany`, `share_files`, `open_file`; Check now compiles the shell's Java); `crates/logic` finished (Plenty Connect's round, Your data and Backups, Other ways to sync, Warranty's Settings pages, the widget and shortcuts); `crates/app` with every screen of handover §5 to §7; `android/` (0.20.4's names, one APK per processor, 0.21.0 code 8); Build and Release as Wallet's; GitHub's Build green with three debug APKs.
 - **Part 3 (15 Dec, the Pixel 9a check, done):** GitHub's debug APK checked on the Pixel (below); 14 things fixed, on `rust` and on Plenty Core's `warranty-core` (dcb3757, Check green; the submodule points at it). Screenshots (made-up data only) in `/srv/plenty-inbox/4-Apps/Warranty/20261215 Warranty 0.21.0 Pixel screenshots/`.
-- **Next:** Plenty Core released with Warranty's pieces and the submodule moved to it, then the release (not done here).
+- **Done:** `warranty-core` merged and released as Plenty Core 0.16.0, the submodule moved to it, then Warranty 0.21.0 released (and 0.21.1 on Core 0.16.1).
 - `docs/REWRITE.md` is the inventory (handover §10) with ticks.
 
 ## Decisions made for Declan
