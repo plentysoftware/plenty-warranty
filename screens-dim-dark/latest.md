@@ -1,9 +1,9 @@
 # screens-dim-dark: success
 
-- commit: 7f5c76b9c81308a6b0f27435aa9195dcdcbe732b
+- commit: c75cf23707a24d6907a1528a1c37a4e54f491886
 - ref: main
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/49510235004
-- time: 2026-12-15T11:32:52Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/49731976848
+- time: 2026-12-16T06:53:01Z
 
 ## Errors
 ```
@@ -88,7 +88,7 @@ w: file:///home/runner/work/plenty-warranty/plenty-warranty/app/src/main/kotlin/
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797332218302.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797401230295.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-warranty/plenty-warranty/build/reports/problems/problems-report.html
 
@@ -98,7 +98,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m
+BUILD SUCCESSFUL in 1m 34s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: dim-dark, 1080x2400, text 1x
@@ -109,7 +109,7 @@ Screen: dim-dark, 1080x2400, text 1x
 - dark (not true black): main screen: opened Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days
 - dark (not true black): main screen: opened Kettle. Breville BKE830. Covered. Ends in 11 months
 - dark (not true black): tab Warranties, tab 1 of 4: opened Washing machine. Fisher & Paykel WH1060SG1. Ending soon. Ends in 15 days
-- dark (not true black): tab Claims, tab 2 of 4: opened Cordless drill kit. 11/25/2026 · RY-55821 · Chuck slips under load.
+- dark (not true black): tab Claims, tab 2 of 4: opened Cordless drill kit. 11/26/2026 · RY-55821 · Chuck slips under load.
 - Settings > Plenty Connect: opened a new screen
 - Settings > Other ways to sync: opened a new screen
 - Settings > Your data: opened a new screen
