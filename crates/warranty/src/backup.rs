@@ -22,6 +22,11 @@ pub const MAX_FILE: u64 = 50 * 1024 * 1024;
 pub const MAX_JSON: u64 = 64 * 1024 * 1024;
 /// The most entries read.
 pub const MAX_ENTRIES: usize = 50_000;
+/// The recycle bin's key in `warranties.json` (17 Dec): each `{"collection", "id", "at", "data"}` as this phone kept
+/// it. 0.20.4 and the first Rust builds read only `warranties`, so they leave it.
+pub const BIN_KEY: &str = "bin";
+/// Where a file only something in the bin names goes in the zip: `files/bin/<its hash>`.
+pub const BIN_FILES: &str = "files/bin/";
 
 /// A file's path in a backup: `files/<its id>.<ending>`.
 pub fn path(a: &Attachment) -> String {
@@ -88,12 +93,35 @@ pub fn receipt_json(r: &Receipt) -> Value {
 
 /// The text of `warranties.json` (0.20.4's, indented by two).
 pub fn warranties_text(list: &[&Warranty]) -> String {
-    let v = json!({
+    text_with_bin(list, &[])
+}
+
+fn text_with_bin(list: &[&Warranty], bin: &[Value]) -> String {
+    let mut v = json!({
         "app": "warranty",
         "version": 1,
         "warranties": list.iter().map(|x| warranty_json(x)).collect::<Vec<_>>(),
     });
+    if let (false, Some(o)) = (bin.is_empty(), v.as_object_mut()) {
+        o.insert(BIN_KEY.into(), Value::Array(bin.to_vec()));
+    }
     serde_json::to_string_pretty(&v).unwrap_or_default()
+}
+
+/// Every file hash a binned thing names, once each.
+fn bin_hashes(v: &Value, out: &mut std::collections::BTreeSet<String>) {
+    match v {
+        Value::Object(o) => {
+            if let Some(Value::String(h)) = o.get("hash") {
+                if crate::record::is_hash(h) {
+                    out.insert(h.clone());
+                }
+            }
+            o.values().for_each(|x| bin_hashes(x, out));
+        }
+        Value::Array(a) => a.iter().for_each(|x| bin_hashes(x, out)),
+        _ => {}
+    }
 }
 
 /// The text of `receipts.json`.
@@ -117,18 +145,31 @@ pub fn write<W: Write + Seek>(
     receipts: &[&Receipt],
     open: &mut Opener<'_>,
 ) -> std::io::Result<()> {
+    write_with_bin(out, list, receipts, &[], open)
+}
+
+/// [`write`], with the recycle bin under [`BIN_KEY`] and the files only it names under [`BIN_FILES`] (a file a
+/// warranty here names too goes once, with the warranty).
+pub fn write_with_bin<W: Write + Seek>(
+    out: W,
+    list: &[&Warranty],
+    receipts: &[&Receipt],
+    bin: &[Value],
+    open: &mut Opener<'_>,
+) -> std::io::Result<()> {
     let mut zip = zip::ZipWriter::new(out);
     let opts = zip::write::SimpleFileOptions::default()
         .compression_method(zip::CompressionMethod::Deflated)
         .large_file(true);
     let err = |e: zip::result::ZipError| std::io::Error::other(e.to_string());
     zip.start_file(JSON, opts).map_err(err)?;
-    zip.write_all(warranties_text(list).as_bytes())?;
+    zip.write_all(text_with_bin(list, bin).as_bytes())?;
     if !receipts.is_empty() {
         zip.start_file(RECEIPTS, opts).map_err(err)?;
         zip.write_all(receipts_text(receipts).as_bytes())?;
     }
     let mut done = HashSet::new();
+    let mut sent: HashSet<String> = HashSet::new();
     let files = list
         .iter()
         .flat_map(|x| x.all_files())
@@ -140,6 +181,26 @@ pub fn write<W: Write + Seek>(
         }
         let Some(mut input) = open(a) else { continue };
         zip.start_file(p, opts).map_err(err)?;
+        std::io::copy(&mut input, &mut zip)?;
+        sent.insert(a.hash.clone());
+    }
+    let mut hashes = std::collections::BTreeSet::new();
+    bin.iter().for_each(|v| bin_hashes(v, &mut hashes));
+    for h in hashes {
+        if sent.contains(&h) {
+            continue;
+        }
+        let mut a = Attachment::new(
+            &h,
+            "file",
+            crate::record::OTHER,
+            "application/octet-stream",
+            0,
+        );
+        a.hash = h.clone();
+        let Some(mut input) = open(&a) else { continue };
+        zip.start_file(format!("{BIN_FILES}{h}"), opts)
+            .map_err(err)?;
         std::io::copy(&mut input, &mut zip)?;
     }
     zip.finish().map_err(err)?;
@@ -153,6 +214,8 @@ pub struct Contents {
     pub warranties: Vec<Warranty>,
     /// The receipts on their own.
     pub receipts: Vec<Receipt>,
+    /// What waited in the recycle bin ([`BIN_KEY`]), as written.
+    pub bin: Vec<Value>,
 }
 
 fn take_path(a: &mut Attachment, o: &Obj) {
@@ -203,6 +266,17 @@ pub fn parse(text: &str, ctx: &Ctx) -> Result<Contents, String> {
     Ok(Contents {
         warranties: warranties_of(o, ctx),
         receipts: receipts_of(o, ctx),
+        bin: o
+            .get(BIN_KEY)
+            .and_then(Value::as_array)
+            .map(|a| {
+                a.iter()
+                    .filter(|v| v.is_object())
+                    .take(10_000)
+                    .cloned()
+                    .collect()
+            })
+            .unwrap_or_default(),
     })
 }
 
