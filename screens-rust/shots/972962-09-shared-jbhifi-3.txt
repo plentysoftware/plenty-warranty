@@ -1,0 +1,3 @@
+EditText: https://www.jbhifi.com.au/products/samsung-s800d-s-series-ultra-slim-soundbar-black-2024
+EditText: Samsung S800D S-Series Ultra Slim Soundbar (Black) [2024]
+TextView: Warranty
