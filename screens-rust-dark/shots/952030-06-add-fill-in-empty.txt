@@ -1,2 +1,0 @@
-EditText: Search warranties
-TextView: Warranty
