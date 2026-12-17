@@ -8,7 +8,7 @@ use std::io::{Cursor, Read};
 
 use plenty_backup::schedule::{self, Every};
 use serde_json::{json, Map, Value};
-use warranty::record::{Attachment, Receipt, Warranty};
+use warranty::record::{kind_of, Attachment, Place, Receipt, Warranty};
 use warranty::sync::COLLECTION;
 
 use crate::keep::{Kept, BIN};
@@ -93,14 +93,142 @@ fn opener(k: &Kept) -> impl FnMut(&Attachment) -> Option<Box<dyn Read>> + '_ {
     }
 }
 
-/// A backup (.zip): every warranty and receipt you can change, with every file on this phone, and its name.
+/// How long the bin keeps things (30 days, ms).
+const BIN_KEEP_MS: i64 = 30 * 86_400_000;
+
+/// The recycle bin for a backup (17 Dec, Declan: every backup carries the bin): each warranty, receipt, claim and
+/// file waiting there, `{"collection", "id", "at", "data"}`, but ones shared with you to see only.
+fn bin_for_backup(k: &Kept) -> Vec<Value> {
+    let mut out = Vec::new();
+    for coll in [COLLECTION, BIN] {
+        for s in k.store.bin(coll).unwrap_or_default() {
+            if s.data.get("viewOnly").and_then(Value::as_bool) == Some(true) {
+                continue;
+            }
+            out.push(json!({"collection": coll, "id": s.id, "at": s.deleted_at.unwrap_or(0), "data": s.data}));
+        }
+    }
+    out
+}
+
+/// A binned warranty or receipt from a backup made yours, as a restored one is: off any server, never view only.
+fn as_yours(p: &mut Place) {
+    p.remote.clear();
+    p.rev = 0;
+    p.dirty = false;
+    p.owner.clear();
+    p.owner_id.clear();
+    p.view_only = false;
+    let household = p
+        .share
+        .split(';')
+        .next()
+        .unwrap_or("")
+        .starts_with("household");
+    p.share = if household { "household" } else { "private" }.into();
+}
+
+/// Puts what a backup's bin held back into the bin, each with the time it went in: never live, never over anything
+/// here with its id (live or binned), and nothing that has waited 30 days. A binned claim's or file's warranty is
+/// taken by `ids` to the one it came back as. Returns how many went in.
+fn bin_back(k: &Kept, phone: &dyn Phone, bin: &[Value], ids: &HashMap<String, String>) -> usize {
+    let c = ctx(phone);
+    let now = phone.now();
+    let mut n = 0;
+    for e in bin {
+        let Some(o) = e.as_object() else { continue };
+        let coll = match o.get("collection").and_then(Value::as_str) {
+            Some(COLLECTION) => COLLECTION,
+            Some(BIN) => BIN,
+            _ => continue,
+        };
+        let id = o.get("id").and_then(Value::as_str).unwrap_or("");
+        let at = o.get("at").and_then(Value::as_i64).unwrap_or(0);
+        let Some(data) = o.get("data").and_then(Value::as_object) else {
+            continue;
+        };
+        if id.is_empty() || id.len() > 200 || at <= 0 || now.saturating_sub(at) >= BIN_KEEP_MS {
+            continue;
+        }
+        if !matches!(k.store.get(coll, id), Ok(None)) {
+            continue;
+        }
+        let (value, here_only) = if coll == BIN {
+            let mut d = data.clone();
+            let moved = d
+                .get("warranty")
+                .and_then(Value::as_str)
+                .and_then(|w| ids.get(w))
+                .cloned();
+            if let Some(w) = moved {
+                d.insert("warranty".into(), json!(w));
+            }
+            (Value::Object(d), true)
+        } else if kind_of(data) == "receipt" {
+            let mut r = Receipt::from_json(data, &c);
+            r.id = id.to_string();
+            as_yours(&mut r.place);
+            (r.to_json(), r.place.phone_only)
+        } else {
+            let mut x = Warranty::from_json(data, &c);
+            x.id = id.to_string();
+            as_yours(&mut x.place);
+            (x.to_json(), x.place.phone_only)
+        };
+        if k.store.put(coll, id, value, now).is_err() {
+            continue;
+        }
+        let _ = k.store.set_here_only(coll, id, here_only);
+        if k.store.delete(coll, id, at).is_ok() {
+            n += 1;
+        } else {
+            // never left live
+            let _ = k.store.forget(coll, id);
+        }
+    }
+    n
+}
+
+/// The backup's warranties a binned claim or file belongs to, kept before they're brought in (for [`bin_owners`]).
+fn bin_linked(backed: &[Warranty], bin: &[Value]) -> Vec<Warranty> {
+    let wanted: std::collections::HashSet<&str> = bin
+        .iter()
+        .filter(|e| e.get("collection").and_then(Value::as_str) == Some(BIN))
+        .filter_map(|e| e.get("data")?.get("warranty")?.as_str())
+        .collect();
+    backed
+        .iter()
+        .filter(|x| wanted.contains(x.id.as_str()) && !x.name.trim().is_empty())
+        .cloned()
+        .collect()
+}
+
+/// Where each of those warranties is here now (its id in the backup to its id here), for [`bin_back`].
+fn bin_owners(k: &Kept, phone: &dyn Phone, linked: &[Warranty]) -> HashMap<String, String> {
+    if linked.is_empty() {
+        return HashMap::new();
+    }
+    let here = k.warranties(&ctx(phone));
+    linked
+        .iter()
+        .filter_map(|x| {
+            here.iter()
+                .find(|h| warranty::backup::same(h, x))
+                .map(|h| (x.id.clone(), h.id.clone()))
+        })
+        .collect()
+}
+
+/// A backup (.zip): every warranty and receipt you can change, with every file on this phone, the recycle bin (with
+/// its files), and its name.
 pub fn backup(k: &Kept, phone: &dyn Phone) -> Option<(String, Vec<u8>)> {
     let (list, receipts) = yours(k, phone);
     let refs: Vec<&Warranty> = list.iter().collect();
     let rrefs: Vec<&Receipt> = receipts.iter().collect();
+    let bin = bin_for_backup(k);
     let mut out = Cursor::new(Vec::new());
     let mut open = opener(k);
-    warranty::backup::write(&mut out, &refs, &rrefs, &mut open).ok()?;
+    warranty::backup::write_with_bin(&mut out, &refs, &rrefs, &bin, &mut open).ok()?;
     Some((
         warranty::paper::backup_name(crate::phone::today(phone)),
         out.into_inner(),
@@ -208,7 +336,10 @@ pub fn bring_in(k: &Kept, phone: &dyn Phone, bytes: &[u8], m: &Money) -> Result<
                 Ok(())
             },
         )?;
+        let linked = bin_linked(&contents.warranties, &contents.bin);
         let n = add_all(k, phone, contents.warranties, contents.receipts, &hashes, m);
+        let owners = bin_owners(k, phone, &linked);
+        bin_back(k, phone, &contents.bin, &owners);
         return Ok(count("wr_imported", n as i64));
     }
     let text = String::from_utf8_lossy(bytes);
@@ -390,5 +521,65 @@ mod tests {
         let (pdf_name, pdf) = paper(&k, &f, &m);
         assert!(pdf_name.ends_with(".pdf"));
         assert!(pdf.starts_with(b"%PDF"));
+    }
+
+    #[test]
+    fn the_bin_goes_in_the_backup_and_comes_back_to_the_bin() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut k = Kept::open(dir.path()).unwrap();
+        let f = Fake::new(1_797_285_600_000, None);
+        let c = ctx(&f);
+        let mut live = Warranty::new("w1", &c);
+        live.name = "Kettle".into();
+        live.claims.push(warranty::record::Claim::new("c1", &c));
+        crate::act::save(&k, &f, &live).unwrap();
+        let mut gone = Warranty::new("w2", &c);
+        gone.name = "Toaster".into();
+        let a = k
+            .keep_file(
+                &mut &b"toaster receipt"[..],
+                "f2",
+                "Toaster.pdf",
+                "receipt",
+                "application/pdf",
+            )
+            .unwrap();
+        gone.files.push(a.clone());
+        crate::act::save(&k, &f, &gone).unwrap();
+        crate::act::delete(&mut k, &f, &["w2".into()]).unwrap();
+        let claim = crate::act::delete_claim(&k, &f, "w1", "c1").unwrap();
+        let at = k.store.get(COLLECTION, "w2").unwrap().unwrap().deleted_at;
+        assert!(at.is_some());
+        let (_, bytes) = backup(&k, &f).unwrap();
+
+        let dir2 = tempfile::tempdir().unwrap();
+        let k2 = Kept::open(dir2.path()).unwrap();
+        let m = Money {
+            home: "AUD".into(),
+            ..Money::default()
+        };
+        assert_eq!(bring_in(&k2, &f, &bytes, &m).unwrap(), "Added 1 warranty");
+        let here = k2.warranties(&c);
+        assert_eq!(here.len(), 1);
+        assert_eq!(here[0].name, "Kettle");
+        let binned = k2.store.get(COLLECTION, "w2").unwrap().unwrap();
+        assert!(binned.deleted);
+        assert_eq!(binned.deleted_at, at);
+        let back = Warranty::from_json(binned.data.as_object().unwrap(), &c);
+        assert!(k2.has_file(&back.files[0]));
+        let part = k2.store.get(BIN, &claim).unwrap().unwrap();
+        assert!(part.deleted);
+        assert_eq!(part.data["warranty"], json!(here[0].id));
+        let rows = k2.bin_rows().len();
+        assert_eq!(rows, 2);
+
+        // again: nothing more, nothing live
+        assert_eq!(bring_in(&k2, &f, &bytes, &m).unwrap(), "Added 0 warranties");
+        assert_eq!(k2.bin_rows().len(), rows);
+        assert_eq!(k2.warranties(&c).len(), 1);
+        assert_eq!(
+            k2.store.get(COLLECTION, "w2").unwrap().unwrap().deleted_at,
+            at
+        );
     }
 }
