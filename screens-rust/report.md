@@ -58,7 +58,7 @@ The app's language: en-AU.
   - A Plenty Warranty backup (.zip). Adds what isn't here already, with its files and claims: opened another app or Android's own screen
   - Spreadsheet (.csv). In Warracker's columns, so Warracker can read it in too: opened another app or Android's own screen
   - Backup (.zip). Everything, with every file: read back by Plenty Warranty on any phone: opened another app or Android's own screen
-  - A list on paper (PDF). For insurance, or to print: what, when, where from, when it ends, and the price: opened another app or Android's own screen
+  - A list on paper (PDF). For insurance, or to print: what, when, where from, when it ends, and the price: did nothing on screen
 - `023.png` normal: Settings › Your data › What's stored (over the page)
   - What's stored: opened a dialog
   - (came back to Your data, not Settings)
@@ -129,85 +129,86 @@ The app's language: en-AU.
   - Same colours in every Plenty app: switched on, then back
 - `053.png` normal: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-  - Corners, Round: did nothing on screen
-- `054.png` normal: Settings › Make it yours › Spacing, Normal (over the page)
+- `054.png` normal: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+- `055.png` normal: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
-- `055.png` normal: Settings › Make it yours › Names under the tabs, Always (over the page)
+- `056.png` normal: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
-- `056.png` normal: Settings › Accessibility
+- `057.png` normal: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `057.png` normal: Settings › Accessibility › Text size, Normal (over the page)
+- `058.png` normal: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `058.png` normal: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `059.png` normal: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
-- `059.png` normal: Settings › Accessibility › Bold text (switched)
+- `060.png` normal: Settings › Accessibility › Bold text (switched)
   - Bold text: switched on, then back
-- `060.png` normal: Settings › Accessibility › High contrast (switched)
+- `061.png` normal: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `061.png` normal: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `062.png` normal: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `062.png` normal: Settings › Accessibility › Easier reading spacing (switched)
+- `063.png` normal: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `063.png` normal: Settings › Accessibility › Show ticks on switches (switched)
+- `064.png` normal: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `064.png` normal: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `065.png` normal: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `065.png` normal: Settings › Accessibility › Bigger buttons (switched)
+- `066.png` normal: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `066.png` normal: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `067.png` normal: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `067.png` normal: Settings › Accessibility › No swiping (switched)
+- `068.png` normal: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `068.png` normal: Settings › Accessibility › Less motion (switched)
+- `069.png` normal: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `069.png` normal: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `070.png` normal: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `070.png` normal: Settings › Accessibility › Messages stay longer (switched)
+- `071.png` normal: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: opened another app or Android's own screen
-- `071.png` normal: Settings › Language and region
+- `072.png` normal: Settings › Language and region
   - Language and region: opened Language and region
-- `072.png` normal: Settings › Language and region › Language, English (over the page)
+- `073.png` normal: Settings › Language and region › Language, English (over the page)
   - Language, English: opened a dialog
-- `073.png` normal: Settings › Language and region › Region, As the phone: Australia (over the page)
+- `074.png` normal: Settings › Language and region › Region, As the phone: Australia (over the page)
   - Region, As the phone: Australia: opened a dialog
-- `074.png` normal: Settings › Language and region › Format
+- `075.png` normal: Settings › Language and region › Format
   - Format: opened Format
-- `075.png` normal: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+- `076.png` normal: Settings › Language and region › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-- `076.png` normal: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+- `077.png` normal: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
   - Temperature, Region default: Celsius (°C): opened a dialog
-- `077.png` normal: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+- `078.png` normal: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
   - Currency, Region default: AUD: opened a dialog
-- `078.png` normal: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+- `079.png` normal: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `079.png` normal: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `080.png` normal: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `080.png` normal: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (over the page)
+- `081.png` normal: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (over the page)
   - Date format, Region default: 18/12/2026: opened a dialog
-- `081.png` normal: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+- `082.png` normal: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `082.png` normal: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+- `083.png` normal: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `083.png` normal: Settings › Format
+- `084.png` normal: Settings › Format
   - Format: opened Format
-- `084.png` normal: Settings › Privacy and security
+- `085.png` normal: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `085.png` normal: Settings › Privacy and security › App lock, Off (a list of 16)
+- `086.png` normal: Settings › Privacy and security › App lock, Off (a list of 16)
   - App lock, Off: opened a list of 16 choices
-- `086.png` normal: Settings › Privacy and security › Hide from screenshots (switched)
+- `087.png` normal: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-- `087.png` normal: Settings › Privacy and security › Offline mode (switched)
+- `088.png` normal: Settings › Privacy and security › Offline mode (switched)
   - Offline mode: switched on, then back
-- `088.png` normal: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+- `089.png` normal: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
   - Use a proxy or Tor, Off: opened a dialog
-- `089.png` normal: Settings › Privacy and security › What this app sent. 3 addresses this month
+- `090.png` normal: Settings › Privacy and security › What this app sent. 3 addresses this month
   - What this app sent. 3 addresses this month: opened What this app sent
-- `090.png` normal: Settings › Privacy and security › Share privately (switched)
+- `091.png` normal: Settings › Privacy and security › Share privately (switched)
   - Share privately: switched on, then back
-- `091.png` normal: Settings › Privacy and security › Plain file names (switched)
+- `092.png` normal: Settings › Privacy and security › Plain file names (switched)
   - Plain file names: switched on, then back
-- `092.png` normal: Settings › Help
+- `093.png` normal: Settings › Help
   - Help: opened Help
   - How do I add a warranty?: did nothing on screen
   - Where are my receipts kept?: did nothing on screen
@@ -217,14 +218,14 @@ The app's language: en-AU.
   - How do I keep my things safe?: did nothing on screen
   - How do I get updates?: did nothing on screen
   - More help on the web: opened another app or Android's own screen
-- `093.png` normal: Settings › About
+- `094.png` normal: Settings › About
   - About: opened About
-- `094.png` normal: Settings › About › App version, 0.22.0 (over the page)
+- `095.png` normal: Settings › About › App version, 0.22.0 (over the page)
   - App version, 0.22.0: changed the page
-- `095.png` normal: Settings › About › Core version, 0.33.0 (over the page)
+- `096.png` normal: Settings › About › Core version, 0.33.0 (over the page)
   - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: did nothing on screen
   - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
-  - Privacy: did nothing on screen
+  - Privacy: opened another app or Android's own screen
   - Plenty Software: opened another app or Android's own screen

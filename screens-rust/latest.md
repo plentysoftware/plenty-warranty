@@ -1,9 +1,9 @@
 # screens-rust: success
 
-- commit: 8d2aaa51953f62492887f78450521cf6edb33d7e
+- commit: 468f8c920a816b5c3a691380540dc34584e6a7fb
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/50379618841
-- time: 2026-12-18T21:43:02Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/50394635954
+- time: 2026-12-18T22:54:22Z
 
 ## Errors
 ```
@@ -129,5 +129,5 @@ walk: normal: Settings › About › What's new
 walk: normal: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: normal: Settings › About › Privacy
 walk: normal: Settings › Plenty Software
-95 screenshots, 0 problems: out/report.md
+96 screenshots, 0 problems: out/report.md
 ```
