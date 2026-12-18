@@ -55,7 +55,7 @@ The app's language: en-AU.
 - `022.png` dark: Settings › Your data › From a Warracker server. Every warranty, with its claims, receipts, photos, manuals and other documents › Bring them across (over the page)
   - Bring them across: changed the page
   - A spreadsheet (.csv). Warracker's export, or any list of warranties: the columns are matched by their names: opened another app or Android's own screen
-  - A Plenty Warranty backup (.zip). Adds what isn't here already, with its files and claims: opened another app or Android's own screen
+  - A Plenty Warranty backup (.zip). Adds what isn't here already, with its files and claims: did nothing on screen
   - Spreadsheet (.csv). In Warracker's columns, so Warracker can read it in too: opened another app or Android's own screen
   - Backup (.zip). Everything, with every file: read back by Plenty Warranty on any phone: opened another app or Android's own screen
   - A list on paper (PDF). For insurance, or to print: what, when, where from, when it ends, and the price: did nothing on screen
@@ -224,7 +224,7 @@ The app's language: en-AU.
 - `095.png` dark: Settings › About › Core version, 0.33.0 (over the page)
   - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
-  - What's new: did nothing on screen
+  - What's new: opened another app or Android's own screen
   - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
   - Privacy: did nothing on screen
   - Plenty Software: opened another app or Android's own screen
