@@ -1,3 +1,0 @@
-EditText: https://www.bunnings.com.au/ryobi-18v-one-hp-brushless-compact-drill-driver-2ah-kit_p1181046
-EditText: What is it?
-TextView: Warranty

@@ -1,144 +1,133 @@
 # screens-rust: failure
 
-- commit: 87f980a873d74f2a8997105f8f9d78325aa4f357
+- commit: f765bbba64c474b15b14d9a4d04339be31ac30c1
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/50246431051
-- time: 2026-12-18T07:19:01Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/50247725854
+- time: 2026-12-18T08:45:33Z
 
 ## Errors
 ```
-error: failed to run custom build command for `plenty-warranty v0.22.0 (/home/runner/work/plenty-warranty/plenty-warranty/crates/app)`
-
-Caused by:
-  process didn't exit successfully: `/home/runner/work/plenty-warranty/plenty-warranty/crates/app/target/release/build/plenty-warranty/f82cea641b8cc32c/out/build_script_build` (exit status: 1)
-  --- stderr
---
-  error: The `accessible-role` property must be a constant expression
-      --> /home/runner/work/plenty-warranty/plenty-warranty/crates/app/ui/warranty.slint:1016:50
-       |
-  1016 | ...                   accessible-role: d.heading == "link" ? AccessibleRole.button : AccessibleRole.text;
-       |                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ```
 ## End of the log
 ```
-   Compiling android-activity v0.6.1
-   Compiling walkdir v2.5.1
-   Compiling lock_api v0.4.14
-   Compiling ml-kem v0.3.8
-   Compiling poly1305 v0.9.1
-   Compiling plenty-crypto v0.31.2 (/home/runner/work/plenty-warranty/plenty-warranty/plenty-core/crates/plenty-crypto)
-   Compiling plenty-model v0.31.2 (/home/runner/work/plenty-warranty/plenty-warranty/plenty-core/crates/plenty-model)
-   Compiling i18n-embed-impl v0.8.4
-   Compiling chrono v0.4.46
-   Compiling futures-executor v0.3.34
-   Compiling x25519-dalek v3.0.0
-   Compiling parley v0.13.0
-   Compiling lyon_algorithms v1.0.22
-   Compiling lyon_extra v1.1.0
-   Compiling i-slint-renderer-skia v1.20.0 (/home/runner/work/plenty-warranty/slint/internal/renderers/skia)
-   Compiling aead v0.6.1
-   Compiling i-slint-core-macros v1.20.0 (/home/runner/work/plenty-warranty/slint/internal/core-macros)
-   Compiling extended v0.1.0
-   Compiling i-slint-core v1.20.0 (/home/runner/work/plenty-warranty/slint/internal/core)
-   Compiling i-slint-backend-android-activity v1.20.0 (/home/runner/work/plenty-warranty/slint/internal/backends/android-activity)
-   Compiling symphonia-format-riff v0.6.1
-   Compiling zip v9.9.0
-   Compiling chacha20poly1305 v0.11.0
-   Compiling rustls v0.23.49
-   Compiling x-wing v0.1.1
-   Compiling futures v0.3.34
-   Compiling parking_lot v0.12.5
-   Compiling fluent v0.17.0
-   Compiling symphonia-bundle-flac v0.6.1
-   Compiling symphonia-format-isomp4 v0.6.1
-   Compiling symphonia-codec-aac v0.6.1
-   Compiling rust-embed v8.14.0
-   Compiling p521 v0.14.1
-   Compiling p256 v0.14.0
-   Compiling p384 v0.14.0
-   Compiling turboshake v0.7.1
-   Compiling symphonia-bundle-mp3 v0.6.1
-   Compiling symphonia-codec-pcm v0.6.1
-   Compiling arc-swap v1.9.5
-   Compiling encoding_rs v0.8.44
-   Compiling nom v8.0.0
-   Compiling proc-macro-error-attr3 v3.1.1
-   Compiling alloc-no-stdlib v2.0.4
-   Compiling ureq v3.6.0
-   Compiling alloc-stdlib v0.2.4
-   Compiling proc-macro-error3 v3.1.1
-   Compiling i18n-embed v0.16.0
-   Compiling symphonia v0.6.1
-   Compiling hpke v0.15.3
-   Compiling accesskit_android v0.9.1 (/home/runner/work/plenty-warranty/plenty-warranty/plenty-core/vendor/accesskit_android-0.9.1)
-   Compiling cookie-factory v0.3.3
-   Compiling plenty-pdf v0.31.2 (/home/runner/work/plenty-warranty/plenty-warranty/plenty-core/crates/plenty-pdf)
-   Compiling rand v0.10.5
-   Compiling i-slint-backend-selector v1.20.0 (/home/runner/work/plenty-warranty/slint/internal/backends/selector)
-   Compiling plenty-protocol v0.31.2 (/home/runner/work/plenty-warranty/plenty-warranty/plenty-core/crates/plenty-protocol)
-   Compiling pbkdf2 v0.13.0
-   Compiling unicode-normalization v0.1.26
-   Compiling salsa20 v0.11.0
-   Compiling md-5 v0.10.6
-   Compiling secrecy v0.10.3
-   Compiling bech32 v0.12.0
-   Compiling io_tee v0.1.1
-   Compiling strsim v0.11.1
-   Compiling multiversion_no_op v1.0.0
-   Compiling unicode-properties v0.1.5
-   Compiling core_detect v1.0.0
-   Compiling stringprep v0.1.5
-   Compiling plenty-ui v0.31.2 (/home/runner/work/plenty-warranty/plenty-warranty/plenty-core/crates/plenty-ui)
-   Compiling age-core v0.13.0
-   Compiling i18n-embed-fl v0.10.1
-   Compiling plenty-audio v0.31.2 (/home/runner/work/plenty-warranty/plenty-warranty/plenty-core/crates/plenty-audio)
-   Compiling scrypt v0.12.0
-   Compiling plenty-sync v0.31.2 (/home/runner/work/plenty-warranty/plenty-warranty/plenty-core/crates/plenty-sync)
-   Compiling brotli-decompressor v5.0.3
-   Compiling plenty-store v0.31.2 (/home/runner/work/plenty-warranty/plenty-warranty/plenty-core/crates/plenty-store)
-   Compiling slint-build v1.20.0 (/home/runner/work/plenty-warranty/slint/api/rs/build)
-   Compiling aes v0.9.4
-   Compiling ecb v0.2.1
-   Compiling cbc v0.2.1
-   Compiling md-5 v0.11.0
-   Compiling weezl v0.2.1
-   Compiling rangemap v1.9.0
-   Compiling lopdf v0.48.0
-warning: i-slint-backend-android-activity@1.20.0: ANDROID_BUILD_TOOLS_VERSION environment variable is not set, using '37.0.0'.
-   Compiling plenty-warranty v0.22.0 (/home/runner/work/plenty-warranty/plenty-warranty/crates/app)
-   Compiling plenty-shell v0.31.2 (/home/runner/work/plenty-warranty/plenty-warranty/plenty-core/crates/plenty-shell)
-   Compiling warranty v0.22.0 (/home/runner/work/plenty-warranty/plenty-warranty/crates/warranty)
-   Compiling age v0.13.0
-   Compiling slint-macros v1.20.0 (/home/runner/work/plenty-warranty/slint/api/rs/macros)
-   Compiling plenty-backup v0.31.2 (/home/runner/work/plenty-warranty/plenty-warranty/plenty-core/crates/plenty-backup)
-   Compiling plenty-photo v0.31.2 (/home/runner/work/plenty-warranty/plenty-warranty/plenty-core/crates/plenty-photo)
-   Compiling plenty-privacy v0.31.2 (/home/runner/work/plenty-warranty/plenty-warranty/plenty-core/crates/plenty-privacy)
-   Compiling warranty-logic v0.22.0 (/home/runner/work/plenty-warranty/plenty-warranty/crates/logic)
-   Compiling slint v1.20.0 (/home/runner/work/plenty-warranty/slint/api/rs/slint)
-error: failed to run custom build command for `plenty-warranty v0.22.0 (/home/runner/work/plenty-warranty/plenty-warranty/crates/app)`
+    Finished `release` profile [optimized] target(s) in 2m 27s
+     Copying libraries to /home/runner/work/plenty-warranty/plenty-warranty/crates/app/jniLibs
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :shell:preBuild UP-TO-DATE
+> Task :shell:preDebugBuild UP-TO-DATE
+> Task :shell:processDebugNavigationResources
+> Task :app:processDebugNavigationResources
+> Task :shell:generateDebugResources
+> Task :shell:packageDebugResources
+> Task :shell:javaPreCompileDebug
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :shell:generateDebugAssets UP-TO-DATE
+> Task :app:javaPreCompileDebug
+> Task :shell:parseDebugLocalResources
+> Task :app:parseDebugLocalResources
+> Task :shell:mergeDebugAssets
+> Task :shell:generateDebugRFile
+> Task :app:generateDebugRFile
+> Task :app:mergeDebugAssets
+> Task :shell:compileDebugKotlin NO-SOURCE
 
-Caused by:
-  process didn't exit successfully: `/home/runner/work/plenty-warranty/plenty-warranty/crates/app/target/release/build/plenty-warranty/f82cea641b8cc32c/out/build_script_build` (exit status: 1)
-  --- stderr
-  warning: The property 'rotation-angle' has been deprecated: Please use 'transform-rotation' instead
-      --> /home/runner/work/plenty-warranty/plenty-warranty/plenty-core/crates/plenty-ui/ui/plenty.slint:5898:175
-       |
-  5898 | ...px; height: 16px; y: (parent.height - self.height) / 2; rotation-angle: 90deg; accessible-role: none; }
-       |                                                            ^^^^^^^^^^^^^^
-       |
-  warning: The property 'viewport-height' has been deprecated: Please use 'content-height' instead
-      --> /home/runner/work/plenty-warranty/plenty-warranty/plenty-core/crates/plenty-ui/ui/plenty.slint:5971:13
-       |
-  5971 |             viewport-height: rows.preferred-height;
-       |             ^^^^^^^^^^^^^^^
-  error: The `accessible-role` property must be a constant expression
-      --> /home/runner/work/plenty-warranty/plenty-warranty/crates/app/ui/warranty.slint:1016:50
-       |
-  1016 | ...                   accessible-role: d.heading == "link" ? AccessibleRole.button : AccessibleRole.text;
-       |                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  ["/home/runner/work/plenty-warranty/plenty-warranty/plenty-core/crates/plenty-ui/ui/plenty.slint:5898: The property 'rotation-angle' has been deprecated: Please use 'transform-rotation' instead", "/home/runner/work/plenty-warranty/plenty-warranty/plenty-core/crates/plenty-ui/ui/plenty.slint:5971: The property 'viewport-height' has been deprecated: Please use 'content-height' instead", "/home/runner/work/plenty-warranty/plenty-warranty/crates/app/ui/warranty.slint:1016: The `accessible-role` property must be a constant expression"]
-warning: build failed, waiting for other jobs to finish...
-note: If the build failed due to a missing target, you can run this command:
-note: 
-note:     rustup target install x86_64-linux-android
+> Task :shell:compileDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:compressDebugAssets
+> Task :shell:bundleLibCompileToJarDebug
+> Task :app:generateDebugGlobalSynthetics
+> Task :app:compileDebugKotlin NO-SOURCE
+> Task :app:compileDebugJavaWithJavac
+> Task :app:compressDebugJavaRes NO-SOURCE
+> Task :shell:compressDebugJavaRes NO-SOURCE
+> Task :app:mergeDebugJavaResource
+> Task :app:desugarDebugFileDependencies
+> Task :app:checkDebugDuplicateClasses
+> Task :shell:writeDebugAarMetadata
+> Task :shell:bundleLibRuntimeToDirDebug
+> Task :app:mapDebugSourceSetPaths
+> Task :app:checkDebugAarMetadata
+> Task :app:compileDebugNavigationResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :shell:extractDeepLinksDebug
+> Task :app:mergeDebugResources
+> Task :shell:mapDebugSourceSetPaths
+
+> Task :shell:processDebugManifest
+/home/runner/work/plenty-warranty/plenty-warranty/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:95:9-96:96 Warning:
+	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:95 to replace other declarations but no other declaration present
+
+> Task :shell:compileDebugLibraryResources
+
+> Task :app:processDebugMainManifest
+/home/runner/work/plenty-warranty/plenty-warranty/android/app/src/main/AndroidManifest.xml:21:37-70 Warning:
+	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
+The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
+/home/runner/work/plenty-warranty/plenty-warranty/android/app/src/debug/AndroidManifest.xml Warning:
+	uses-permission#android.permission.USE_FINGERPRINT was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
+/home/runner/work/plenty-warranty/plenty-warranty/android/app/src/debug/AndroidManifest.xml Warning:
+	uses-permission#android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
+
+> Task :app:processDebugManifest
+> Task :app:mergeDebugJniLibFolders
+> Task :app:processDebugManifestForPackage
+> Task :app:mergeLibDexDebug
+> Task :shell:mergeDebugJniLibFolders
+> Task :shell:mergeDebugNativeLibs NO-SOURCE
+> Task :shell:copyDebugJniLibsProjectOnly
+> Task :app:processDebugResources
+> Task :app:validateSigningDebug
+> Task :app:mergeExtDexDebug
+> Task :app:dexBuilderDebug
+> Task :app:mergeProjectDexDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :shell:checkDebugAarMetadata
+> Task :shell:stripDebugDebugSymbols NO-SOURCE
+> Task :shell:copyDebugJniLibsProjectAndLocalJars
+> Task :app:mergeDebugNativeLibs
+> Task :shell:extractDebugAnnotations
+> Task :shell:extractDeepLinksForAarDebug
+> Task :shell:mergeDebugGeneratedProguardFiles
+> Task :shell:mergeDebugConsumerProguardFiles
+> Task :shell:prepareDebugArtProfile
+> Task :shell:prepareLintJarForPublish
+> Task :shell:mergeDebugJavaResource
+> Task :shell:syncDebugLibJars
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libplenty_warranty.so. Run with --info option to learn more.
+
+> Task :shell:bundleDebugAar
+> Task :shell:assembleDebug
+
+> Task :app:packageDebug
+There are no .so files available to package in the APK for armeabi-v7a.
+There are no .so files available to package in the APK for arm64-v8a.
+
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797579876749.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/plenty-warranty/plenty-warranty/android/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 59s
+63 actionable tasks: 63 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
+20 screenshots, 3 problems: out/report.md
 ```
