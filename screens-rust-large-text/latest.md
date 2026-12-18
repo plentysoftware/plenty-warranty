@@ -1,9 +1,9 @@
 # screens-rust-large-text: success
 
-- commit: 8d2aaa51953f62492887f78450521cf6edb33d7e
+- commit: 468f8c920a816b5c3a691380540dc34584e6a7fb
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/50379618841
-- time: 2026-12-18T21:36:52Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/50394635954
+- time: 2026-12-18T23:10:05Z
 
 ## Errors
 ```
@@ -17,7 +17,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 26s
+BUILD SUCCESSFUL in 1m 7s
 63 actionable tasks: 63 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 walk: large-text: Settings › Plenty Connect
@@ -129,5 +129,5 @@ walk: large-text: Settings › About › What's new
 walk: large-text: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: large-text: Settings › About › Privacy
 walk: large-text: Settings › Plenty Software
-85 screenshots, 0 problems: out/report.md
+86 screenshots, 0 problems: out/report.md
 ```
