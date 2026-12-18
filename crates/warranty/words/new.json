@@ -79,6 +79,8 @@
     "wr_online_connect": "Plenty Connect: your warranties, receipts and claims go only to your own Plenty Connect server, once you join one.",
     "wr_online_find": "Find my product: only the shop page you give it, and that page's picture, when you tap Fill in or share a page to the app.",
     "wr_online_warracker": "From a Warracker server: only the address you type, when you tap Bring them across. The password is used once and never kept.",
-    "wr_export_pick_title": "Choose what to export"
+    "wr_export_pick_title": "Choose what to export",
+    "wr_choose_photo": "Choose a photo",
+    "wr_remind_allow": "Allow notifications so they reach you"
   }
 }

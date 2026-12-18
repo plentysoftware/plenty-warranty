@@ -464,9 +464,9 @@ fn form_save(win: &WarrantyWindow, st: &mut Ui, phone: &dyn AppPhone) {
         win.set_fm_message(p.0.into());
         return;
     }
-    if remind && !phone.notifications_allowed() {
-        phone.ask("notifications");
-    }
+    // no permission question straight after Save (the phone click-through, 18 Dec 2026): the warranty's page says
+    // its reminders need notifications, and a tap on Reminders asks
+    let _ = remind;
     st.form = None;
     st.warranty = Some(x.id.clone());
     crate::screens::show_warranty(win, st, phone);
@@ -1210,8 +1210,18 @@ pub(crate) fn wire(win: &WarrantyWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn Ap
         let mut s = st.borrow_mut();
         let Some(f) = s.form.as_mut() else { return };
         collect(&win, f);
-        match find::search_words(&f.x, "") {
-            Some(q) => phone.open_link(&find::search_address(&q)),
+        // words typed in the link box that aren't a link are searched too, and the way back is said (0.20.4)
+        let typed = win.get_fm_link().to_string();
+        let typed = if find::find_url(&typed).is_some() {
+            String::new()
+        } else {
+            typed
+        };
+        match find::search_words(&f.x, typed.trim()) {
+            Some(q) => {
+                phone.open_link(&find::search_address(&q));
+                win.set_fm_find_said(w("wr_find_share_back").into());
+            }
             None => win.set_fm_find_said(w("wr_find_search_first").into()),
         }
     });

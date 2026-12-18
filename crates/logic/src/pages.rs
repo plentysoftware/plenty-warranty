@@ -45,6 +45,11 @@ pub fn app() -> App {
             make::note(&w("wr_shortcuts_note")),
         ],
         bottom_bar: true,
+        // Warranty's export takes a password; it carries no Plenty Connect details (the alignment findings)
+        export: plenty_ui::settings::Export {
+            password: true,
+            connect: false,
+        },
     }
 }
 
@@ -511,17 +516,39 @@ pub fn your_data() -> Vec<Section> {
 
 /// Privacy and security: Plenty Core's page, then **What leaves this phone** (0.20.4's words, naming the scanner).
 pub fn privacy(k: &Kept, online: &[Row]) -> Page {
-    let mut p = plenty_ui::settings::privacy(
-        k.state.lock.on,
-        k.state.lock.after_ms,
-        k.state.shared.hide_screens,
-        online,
-    );
+    privacy_on(
+        k,
+        plenty_ui::settings::privacy(
+            k.state.lock.on,
+            k.state.lock.after_ms,
+            k.state.shared.hide_screens,
+            online,
+        ),
+    )
+}
+
+/// Warranty's What leaves your phone added to Plenty Core's Privacy and security page, which already holds the
+/// privacy round's rows Warranty turns on ([`pieces`]).
+pub fn privacy_on(_k: &Kept, mut p: Page) -> Page {
     p.sections.push(Section {
         label: Some(w("wr_section_leaves")),
         rows: vec![make::note(&w("wr_privacy"))],
     });
     p
+}
+
+/// The privacy round's pieces Warranty turns on (Plenty Core's docs/PRIVACY-ROUND.md): Share privately and plain
+/// file names for receipts, photos and documents shared, and, as Warranty goes online for Find my product, offline
+/// mode, a proxy or Tor, and What this app sent. Not Lock exports: backups already take the backup password.
+pub fn pieces() -> plenty_ui::privacy::Pieces {
+    plenty_ui::privacy::Pieces {
+        share_privately: true,
+        plain_names: true,
+        offline: true,
+        proxy: true,
+        sent: true,
+        ..Default::default()
+    }
 }
 
 /// Privacy's Going online rows: each address the app can reach (handover §3), and what for.
@@ -640,6 +667,14 @@ mod tests {
             .flat_map(|s| &s.rows)
             .map(|r| r.title().to_string())
             .collect()
+    }
+
+    #[test]
+    fn the_privacy_pieces_warranty_turns_on() {
+        let p = pieces();
+        assert!(p.share_privately && p.plain_names && p.offline && p.proxy && p.sent);
+        assert!(!p.clipboard && !p.rough_location && !p.private_notifications);
+        assert!(!app().export.connect);
     }
 
     #[test]

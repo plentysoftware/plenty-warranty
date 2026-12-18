@@ -214,6 +214,10 @@ pub trait AppPhone: Phone {
     fn handed_text(&self) -> Option<String> {
         None
     }
+    /// Is this app genuine? From how it's signed (None: the phone didn't say).
+    fn genuine(&self) -> Option<bool> {
+        None
+    }
     /// Android handed the open app a new intent (something shared to it, a shortcut) since this was last asked:
     /// where it asks to open (or None for a plain open). None when nothing new came.
     fn new_opening(&self) -> Option<Option<String>> {
@@ -398,6 +402,10 @@ pub(crate) struct Ui {
     pub(crate) welcome: Option<(String, plenty_sync::family::Status)>,
     pub(crate) people: Vec<(String, String)>,
     pub(crate) first_day: std::cell::Cell<Option<i32>>,
+    /// Is this app genuine? (About), asked once at the start.
+    pub(crate) genuine: Option<bool>,
+    /// The app's files folder (What this app sent's list), None on a computer.
+    pub(crate) files_dir: Option<PathBuf>,
 }
 
 impl Ui {
@@ -451,8 +459,91 @@ impl Ui {
             lock: (t.state.lock.on, t.state.lock.after_ms),
             online: pages::online(),
             phone_first_day: self.first_day.get(),
+            privacy: self.privacy(),
         }
     }
+
+    /// The privacy round's pieces Warranty turns on, Is this app genuine? and What this app sent.
+    fn privacy(&self) -> plenty_ui::privacy::Privacy {
+        let sent = self
+            .files_dir
+            .as_deref()
+            .map(|f| plenty_privacy::sent::SentLog::load(&f.join(SENT_FILE)).summary())
+            .unwrap_or_default()
+            .into_iter()
+            .map(|x| plenty_ui::privacy::SentLine {
+                host: x.host,
+                times: x.times,
+                last: x.last,
+            })
+            .collect();
+        plenty_ui::privacy::Privacy {
+            pieces: pages::pieces(),
+            genuine: self.genuine,
+            sent,
+            now: (now_ms(), 0),
+        }
+    }
+}
+
+/// What this app sent's list, in the app's files folder (never synced or sent).
+pub(crate) const SENT_FILE: &str = "privacy-sent.json";
+
+/// Share privately and plain file names, as the switches say (read where files are shared).
+pub(crate) static SHARE_PRIVATELY: std::sync::atomic::AtomicBool =
+    std::sync::atomic::AtomicBool::new(true);
+pub(crate) static PLAIN_NAMES: std::sync::atomic::AtomicBool =
+    std::sync::atomic::AtomicBool::new(true);
+
+/// The privacy round's switches for the whole app: offline mode and the proxy (Find my product, the warranty
+/// lookup), What this app sent's recorder, Share privately and plain names. At the start, when they change, and
+/// before a job run without the app open. A proxy that can't be used is refused and its problem given back.
+pub(crate) fn apply_privacy(
+    shared: &plenty_ui::shared::Shared,
+    files: Option<&std::path::Path>,
+) -> Option<String> {
+    use std::sync::atomic::Ordering;
+    SHARE_PRIVATELY.store(shared.share_privately, Ordering::Relaxed);
+    PLAIN_NAMES.store(shared.plain_names, Ordering::Relaxed);
+    let problem = plenty_sync::outside::set(shared.offline, &shared.proxy)
+        .err()
+        .map(|e| e.to_string());
+    let path = files.map(|f| f.join(SENT_FILE));
+    plenty_sync::outside::set_recorder(path.map(|p| {
+        Box::new(move |address: &str| {
+            let _ = plenty_privacy::sent::record_in(&p, address, now_ms());
+        }) as Box<dyn Fn(&str) + Send + Sync>
+    }));
+    problem
+}
+
+/// Files as they go out: hidden details (place, camera, author) taken out of pictures, PDFs and office files with
+/// Share privately, and plain names (`photo-1.jpg`, `document-1.pdf`) with plain names on.
+pub(crate) fn going_out(files: &[(String, String, Vec<u8>)]) -> Vec<(String, String, Vec<u8>)> {
+    use std::sync::atomic::Ordering;
+    let strip = SHARE_PRIVATELY.load(Ordering::Relaxed);
+    let plain = PLAIN_NAMES.load(Ordering::Relaxed);
+    let names: Vec<&str> = files.iter().map(|(n, _, _)| n.as_str()).collect();
+    let plain_names = plenty_privacy::names::plain_names(&names);
+    files
+        .iter()
+        .enumerate()
+        .map(|(i, (name, mime, bytes))| {
+            let bytes = if strip {
+                plenty_privacy::strip::strip_bytes(bytes, name)
+                    .map(|(b, _)| b)
+                    .unwrap_or_else(|_| bytes.clone())
+            } else {
+                bytes.clone()
+            };
+            let name = if plain {
+                plain_names.get(i).cloned().unwrap_or_else(|| name.clone())
+            } else {
+                name.clone()
+            };
+            (name, mime.clone(), bytes)
+        })
+        .collect()
 }
 
 pub(crate) fn now_ms() -> i64 {
@@ -674,9 +765,18 @@ fn own_page(st: &Ui, phone: &dyn AppPhone, id: &str) -> Option<Page> {
     if let Some(p) = othersync::page(st, phone, id) {
         return Some(p);
     }
+    if id == ids::PRIVACY {
+        // Plenty Core's own page (App lock, screenshots, Going online with offline mode, the proxy and What this app
+        // sent, Sharing's switches), then Warranty's What leaves your phone
+        let cx = st.ctx();
+        let shared = st.t().state.shared.clone();
+        let mut nav = Nav::default();
+        nav.open(ids::PRIVACY);
+        let core = nav.page(&shared, &cx, &|_| None);
+        return Some(pages::privacy_on(&st.t(), core));
+    }
     let t = st.t();
     match id {
-        ids::PRIVACY => Some(pages::privacy(&t, &pages::online())),
         ids::BACKUPS => Some(warranty_logic::data::backups_page(
             &t,
             phone.has_backup_password(),
@@ -923,6 +1023,19 @@ fn set_value(
     if changed {
         if key == "plenty_secure_screen" {
             phone.secure_screen(st.t().state.shared.hide_screens);
+        }
+        if key.starts_with("plenty_offline")
+            || key == "plenty_proxy"
+            || key == "plenty_share_privately"
+            || key == "plenty_plain_names"
+        {
+            let problem = {
+                let t = st.t();
+                apply_privacy(&t.state.shared, st.files_dir.as_deref())
+            };
+            if problem.is_some() {
+                say(win, problem);
+            }
         }
         if key == "plenty_widget_style" || key == "plenty_bar_color" || key == "plenty_accent_color"
         {
@@ -1259,6 +1372,7 @@ pub fn run(
     warranty_logic::widgets::changed(phone.as_ref());
     phone.every(jobs::REMIND, 60);
     let first = !kept::lock(&k).state.own.welcomed;
+    apply_privacy(&kept::lock(&k).state.shared, files_dir.as_deref());
     let st = Rc::new(RefCell::new(Ui {
         k: k.clone(),
         nav: Nav::default(),
@@ -1293,6 +1407,8 @@ pub fn run(
         welcome: None,
         people: phone.client().map(|c| c.people()).unwrap_or_default(),
         first_day: std::cell::Cell::new(None),
+        genuine: phone.genuine(),
+        files_dir: files_dir.clone(),
     }));
     let _ = st.borrow().region(phone.as_ref());
     {
@@ -2005,17 +2121,13 @@ fn settings_action(win: &WarrantyWindow, st: &mut Ui, phone: &dyn AppPhone, id: 
             }
         }
         "whats_stored" => {
-            let body = warranty_logic::data::whats_stored(&st.t(), phone);
-            confirm(
-                win,
-                st,
-                "",
-                &w("plenty_whats_stored"),
-                &body,
-                &w("ok"),
-                "",
-                false,
-            );
+            // Plenty Core's words and sizes (0.32.0) with Warranty's own counts between them
+            let own: Vec<String> = warranty_logic::data::whats_stored(&st.t(), phone)
+                .lines()
+                .map(str::to_string)
+                .collect();
+            let (title, body) = plenty_ui::transfer::whats_stored(st.files_dir.as_deref(), &own);
+            confirm(win, st, "", &title, &body, &w("ok"), "", false);
         }
         "backup_folder" => {
             let k = st.k.clone();
@@ -2082,6 +2194,12 @@ fn settings_action(win: &WarrantyWindow, st: &mut Ui, phone: &dyn AppPhone, id: 
                 plenty_ui::lock::Purpose::TurnOn
             };
             open_lock(win, purpose, &lock);
+        }
+        // What this app sent's Clear this list
+        plenty_ui::privacy::CLEAR_SENT => {
+            if let Some(f) = st.files_dir.as_deref() {
+                let _ = std::fs::remove_file(f.join(SENT_FILE));
+            }
         }
         "bin" => {
             show_bin(win, st, phone);
@@ -2191,6 +2309,9 @@ fn wire_settings(win: &WarrantyWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppP
                     open_colour(&win, &title, key, &palette, chosen);
                 }
             }
+            // Transfer between devices' buttons and What's stored (Plenty Core 0.32.0)
+            Tapped::Move(m) => settings_action(&win, &mut s, phone.as_ref(), m.id()),
+            Tapped::Open(url) => phone.open_link(&url),
             Tapped::Nothing => {}
         }
         if win.get_screen() == 1 {

@@ -200,12 +200,22 @@ component FileRow inherits Rectangle {
 }
 
 // The four "+ Receipt" chips under files.
-component AddChips inherits HorizontalLayout {
+// The ways to add a file (+ Receipt, + Photo, + Manual, + Document): buttons, two to a row. They were chips, which
+// read as switches (the phone click-through, 18 Dec 2026).
+component AddChips inherits VerticalLayout {
     in property <[string]> labels;
     callback picked(int);
     spacing: 8px;
-    alignment: start;
-    for l[i] in root.labels: Chip { label: l; clicked => { root.picked(i); } }
+    HorizontalLayout {
+        spacing: 8px;
+        if root.labels.length > 0: Button { label: root.labels[0]; horizontal-stretch: 1; clicked => { root.picked(0); } }
+        if root.labels.length > 1: Button { label: root.labels[1]; horizontal-stretch: 1; clicked => { root.picked(1); } }
+    }
+    if root.labels.length > 2: HorizontalLayout {
+        spacing: 8px;
+        Button { label: root.labels[2]; horizontal-stretch: 1; clicked => { root.picked(2); } }
+        if root.labels.length > 3: Button { label: root.labels[3]; horizontal-stretch: 1; clicked => { root.picked(3); } }
+    }
 }
 
 export component WarrantyWindow inherits PlentyWindow {
@@ -356,6 +366,8 @@ export component WarrantyWindow inherits PlentyWindow {
     in property <string> x-archived-line;
     in property <string> x-details-label;
     in property <[WPair]> x-details;
+    // a detail that's a web page was tapped
+    callback warranty-link(string);
     in property <string> x-no-details;
     in property <string> x-reminders-label;
     in property <string> x-reminders;
@@ -1001,12 +1013,16 @@ export component WarrantyWindow inherits PlentyWindow {
                             spacing: 10px;
                             if root.x-details.length == 0: Text { text: root.x-no-details; color: PlentyTheme.quiet; font-size: 1.0rem; accessible-role: AccessibleRole.text; }
                             for d in root.x-details: Rectangle {
-                                accessible-role: AccessibleRole.text;
+                                accessible-role: d.heading == "link" ? AccessibleRole.button : AccessibleRole.text;
                                 accessible-label: d.label + ": " + d.value;
+                                accessible-action-default => { if (d.heading == "link") { root.warranty-link(d.value); } }
                                 VerticalLayout {
                                     Text { text: d.label; color: PlentyTheme.quiet; font-size: 0.857rem; accessible-role: none; }
-                                    TextInput { text: d.value; read-only: true; color: PlentyTheme.text; font-size: 1.071rem; wrap: word-wrap; single-line: false; accessible-role: none; }
+                                    if d.heading != "link": TextInput { text: d.value; read-only: true; color: PlentyTheme.text; font-size: 1.071rem; wrap: word-wrap; single-line: false; accessible-role: none; }
+                                    // the web page opens with a tap, as in 0.20.4
+                                    if d.heading == "link": Text { text: d.value; color: PlentyTheme.text-accent; font-size: 1.071rem; wrap: word-wrap; accessible-role: none; }
                                 }
+                                if d.heading == "link": TouchArea { clicked => { root.warranty-link(d.value); } }
                             }
                         }
                     }
@@ -1056,6 +1072,10 @@ export component WarrantyWindow inherits PlentyWindow {
         go-back => { root.form-back(); }
         save => { root.form-save(); }
         throw-away => { root.form-thrown(); }
+        // what it is first: the one thing needed (the phone click-through, 18 Dec 2026: Find my product came first)
+        SectionTitle { text: root.fm-s-what; }
+        TextBox { label: root.fm-name-label; hint: root.fm-name-hint; text <=> root.fm-name; problem: root.fm-name-problem; edited(t) => { root.form-edited(); } }
+        Text { text: root.fm-only-name; color: PlentyTheme.quiet; font-size: 1.0rem; wrap: word-wrap; accessible-role: AccessibleRole.text; }
         // Find my product
         Card {
             VerticalLayout {
@@ -1073,9 +1093,6 @@ export component WarrantyWindow inherits PlentyWindow {
                 if root.fm-find-said != "": Text { text: root.fm-find-said; color: PlentyTheme.text-accent; font-size: 1.0rem; wrap: word-wrap; accessible-role: AccessibleRole.text; }
             }
         }
-        Text { text: root.fm-only-name; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; accessible-role: AccessibleRole.text; }
-        SectionTitle { text: root.fm-s-what; }
-        TextBox { label: root.fm-name-label; hint: root.fm-name-hint; text <=> root.fm-name; problem: root.fm-name-problem; edited(t) => { root.form-edited(); } }
         HorizontalLayout {
             spacing: 8px;
             TextBox { label: root.fm-brand-label; text <=> root.fm-brand; edited(t) => { root.form-edited(); } }

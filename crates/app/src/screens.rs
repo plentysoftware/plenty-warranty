@@ -459,10 +459,15 @@ pub(crate) fn show_warranty(win: &WarrantyWindow, st: &mut Ui, phone: &dyn AppPh
     let details: Vec<WPair> = views::details(&x, &m.home, m.marks)
         .into_iter()
         .map(|(l, v)| WPair {
+            // a web page opens with a tap ("link")
+            heading: if v.starts_with("https://") || v.starts_with("http://") {
+                "link".into()
+            } else {
+                "".into()
+            },
             label: l.into(),
             value: v.into(),
             frac: 0.0,
-            heading: "".into(),
         })
         .collect();
     win.set_x_details(ModelRc::new(VecModel::from(details)));
@@ -472,7 +477,21 @@ pub(crate) fn show_warranty(win: &WarrantyWindow, st: &mut Ui, phone: &dyn AppPh
         t.state.prefs.remind_days(&t.state.server.household())
     };
     win.set_x_reminders_label(w("wr_reminders").into());
-    win.set_x_reminders(warranty::remind::row(&x, &usual).into());
+    let quiet = !x.lifetime
+        && x.remind.as_ref().is_none_or(|d| !d.is_empty())
+        && !phone.notifications_allowed();
+    win.set_x_reminders(
+        if quiet {
+            format!(
+                "{} · {}",
+                warranty::remind::row(&x, &usual),
+                w("wr_remind_allow")
+            )
+        } else {
+            warranty::remind::row(&x, &usual)
+        }
+        .into(),
+    );
     win.set_x_files_label(w("wr_files").into());
     win.set_x_no_files(w("wr_no_files").into());
     st.warranty_tiles.clear();
@@ -1160,6 +1179,10 @@ pub(crate) fn wire(win: &WarrantyWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn Ap
             crate::files::view_file(&win, &mut s, phone.as_ref(), &x.id, &fid);
         }
     });
+    on!(win, st, phone, on_warranty_link, |url| {
+        let _ = &st;
+        phone.open_link(&url);
+    });
     on!(win, st, phone, on_warranty_reminders, || {
         let mut s = st.borrow_mut();
         let Some(x) = current(&s, phone.as_ref()) else {
@@ -1170,6 +1193,11 @@ pub(crate) fn wire(win: &WarrantyWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn Ap
         }
         if x.lifetime {
             say(&win, Some(w("wr_remind_lifetime")));
+            return;
+        }
+        // reminders on but notifications not allowed: the tap asks Android first
+        if x.remind.as_ref().is_none_or(|d| !d.is_empty()) && !phone.notifications_allowed() {
+            phone.ask("notifications");
             return;
         }
         let mut options = vec![("usual".to_string(), w("wr_remind_usual"))];
