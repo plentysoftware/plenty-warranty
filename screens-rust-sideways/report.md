@@ -2,10 +2,7 @@
 
 ## Problems
 
-- sideways: Settings › About was never opened
-- sideways: Settings › Privacy and security was never opened
-- sideways: the Stats tab wasn't found again on the bottom bar
-- sideways: the walk ended before Settings' last row: never reached Backups, Recycle bin, New warranties, Warranty list, Receipts and 10 more
+- sideways: the Stats tab wasn't found again on the bottom bar (picture 007.png)
 
 The app's language: en-AU.
 
@@ -13,40 +10,37 @@ The app's language: en-AU.
 
 ## sideways
 
-- `001.png` sideways: main screen
-- `002.png` sideways: the Claims tab
+- `001.png` sideways: Join Plenty Connect
+- `002.png` sideways: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `003.png` sideways: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `004.png` sideways: main screen
+- `005.png` sideways: the Claims tab
   - Claims tab: pictured
-- `003.png` sideways: the Receipts tab
+- `006.png` sideways: the Receipts tab
   - Receipts tab: pictured
-- `004.png` sideways: Settings
-- `005.png` sideways: Settings › Plenty Connect
+  - PROBLEM: sideways: the Stats tab wasn't found again on the bottom bar (picture 007.png)
+- `008.png` sideways: Settings
+- `009.png` sideways: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-- `006.png` sideways: Settings › Plenty Connect › Paste a join link (over the page)
-  - Paste a join link: opened a dialog
-- `007.png` sideways: Settings › Other ways to sync
+- `010.png` sideways: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `011.png` sideways: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-- `008.png` sideways: Settings › Other ways to sync › Sync with another device, Off
+- `012.png` sideways: Settings › Other ways to sync › Sync with another device, Off
   - Sync with another device, Off: opened Sync with another device
-- `009.png` sideways: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+- `013.png` sideways: Settings › Other ways to sync › Sync with another device, Off › Pair a device
   - Pair a device: opened Pair a device
-- `010.png` sideways: Settings › Other ways to sync › Sync through a folder, Off
+- `014.png` sideways: Settings › Other ways to sync › Sync through a folder, Off
   - Sync through a folder, Off: opened Sync through a folder
   - Choose folder, None: opened another app or Android's own screen
   - Lock the sync files, With the backup password: did nothing on screen
-- `011.png` sideways: Settings › Your data
+- `015.png` sideways: Settings › Your data
   - Your data: opened Your data
   - Choose what to export: did nothing on screen
   - Choose what to import: opened another app or Android's own screen
-- `012.png` sideways: Settings › Your data › Transfer between devices
-  - Transfer between devices: opened Move your data
-- `013.png` sideways: Settings › Your data › Transfer between devices › Save to a folder (over the page)
-  - Save to a folder: opened a dialog
-- `014.png` sideways: Settings › Your data › Transfer between devices › Share (over the page)
-  - Share: opened a dialog
-- `015.png` sideways: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
-  - Send to a device nearby: opened a dialog
-  - From a file: opened another app or Android's own screen
-  - Scan another device's code: opened another app or Android's own screen
+  - Transfer between devices: did nothing on screen
 - `016.png` sideways: Settings › Your data › From a Warracker server. Every warranty, with its claims, receipts, photos, manuals and other documents
   - From a Warracker server. Every warranty, with its claims, receipts, photos, manuals and other documents: opened From a Warracker server
 - `017.png` sideways: Settings › Your data › From a Warracker server. Every warranty, with its claims, receipts, photos, manuals and other documents › Bring them across (over the page)
@@ -59,3 +53,148 @@ The app's language: en-AU.
 - `018.png` sideways: Settings › Your data › What's stored (over the page)
   - What's stored: opened a dialog
   - (came back to Your data, not Settings)
+  - (Back brought the walk to Settings again: carrying on)
+- `019.png` sideways: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+- `020.png` sideways: Settings › Backups › How often, Off (over the page)
+  - How often, Off: opened a dialog
+- `021.png` sideways: Settings › Backups › Keep, The newest 7 (over the page)
+  - Keep, The newest 7: opened a dialog
+- `022.png` sideways: Settings › Backups › Password for backups (switched)
+  - Password for backups: switched on, then back
+- `023.png` sideways: Settings › Backups › Cancel (over the page)
+  - Cancel: changed the page
+  - Back up now, Never: did nothing on screen
+  - Recycle bin: did nothing on screen
+- `024.png` sideways: Settings › New warranties
+  - New warranties: opened New warranties
+- `025.png` sideways: Settings › New warranties › Usual warranty, 1 year (over the page)
+  - Usual warranty, 1 year: opened a dialog
+  - Warranty list: did nothing on screen
+- `026.png` sideways: Settings › Receipts
+  - Receipts: opened Receipts
+- `027.png` sideways: Settings › Receipts › Save scans as, PDF (over the page)
+  - Save scans as, PDF: opened a dialog
+- `028.png` sideways: Settings › Receipts › Find the edges (switched)
+  - Find the edges: switched on, then back
+- `029.png` sideways: Settings › Notifications
+  - Notifications: opened Notifications
+- `030.png` sideways: Settings › Notifications › Remind me, 30 and 7 days before (over the page)
+  - Remind me, 30 and 7 days before: opened a dialog
+  - At about, 9:00 am: did nothing on screen
+- `031.png` sideways: Settings › Notifications › On the day it ends (switched)
+  - On the day it ends: switched on, then back
+- `032.png` sideways: Settings › Notifications › Nudge about open claims, Every 14 days (over the page)
+  - Nudge about open claims, Every 14 days: opened a dialog
+  - Notification settings: opened another app or Android's own screen
+- `033.png` sideways: Settings › Permissions
+  - Permissions: opened Permissions
+  - Notifications, Allowed. To remind you before a warranty ends, and about claims that have been open a while.: opened another app or Android's own screen
+  - Camera, Not allowed. To take a photo of a receipt, the thing itself or its serial number label. Only when you tap Take a photo or Scan a receipt.: did nothing on screen
+  - App permissions: opened another app or Android's own screen
+- `034.png` sideways: Settings › Make it yours
+  - Make it yours: opened Make it yours
+  - Add the widget: opened another app or Android's own screen
+- `035.png` sideways: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+- `036.png` sideways: Settings › Make it yours › Theme, Follow phone (over the page)
+  - Theme, Follow phone: opened a dialog
+- `037.png` sideways: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `038.png` sideways: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `039.png` sideways: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `040.png` sideways: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `041.png` sideways: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+- `042.png` sideways: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `043.png` sideways: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
+- `044.png` sideways: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `045.png` sideways: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `046.png` sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched (no change shown), then back
+- `047.png` sideways: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched (no change shown), then back
+- `048.png` sideways: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `049.png` sideways: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `050.png` sideways: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `051.png` sideways: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `052.png` sideways: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `053.png` sideways: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `054.png` sideways: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `055.png` sideways: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `056.png` sideways: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `057.png` sideways: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `058.png` sideways: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: opened another app or Android's own screen
+- `059.png` sideways: Settings › Language and region
+  - Language and region: opened Language and region
+- `060.png` sideways: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `061.png` sideways: Settings › Language and region › Region, As the phone: Australia (over the page)
+  - Region, As the phone: Australia: opened a dialog
+- `062.png` sideways: Settings › Language and region › Format
+  - Format: opened Format
+- `063.png` sideways: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+  - Temperature, Region default: Celsius (°C): did nothing on screen
+- `064.png` sideways: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+  - Currency, Region default: AUD: opened a dialog
+- `065.png` sideways: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `066.png` sideways: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `067.png` sideways: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (over the page)
+  - Date format, Region default: 18/12/2026: opened a dialog
+- `068.png` sideways: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `069.png` sideways: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `070.png` sideways: Settings › Format
+  - Format: opened Format
+- `071.png` sideways: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `072.png` sideways: Settings › Privacy and security › App lock, Off (a list of 12)
+  - App lock, Off: opened a list of 12 choices
+- `073.png` sideways: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `074.png` sideways: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `075.png` sideways: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+  - Use a proxy or Tor, Off: opened a dialog
+- `076.png` sideways: Settings › Privacy and security › What this app sent. Nothing this month
+  - What this app sent. Nothing this month: opened What this app sent
+- `077.png` sideways: Settings › Privacy and security › Share privately (switched)
+  - Share privately: switched on, then back
+- `078.png` sideways: Settings › Privacy and security › Plain file names (switched)
+  - Plain file names: switched on, then back
+- `079.png` sideways: Settings › Help
+  - Help: opened Help
+  - How do I add a warranty?: did nothing on screen
+  - Where are my receipts kept?: did nothing on screen
+  - When will I be reminded?: did nothing on screen
+  - Is it really free? What's the catch?: did nothing on screen
+  - Do I need a server or an account?: did nothing on screen
+  - How do I keep my things safe?: did nothing on screen
+  - How do I get updates?: did nothing on screen
+  - More help on the web: opened another app or Android's own screen
+  - About: did nothing on screen
+  - Plenty Software: opened another app or Android's own screen
