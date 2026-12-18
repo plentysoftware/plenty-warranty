@@ -1,17 +1,15 @@
 # household-rust: success
 
-- commit: 11ad463b706c91cd10b557fc358fc0266b9870bb
+- commit: f765bbba64c474b15b14d9a4d04339be31ac30c1
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/49892380892
-- time: 2026-12-16T20:35:55Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/50250705935
+- time: 2026-12-18T09:15:05Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:28 'static field PROTOCOL_AIM: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:28 'static field PROTOCOL_YAHOO: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
@@ -85,7 +83,7 @@ w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-co
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797451843480.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797584441980.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -95,13 +93,15 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 51s
+BUILD SUCCESSFUL in 1m 55s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
+- screenshots allowed in org.plentysoftware.warranty.debug before its first start (run-as)
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Plenty Connect app first
 
+- screenshots allowed in org.plentysoftware.connect.debug before its first start (run-as)
 - the Plenty Connect app joined the test household
 
 ## light
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:7fQHKUXpYi89EpyG4AOjd6kwRLQuCqAQdCm5fbMEN2mqRTPIcw", "dev_RRAndv3F.", "removed", null], ["s1:UmNUsss2M0oiDo1D5cC6HHIKw7RUgBiSo-6i7Yhc9Qg5xqJoPuI", "dev_ee-bI9i7.", "on", null], ["s1:n38O4IvjWM2gOkENpa1XUhKuCUglTdwn9McUdF9aENCJrOZweNN49oCpgZrP1SWT9lcw06wD", "dev_YciCC1l7.", "on", null]], "records": {"warranties": {"dev_RRAndv3F.": 1, "dev_ee-bI9i7.": 1}}}
-- uninstalled and installed again: {"devices": [["s1:7fQHKUXpYi89EpyG4AOjd6kwRLQuCqAQdCm5fbMEN2mqRTPIcw", "dev_RRAndv3F.", "removed", null], ["s1:UmNUsss2M0oiDo1D5cC6HHIKw7RUgBiSo-6i7Yhc9Qg5xqJoPuI", "dev_ee-bI9i7.", "on", null], ["s1:n38O4IvjWM2gOkENpa1XUhKuCUglTdwn9McUdF9aENCJrOZweNN49oCpgZrP1SWT9lcw06wD", "dev_YciCC1l7.", "removed", "dev_6PqZ0I-tdszN"], ["s1:n38O4IvjWM2gOkENpa1XUhKuCUglTdwn9McUdF9aENCJrOZweNN49oCpgZrP1SWT9lcw06wD", "dev_6PqZ0I-t.", "on", null]], "records": {"warranties": {"dev_RRAndv3F.": 1, "dev_ee-bI9i7.": 1}}}
-- left and joined again: {"devices": [["s1:7fQHKUXpYi89EpyG4AOjd6kwRLQuCqAQdCm5fbMEN2mqRTPIcw", "dev_RRAndv3F.", "removed", null], ["s1:UmNUsss2M0oiDo1D5cC6HHIKw7RUgBiSo-6i7Yhc9Qg5xqJoPuI", "dev_ee-bI9i7.", "on", null], ["s1:n38O4IvjWM2gOkENpa1XUhKuCUglTdwn9McUdF9aENCJrOZweNN49oCpgZrP1SWT9lcw06wD", "dev_YciCC1l7.", "removed", "dev_6PqZ0I-tdszN"], ["s1:n38O4IvjWM2gOkENpa1XUhKuCUglTdwn9McUdF9aENCJrOZweNN49oCpgZrP1SWT9lcw06wD", "dev_6PqZ0I-t.", "on", null], ["s1:n38O4IvjWM2gOkENpa1XUhKuCUglTdwn9McUdF9aENCJrOZweNN49oCpgZrP1SWT9lcw06wD", "dev_ULN0dIsv.", "on", null]], "records": {"warranties": {"dev_RRAndv3F.": 1, "dev_ee-bI9i7.": 1}}}
-42 problems
+- first install, after the Plenty Connect app: {"devices": [["s1:aivc-dXgMIT9OT9w9rYlKOz_MgNY2r7a3YC1h_cJUCLeNihQDQ", "dev_oMX34YBv.", "removed", null], ["s1:wSUY3HJNCGNvxhP3QYNpNYx6l4M7UOYaEbJg4kDvLkrYmyoyLG8", "dev_VVLFVuPk.", "on", null], ["s1:HpvPy0Ph0P5gilEFFZBVOXm96ZUuVezLy73T_4Z3RxmVojQiHn6JpxUp4lhnwhHa-AxBKHsQ", "dev_WDc6MHcf.", "on", null]], "records": {"warranties": {"dev_VVLFVuPk.": 1, "dev_oMX34YBv.": 1}}}
+- screenshots allowed in org.plentysoftware.warranty.debug before its first start (run-as)
+- uninstalled and installed again: {"devices": [["s1:aivc-dXgMIT9OT9w9rYlKOz_MgNY2r7a3YC1h_cJUCLeNihQDQ", "dev_oMX34YBv.", "removed", null], ["s1:wSUY3HJNCGNvxhP3QYNpNYx6l4M7UOYaEbJg4kDvLkrYmyoyLG8", "dev_VVLFVuPk.", "on", null], ["s1:HpvPy0Ph0P5gilEFFZBVOXm96ZUuVezLy73T_4Z3RxmVojQiHn6JpxUp4lhnwhHa-AxBKHsQ", "dev_WDc6MHcf.", "on", null]], "records": {"warranties": {"dev_VVLFVuPk.": 1, "dev_oMX34YBv.": 1}}}
+4 problems
 ```
