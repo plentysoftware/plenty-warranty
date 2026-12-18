@@ -1,3 +1,0 @@
-EditText: The product's web page
-EditText: What is it?
-TextView: Warranty
