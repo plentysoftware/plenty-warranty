@@ -1,133 +1,133 @@
-# screens-rust-dark: failure
+# screens-rust-dark: success
 
-- commit: f765bbba64c474b15b14d9a4d04339be31ac30c1
+- commit: 8d2aaa51953f62492887f78450521cf6edb33d7e
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/50247725854
-- time: 2026-12-18T09:17:43Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/50379618841
+- time: 2026-12-18T21:44:17Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-    Finished `release` profile [optimized] target(s) in 2m 27s
-     Copying libraries to /home/runner/work/plenty-warranty/plenty-warranty/crates/app/jniLibs
-To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
-Daemon will be stopped at the end of the build 
-> Task :app:preBuild UP-TO-DATE
-> Task :app:preDebugBuild UP-TO-DATE
-> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
-> Task :app:generateDebugResources
-> Task :app:packageDebugResources
-> Task :shell:preBuild UP-TO-DATE
-> Task :shell:preDebugBuild UP-TO-DATE
-> Task :shell:processDebugNavigationResources
-> Task :app:processDebugNavigationResources
-> Task :shell:generateDebugResources
-> Task :shell:packageDebugResources
-> Task :shell:javaPreCompileDebug
-> Task :app:generateDebugAssets UP-TO-DATE
-> Task :shell:generateDebugAssets UP-TO-DATE
-> Task :app:javaPreCompileDebug
-> Task :shell:parseDebugLocalResources
-> Task :app:parseDebugLocalResources
-> Task :shell:mergeDebugAssets
-> Task :shell:generateDebugRFile
-> Task :app:generateDebugRFile
-> Task :app:mergeDebugAssets
-> Task :shell:compileDebugKotlin NO-SOURCE
-
-> Task :shell:compileDebugJavaWithJavac
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-
-> Task :app:compressDebugAssets
-> Task :shell:bundleLibCompileToJarDebug
-> Task :app:generateDebugGlobalSynthetics
-> Task :app:compileDebugKotlin NO-SOURCE
-> Task :app:compileDebugJavaWithJavac
-> Task :app:compressDebugJavaRes NO-SOURCE
-> Task :shell:compressDebugJavaRes NO-SOURCE
-> Task :app:mergeDebugJavaResource
-> Task :app:desugarDebugFileDependencies
-> Task :app:checkDebugDuplicateClasses
-> Task :shell:writeDebugAarMetadata
-> Task :shell:bundleLibRuntimeToDirDebug
-> Task :app:mapDebugSourceSetPaths
-> Task :app:checkDebugAarMetadata
-> Task :app:compileDebugNavigationResources
-> Task :app:createDebugCompatibleScreenManifests
-> Task :app:extractDeepLinksDebug
-> Task :shell:extractDeepLinksDebug
-> Task :app:mergeDebugResources
-> Task :shell:mapDebugSourceSetPaths
-
-> Task :shell:processDebugManifest
-/home/runner/work/plenty-warranty/plenty-warranty/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:95:9-96:96 Warning:
-	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:95 to replace other declarations but no other declaration present
-
-> Task :shell:compileDebugLibraryResources
-
-> Task :app:processDebugMainManifest
-/home/runner/work/plenty-warranty/plenty-warranty/android/app/src/main/AndroidManifest.xml:21:37-70 Warning:
-	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
-The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
-/home/runner/work/plenty-warranty/plenty-warranty/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.USE_FINGERPRINT was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-/home/runner/work/plenty-warranty/plenty-warranty/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-
-> Task :app:processDebugManifest
-> Task :app:mergeDebugJniLibFolders
-> Task :app:processDebugManifestForPackage
-> Task :app:mergeLibDexDebug
-> Task :shell:mergeDebugJniLibFolders
-> Task :shell:mergeDebugNativeLibs NO-SOURCE
-> Task :shell:copyDebugJniLibsProjectOnly
-> Task :app:processDebugResources
-> Task :app:validateSigningDebug
-> Task :app:mergeExtDexDebug
-> Task :app:dexBuilderDebug
-> Task :app:mergeProjectDexDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:writeDebugSigningConfigVersions
-> Task :shell:checkDebugAarMetadata
-> Task :shell:stripDebugDebugSymbols NO-SOURCE
-> Task :shell:copyDebugJniLibsProjectAndLocalJars
-> Task :app:mergeDebugNativeLibs
-> Task :shell:extractDebugAnnotations
-> Task :shell:extractDeepLinksForAarDebug
-> Task :shell:mergeDebugGeneratedProguardFiles
-> Task :shell:mergeDebugConsumerProguardFiles
-> Task :shell:prepareDebugArtProfile
-> Task :shell:prepareLintJarForPublish
-> Task :shell:mergeDebugJavaResource
-> Task :shell:syncDebugLibJars
-
-> Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libplenty_warranty.so. Run with --info option to learn more.
-
-> Task :shell:bundleDebugAar
-> Task :shell:assembleDebug
-
-> Task :app:packageDebug
-There are no .so files available to package in the APK for armeabi-v7a.
-There are no .so files available to package in the APK for arm64-v8a.
-
-> Task :app:createDebugApkListingFileRedirect
-> Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797579876749.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-warranty/plenty-warranty/android/build/reports/problems/problems-report.html
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD SUCCESSFUL in 59s
 63 actionable tasks: 63 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-20 screenshots, 3 problems: out/report.md
+walk: dark: Settings › Plenty Connect
+walk: dark: Settings › Plenty Connect › Join Plenty Connect
+walk: dark: Settings › Other ways to sync
+walk: dark: Settings › Other ways to sync › Sync with another device, Off
+walk: dark: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+walk: dark: Settings › Other ways to sync › Sync through a folder, Off
+walk: dark: Settings › Other ways to sync › Sync through a folder, Off › Choose folder, None
+walk: dark: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password
+walk: dark: Settings › Your data
+walk: dark: Settings › Your data › Choose what to export
+walk: dark: Settings › Your data › Choose what to import
+walk: dark: Settings › Your data › Transfer between devices
+walk: dark: Settings › Your data › Transfer between devices › Save to a folder
+walk: dark: Settings › Your data › Transfer between devices › Share
+walk: dark: Settings › Your data › Transfer between devices › Send to a device nearby
+walk: dark: Settings › Your data › Transfer between devices › From a file
+walk: dark: Settings › Your data › From a Warracker server. Every warranty, with its claims, receipts, photos, manuals and other documents
+walk: dark: Settings › Your data › From a Warracker server. Every warranty, with its claims, receipts, photos, manuals and other documents › Bring them across
+walk: dark: Settings › Your data › A spreadsheet (.csv). Warracker's export, or any list of warranties: the columns are matched by their names
+walk: dark: Settings › Your data › A Plenty Warranty backup (.zip). Adds what isn't here already, with its files and claims
+walk: dark: Settings › Your data › Spreadsheet (.csv). In Warracker's columns, so Warracker can read it in too
+walk: dark: Settings › Your data › Backup (.zip). Everything, with every file: read back by Plenty Warranty on any phone
+walk: dark: Settings › Your data › A list on paper (PDF). For insurance, or to print: what, when, where from, when it ends, and the price
+walk: dark: Settings › Your data › What's stored
+walk: dark: Settings › Backups
+walk: dark: Settings › Backups › Backup folder, Not chosen
+walk: dark: Settings › Backups › How often, Off
+walk: dark: Settings › Backups › Keep, The newest 7
+walk: dark: Settings › Backups › Password for backups
+walk: dark: Settings › Backups › Cancel
+walk: dark: Settings › Backups › Back up now, Never
+walk: dark: Settings › Recycle bin
+walk: dark: Settings › Recycle bin › Use the recycle bin
+walk: dark: Settings › Recycle bin › Cancel
+walk: dark: Settings › New warranties
+walk: dark: Settings › New warranties › Usual warranty, 1 year
+walk: dark: Settings › Warranty list
+walk: dark: Settings › Warranty list › Order, Ending soonest first
+walk: dark: Settings › Warranty list › "Ending soon" means, 30 days
+walk: dark: Settings › Receipts
+walk: dark: Settings › Receipts › Save scans as, PDF
+walk: dark: Settings › Receipts › Find the edges
+walk: dark: Settings › Notifications
+walk: dark: Settings › Notifications › Remind me, 30 and 7 days before
+walk: dark: Settings › Notifications › At about, 9:00 am
+walk: dark: Settings › Notifications › On the day it ends
+walk: dark: Settings › Notifications › Nudge about open claims, Every 14 days
+walk: dark: Settings › Notifications › Notification settings
+walk: dark: Settings › Permissions
+walk: dark: Settings › Permissions › Notifications, Allowed. To remind you before a warranty ends, and about claims that have been open a while.
+walk: dark: Settings › Permissions › Camera, Not allowed. To take a photo of a receipt, the thing itself or its serial number label. Only when you tap Take a photo or Scan a receipt.
+walk: dark: Settings › Permissions › App permissions
+walk: dark: Settings › Make it yours
+walk: dark: Settings › Make it yours › Add the widget
+walk: dark: Settings › Make it yours › Widget style, Match the app
+walk: dark: Settings › Make it yours › Theme, Follow phone
+walk: dark: Settings › Make it yours › App colour
+walk: dark: Settings › Make it yours › Accent
+walk: dark: Settings › Make it yours › Same colours in every Plenty app
+walk: dark: Settings › Make it yours › Style, Plenty
+walk: dark: Settings › Make it yours › Corners, Round
+walk: dark: Settings › Make it yours › Spacing, Normal
+walk: dark: Settings › Make it yours › Names under the tabs, Always
+walk: dark: Settings › Accessibility
+walk: dark: Settings › Accessibility › Text size, Normal
+walk: dark: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
+walk: dark: Settings › Accessibility › Bold text
+walk: dark: Settings › Accessibility › High contrast
+walk: dark: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia.
+walk: dark: Settings › Accessibility › Easier reading spacing
+walk: dark: Settings › Accessibility › Show ticks on switches
+walk: dark: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized.
+walk: dark: Settings › Accessibility › Bigger buttons
+walk: dark: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead.
+walk: dark: Settings › Accessibility › No swiping
+walk: dark: Settings › Accessibility › Less motion
+walk: dark: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer.
+walk: dark: Settings › Accessibility › Messages stay longer
+walk: dark: Settings › Accessibility › Phone's accessibility settings
+walk: dark: Settings › Language and region
+walk: dark: Settings › Language and region › Language, English
+walk: dark: Settings › Language and region › Region, As the phone: Australia
+walk: dark: Settings › Language and region › Format
+walk: dark: Settings › Language and region › Format › Units, Region default: Metric
+walk: dark: Settings › Language and region › Format › Temperature, Region default: Celsius (°C)
+walk: dark: Settings › Language and region › Format › Currency, Region default: AUD
+walk: dark: Settings › Language and region › Format › Thousands marks, $1,234.00
+walk: dark: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
+walk: dark: Settings › Language and region › Format › Date format, Region default: 18/12/2026
+walk: dark: Settings › Language and region › Format › Time format, Region default: 12-hour
+walk: dark: Settings › Language and region › Format › First day of the week, Region default: Monday
+walk: dark: Settings › Format
+walk: dark: Settings › Privacy and security
+walk: dark: Settings › Privacy and security › App lock, Off
+walk: dark: Settings › Privacy and security › Hide from screenshots
+walk: dark: Settings › Privacy and security › Offline mode
+walk: dark: Settings › Privacy and security › Use a proxy or Tor, Off
+walk: dark: Settings › Privacy and security › What this app sent. Nothing this month
+walk: dark: Settings › Privacy and security › Share privately
+walk: dark: Settings › Privacy and security › Plain file names
+walk: dark: Settings › Help
+walk: dark: Settings › Help › How do I add a warranty?
+walk: dark: Settings › Help › Where are my receipts kept?
+walk: dark: Settings › Help › When will I be reminded?
+walk: dark: Settings › Help › Is it really free? What's the catch?
+walk: dark: Settings › Help › Do I need a server or an account?
+walk: dark: Settings › Help › How do I keep my things safe?
+walk: dark: Settings › Help › How do I get updates?
+walk: dark: Settings › Help › More help on the web
+walk: dark: Settings › About
+walk: dark: Settings › About › App version, 0.22.0
+walk: dark: Settings › About › Core version, 0.33.0
+walk: dark: Settings › About › Made by, Plenty Software
+walk: dark: Settings › About › What's new
+walk: dark: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: dark: Settings › About › Privacy
+walk: dark: Settings › Plenty Software
+95 screenshots, 0 problems: out/report.md
 ```
