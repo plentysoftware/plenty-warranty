@@ -704,28 +704,6 @@ pub(crate) fn confirm(
     win.set_dialog(5);
 }
 
-/// A line of text asked for.
-pub(crate) fn ask_text(
-    win: &WarrantyWindow,
-    st: &mut Ui,
-    what: &str,
-    title: &str,
-    label: &str,
-    now: &str,
-    main: &str,
-) {
-    st.text_for = what.into();
-    win.set_text_title(title.into());
-    win.set_text_label(label.into());
-    win.set_text_hint(SharedString::new());
-    win.set_text_text(now.into());
-    win.set_text_problem(SharedString::new());
-    win.set_text_main(main.into());
-    win.set_text_cancel(w("cancel").into());
-    win.set_text_decimal(false);
-    win.set_dialog(22);
-}
-
 /// Opens the date picker at `iso` (or today) for `what`.
 pub(crate) fn ask_date(win: &WarrantyWindow, st: &mut Ui, what: &str, iso: &str) {
     let d = warranty::dates::parse(iso, false).unwrap_or_else(|| {
@@ -1926,12 +1904,8 @@ fn show_date(win: &WarrantyWindow, st: &Ui) {
 
 /// A line of text given.
 fn text_done(win: &WarrantyWindow, st: &mut Ui, phone: &dyn AppPhone, what: &str, text: &str) {
-    match what {
-        _ => {
-            win.set_dialog(0);
-            forms::text_done(win, st, phone, what, text);
-        }
-    }
+    win.set_dialog(0);
+    forms::text_done(win, st, phone, what, text);
 }
 
 /// A choice made for something of Warranty's.
