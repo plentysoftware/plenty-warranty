@@ -1012,17 +1012,26 @@ export component WarrantyWindow inherits PlentyWindow {
                             padding: 12px;
                             spacing: 10px;
                             if root.x-details.length == 0: Text { text: root.x-no-details; color: PlentyTheme.quiet; font-size: 1.0rem; accessible-role: AccessibleRole.text; }
-                            for d in root.x-details: Rectangle {
-                                accessible-role: d.heading == "link" ? AccessibleRole.button : AccessibleRole.text;
-                                accessible-label: d.label + ": " + d.value;
-                                accessible-action-default => { if (d.heading == "link") { root.warranty-link(d.value); } }
-                                VerticalLayout {
-                                    Text { text: d.label; color: PlentyTheme.quiet; font-size: 0.857rem; accessible-role: none; }
-                                    if d.heading != "link": TextInput { text: d.value; read-only: true; color: PlentyTheme.text; font-size: 1.071rem; wrap: word-wrap; single-line: false; accessible-role: none; }
-                                    // the web page opens with a tap, as in 0.20.4
-                                    if d.heading == "link": Text { text: d.value; color: PlentyTheme.text-accent; font-size: 1.071rem; wrap: word-wrap; accessible-role: none; }
+                            for d in root.x-details: VerticalLayout {
+                                if d.heading != "link": Rectangle {
+                                    accessible-role: AccessibleRole.text;
+                                    accessible-label: d.label + ": " + d.value;
+                                    VerticalLayout {
+                                        Text { text: d.label; color: PlentyTheme.quiet; font-size: 0.857rem; accessible-role: none; }
+                                        TextInput { text: d.value; read-only: true; color: PlentyTheme.text; font-size: 1.071rem; wrap: word-wrap; single-line: false; accessible-role: none; }
+                                    }
                                 }
-                                if d.heading == "link": TouchArea { clicked => { root.warranty-link(d.value); } }
+                                // the web page opens with a tap, as in 0.20.4
+                                if d.heading == "link": Rectangle {
+                                    accessible-role: AccessibleRole.button;
+                                    accessible-label: d.label + ": " + d.value;
+                                    accessible-action-default => { root.warranty-link(d.value); }
+                                    VerticalLayout {
+                                        Text { text: d.label; color: PlentyTheme.quiet; font-size: 0.857rem; accessible-role: none; }
+                                        Text { text: d.value; color: PlentyTheme.text-accent; font-size: 1.071rem; wrap: word-wrap; accessible-role: none; }
+                                    }
+                                    TouchArea { clicked => { root.warranty-link(d.value); } }
+                                }
                             }
                         }
                     }
