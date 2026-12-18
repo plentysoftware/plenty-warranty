@@ -566,7 +566,7 @@ pub(crate) fn open_join(win: &WarrantyWindow, phone: &dyn AppPhone) {
     let join_fn: Box<dyn Fn(plenty_sync::link::JoinLink, bool) -> Result<(), String>> =
         Box::new(|link, now| {
             let _ = slint::invoke_from_event_loop(move || {
-                with_app(|win, st, phone| {
+                with_app(move |win, st, phone| {
                     if now {
                         let first = !st.t().state.own.welcomed;
                         st.join_link = Some(link.clone());
