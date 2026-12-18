@@ -1,23 +1,15 @@
 # screens-rust-tablet: success
 
-- commit: 8d2aaa51953f62492887f78450521cf6edb33d7e
+- commit: 468f8c920a816b5c3a691380540dc34584e6a7fb
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/50379618841
-- time: 2026-12-18T21:22:26Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/50394635954
+- time: 2026-12-18T23:02:39Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD SUCCESSFUL in 1m 26s
 63 actionable tasks: 63 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 walk: tablet: Settings › Plenty Connect
@@ -121,6 +113,14 @@ walk: tablet: Settings › Privacy and security › What this app sent. Nothing 
 walk: tablet: Settings › Privacy and security › Share privately
 walk: tablet: Settings › Privacy and security › Plain file names
 walk: tablet: Settings › Help
+walk: tablet: Settings › Help › How do I add a warranty?
+walk: tablet: Settings › Help › Where are my receipts kept?
+walk: tablet: Settings › Help › When will I be reminded?
+walk: tablet: Settings › Help › Is it really free? What's the catch?
+walk: tablet: Settings › Help › Do I need a server or an account?
+walk: tablet: Settings › Help › How do I keep my things safe?
+walk: tablet: Settings › Help › How do I get updates?
+walk: tablet: Settings › Help › More help on the web
 walk: tablet: Settings › About
 walk: tablet: Settings › About › App version, 0.22.0
 walk: tablet: Settings › About › Core version, 0.33.0
@@ -129,5 +129,5 @@ walk: tablet: Settings › About › What's new
 walk: tablet: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: tablet: Settings › About › Privacy
 walk: tablet: Settings › Plenty Software
-96 screenshots, 0 problems: out/report.md
+97 screenshots, 0 problems: out/report.md
 ```

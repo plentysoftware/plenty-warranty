@@ -210,12 +210,21 @@ The app's language: en-AU.
   - Share privately: switched (no change shown), then back
 - `093.png` tablet: Settings › Privacy and security › Plain file names (switched)
   - Plain file names: switched on, then back
-  - Help: did nothing on screen
-- `094.png` tablet: Settings › About
+- `094.png` tablet: Settings › Help
+  - Help: opened Help
+  - How do I add a warranty?: did nothing on screen
+  - Where are my receipts kept?: did nothing on screen
+  - When will I be reminded?: did nothing on screen
+  - Is it really free? What's the catch?: did nothing on screen
+  - Do I need a server or an account?: did nothing on screen
+  - How do I keep my things safe?: did nothing on screen
+  - How do I get updates?: did nothing on screen
+  - More help on the web: opened another app or Android's own screen
+- `095.png` tablet: Settings › About
   - About: opened About
-- `095.png` tablet: Settings › About › App version, 0.22.0 (over the page)
+- `096.png` tablet: Settings › About › App version, 0.22.0 (over the page)
   - App version, 0.22.0: changed the page
-- `096.png` tablet: Settings › About › Core version, 0.33.0 (over the page)
+- `097.png` tablet: Settings › About › Core version, 0.33.0 (over the page)
   - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: opened another app or Android's own screen
