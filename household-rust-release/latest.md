@@ -1,17 +1,15 @@
 # household-rust-release: success
 
-- commit: 11ad463b706c91cd10b557fc358fc0266b9870bb
+- commit: f765bbba64c474b15b14d9a4d04339be31ac30c1
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/49892380892
-- time: 2026-12-16T20:41:09Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/50250705935
+- time: 2026-12-18T09:16:02Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:28 'static field PROTOCOL_MSN: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:28 'static field PROTOCOL_ICQ: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:145:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:145:28 'static field PROTOCOL_SKYPE: Int' is deprecated. Deprecated in Java.
@@ -62,8 +60,8 @@ w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-co
 > Task :plenty-apps:commons:mergeReleaseGeneratedProguardFiles
 > Task :plenty-apps:commons:exportReleaseConsumerProguardFiles
 > Task :plenty-apps:commons:compressReleaseJavaRes
-> Task :plenty-apps:commons:bundleLibCompileToJarRelease
 > Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
+> Task :plenty-apps:commons:bundleLibCompileToJarRelease
 
 > Task :app:compileFossReleaseKotlin
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:114:19 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
@@ -85,7 +83,7 @@ w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-co
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797451951644.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797584449161.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -95,13 +93,15 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 4m 25s
+BUILD SUCCESSFUL in 3m 1s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
+- screenshots allowed in org.plentysoftware.warranty before its first start (su)
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Plenty Connect app first
 
+- screenshots allowed in org.plentysoftware.connect before its first start (su)
 - the Plenty Connect app joined the test household
 
 ## light
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:VJZXqzyYjYBaaokKzmIlD3UXcE6HduI5pZwf-RYEllvWI3XNxg", "dev_B5HQfguM.", "removed", null], ["s1:PUlb_0qXtPnGVV5kAT7MWn_jZlWYCsaWj7E0ub_O5HNaZDh0Zxs", "dev_PLTSaRaz.", "on", null], ["s1:k8TW1icogK-LLo_R4oEzpFNlgeYn_Y7aYp0me8gfvPOpKp3kLuAhxTuqEeXIN185wnxb7YXv", "dev_aQjT9-PS.", "on", null]], "records": {"warranties": {"dev_B5HQfguM.": 1, "dev_PLTSaRaz.": 1}}}
-- uninstalled and installed again: {"devices": [["s1:VJZXqzyYjYBaaokKzmIlD3UXcE6HduI5pZwf-RYEllvWI3XNxg", "dev_B5HQfguM.", "removed", null], ["s1:PUlb_0qXtPnGVV5kAT7MWn_jZlWYCsaWj7E0ub_O5HNaZDh0Zxs", "dev_PLTSaRaz.", "on", null], ["s1:k8TW1icogK-LLo_R4oEzpFNlgeYn_Y7aYp0me8gfvPOpKp3kLuAhxTuqEeXIN185wnxb7YXv", "dev_aQjT9-PS.", "removed", "dev_q3hE75IA6UL8"], ["s1:k8TW1icogK-LLo_R4oEzpFNlgeYn_Y7aYp0me8gfvPOpKp3kLuAhxTuqEeXIN185wnxb7YXv", "dev_q3hE75IA.", "on", null]], "records": {"warranties": {"dev_B5HQfguM.": 1, "dev_PLTSaRaz.": 1}}}
-- left and joined again: {"devices": [["s1:VJZXqzyYjYBaaokKzmIlD3UXcE6HduI5pZwf-RYEllvWI3XNxg", "dev_B5HQfguM.", "removed", null], ["s1:PUlb_0qXtPnGVV5kAT7MWn_jZlWYCsaWj7E0ub_O5HNaZDh0Zxs", "dev_PLTSaRaz.", "on", null], ["s1:k8TW1icogK-LLo_R4oEzpFNlgeYn_Y7aYp0me8gfvPOpKp3kLuAhxTuqEeXIN185wnxb7YXv", "dev_aQjT9-PS.", "removed", "dev_q3hE75IA6UL8"], ["s1:k8TW1icogK-LLo_R4oEzpFNlgeYn_Y7aYp0me8gfvPOpKp3kLuAhxTuqEeXIN185wnxb7YXv", "dev_q3hE75IA.", "on", null], ["s1:k8TW1icogK-LLo_R4oEzpFNlgeYn_Y7aYp0me8gfvPOpKp3kLuAhxTuqEeXIN185wnxb7YXv", "dev_wRdjWi-P.", "on", null]], "records": {"warranties": {"dev_B5HQfguM.": 1, "dev_PLTSaRaz.": 1}}}
-42 problems
+- first install, after the Plenty Connect app: {"devices": [["s1:ZG9SkuE3UdlQ1uH5_hQRZL06IPbQ8OATbxNg2LIVz2jsfCv-jg", "dev_XSpOYEp3.", "removed", null], ["s1:echdPsHoe4HrB_VtK1HpIj1-CGr7D4JR85CSPTTUSGXVmvk3d_A", "dev_z_ViqhnF.", "on", null], ["s1:-kWEKNivGM54HYMI-Om75S4Ot1IN__mVQpRJkXuoKqVp-VdqQdeq1mVR8RgA7mJvegrWo7ii", "dev_-Jlsejpw.", "on", null]], "records": {"warranties": {"dev_XSpOYEp3.": 1, "dev_z_ViqhnF.": 1}}}
+- screenshots allowed in org.plentysoftware.warranty before its first start (su)
+- uninstalled and installed again: {"devices": [["s1:ZG9SkuE3UdlQ1uH5_hQRZL06IPbQ8OATbxNg2LIVz2jsfCv-jg", "dev_XSpOYEp3.", "removed", null], ["s1:echdPsHoe4HrB_VtK1HpIj1-CGr7D4JR85CSPTTUSGXVmvk3d_A", "dev_z_ViqhnF.", "on", null], ["s1:-kWEKNivGM54HYMI-Om75S4Ot1IN__mVQpRJkXuoKqVp-VdqQdeq1mVR8RgA7mJvegrWo7ii", "dev_-Jlsejpw.", "on", null]], "records": {"warranties": {"dev_XSpOYEp3.": 1, "dev_z_ViqhnF.": 1}}}
+4 problems
 ```
