@@ -81,6 +81,12 @@
     "wr_online_warracker": "From a Warracker server: only the address you type, when you tap Bring them across. The password is used once and never kept.",
     "wr_export_pick_title": "Choose what to export",
     "wr_choose_photo": "Choose a photo",
-    "wr_remind_allow": "Allow notifications so they reach you"
+    "wr_remind_allow": "Allow notifications so they reach you",
+    "wr_help_q_add": "How do I add a warranty?",
+    "wr_help_a_add": "Tap Add a warranty. Only a name is needed; Find my product can fill in the rest from the shop's page, and you can add the receipt, photos, the manual and other documents.",
+    "wr_help_q_receipts": "Where are my receipts kept?",
+    "wr_help_a_receipts": "On this phone, with the warranty they belong to, and on your own Plenty Connect server if you join one. Receipts › Scan a receipt straightens and crops a paper one.",
+    "wr_help_q_reminders": "When will I be reminded?",
+    "wr_help_a_reminders": "Before a warranty ends: the usual is 30 and 7 days before (Settings › New warranties), and you can change it on each warranty. Allow notifications so they reach you."
   }
 }
