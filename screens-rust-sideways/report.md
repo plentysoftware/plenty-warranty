@@ -2,32 +2,40 @@
 
 ## Problems
 
-None.
+- sideways: Settings › About was never opened
+- sideways: Settings › Privacy and security was never opened
+- sideways: the Stats tab wasn't found again on the bottom bar
+- sideways: the walk ended before Settings' last row: never reached Backups, Recycle bin, New warranties, Warranty list, Receipts and 10 more
+
+The app's language: en-AU.
+
+(sideways: Android didn't turn the screen; it's made 2400 × 1080 instead)
 
 ## sideways
 
 - `001.png` sideways: main screen
-- `002.png` sideways: Settings
-- `003.png` sideways: Settings › Plenty Connect
+- `002.png` sideways: the Claims tab
+  - Claims tab: pictured
+- `003.png` sideways: the Receipts tab
+  - Receipts tab: pictured
+- `004.png` sideways: Settings
+- `005.png` sideways: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-  - Scan the QR code: opened another app or Android's own screen
-- `004.png` sideways: Settings › Plenty Connect › Paste a join link (over the page)
+- `006.png` sideways: Settings › Plenty Connect › Paste a join link (over the page)
   - Paste a join link: opened a dialog
-- `005.png` sideways: Settings › Other ways to sync
+- `007.png` sideways: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-- `006.png` sideways: Settings › Other ways to sync › Sync with another device, Off
+- `008.png` sideways: Settings › Other ways to sync › Sync with another device, Off
   - Sync with another device, Off: opened Sync with another device
-- `007.png` sideways: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+- `009.png` sideways: Settings › Other ways to sync › Sync with another device, Off › Pair a device
   - Pair a device: opened Pair a device
-- `008.png` sideways: Settings › Other ways to sync › Sync through a folder, Off
+- `010.png` sideways: Settings › Other ways to sync › Sync through a folder, Off
   - Sync through a folder, Off: opened Sync through a folder
   - Choose folder, None: opened another app or Android's own screen
-- `009.png` sideways: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
-  - Lock the sync files, With the backup password: opened a dialog
-- `010.png` sideways: Settings › Your data
+  - Lock the sync files, With the backup password: did nothing on screen
+- `011.png` sideways: Settings › Your data
   - Your data: opened Your data
-- `011.png` sideways: Settings › Your data › Choose what to export (over the page)
-  - Choose what to export: opened a dialog
+  - Choose what to export: did nothing on screen
   - Choose what to import: opened another app or Android's own screen
 - `012.png` sideways: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
