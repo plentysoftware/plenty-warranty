@@ -2,7 +2,7 @@
 
 ## Version
 
-Released: **0.21.1 (beta)** (15 Dec 2026, `v0.21.1 at 9c5f4e2`), VERSION_CODE 9 (APKs 91, 92, 93), on Plenty Core 0.16.1 (b3b67c8): four words that showed as their code names (Permissions, Allow notifications, a Your data line, Back) now use Plenty Core's words. Before it: **0.21.0 (beta), rewritten in Rust** (`v0.21.0 at 8326969`), on Plenty Core 0.16.0. Before it: 0.20.4 (beta), Kotlin.
+Next: **0.22.0** on branch `rust` (below). Released: **0.21.1 (beta)** (15 Dec 2026, `v0.21.1 at 9c5f4e2`), VERSION_CODE 9 (APKs 91, 92, 93), on Plenty Core 0.16.1 (b3b67c8): four words that showed as their code names (Permissions, Allow notifications, a Your data line, Back) now use Plenty Core's words. Before it: **0.21.0 (beta), rewritten in Rust** (`v0.21.0 at 8326969`), on Plenty Core 0.16.0. Before it: 0.20.4 (beta), Kotlin.
 
 ## The Rust rewrite (branch `rust`)
 
@@ -12,6 +12,30 @@ Released: **0.21.1 (beta)** (15 Dec 2026, `v0.21.1 at 9c5f4e2`), VERSION_CODE 9 
 - **Part 3 (15 Dec, the Pixel 9a check, done):** GitHub's debug APK checked on the Pixel (below); 14 things fixed, on `rust` and on Plenty Core's `warranty-core` (dcb3757, Check green; the submodule points at it). Screenshots (made-up data only) in `/srv/plenty-inbox/4-Apps/Warranty/20261215 Warranty 0.21.0 Pixel screenshots/`.
 - **Done:** `warranty-core` merged and released as Plenty Core 0.16.0, the submodule moved to it, then Warranty 0.21.0 released (and 0.21.1 on Core 0.16.1).
 - `docs/REWRITE.md` is the inventory (handover §10) with ticks.
+
+## 0.22.0 (the alignment round, 18 Dec): on branch `rust`, not released
+
+- **0.22.0 ready:** (runs below). Plenty Core at `main` 43bf3ad (0.32.0 content), VERSION_CODE 10. Not released and not on `main`: the main session releases.
+- **Plenty Core 0.32.0's list:** `Tapped::Move` and `Tapped::Open`; `sync_restoring`: Warranty keeps its own round, which already ran `client.restore` first; `tools/slint.sh` (Build, Release, Screens, `tools/build-rust.sh`); `GPL-3.0-only`; Choose a photo through `files::Pick::Image` (new beside Take a photo and Choose a file); `settings::App.export` (a password, no Plenty Connect details). The privacy round: Share privately and plain names on every file shared (`going_out`, at the one place files leave), offline mode, a proxy for Find my product and the Warracker lookup, What this app sent, Is this app genuine?
+- **Phone click-through fixed:** Add a warranty asks What is it? first with "Only a name is needed" under it, then Find my product; no notification question straight after Save (Reminders says "Allow notifications so they reach you" and a tap asks); + Receipt, + Photo, + Manual, + Document are buttons, not switch-like chips. Left: the defaults a new warranty starts with (1 year, the usual reminders) are 0.20.4's and the Standard's, so they stay; the browser chooser seen once after Back then Claims wasn't seen again and no code path opens a link from the Claims tab (a warranty's web page now opens only from its own row); the picture's screen-reader name is the warranty's (it needs one); Join waits for Core 0.33.0.
+- **Alignment findings (part 1 §0 and §6) fixed:** Help, Plenty Software, rows with lines, the dark icons' tint, Privacy last, Going online's words and wrapped rows (Core 0.32.0); the walk that stopped at What's stored (Core 0.31.2's walk) and a whole walk's time; STATUS's workflow line. Left: Choose what to export's Settings and Plenty Connect ticks stay held (below); `csv.rs` onto `plenty_backup::csv` is an idea for round 2 (Warranty's own guard is tested).
+
+## Feature parity (0.22.0)
+
+Against 0.20.4 (`v0.20.4`), the design handover and REWRITE.md.
+
+- [x] Warranties: chips, search, five orders, groups, selecting (Archive, Share, Delete with Undo)
+- [x] A warranty: its card, details, Reminders, receipts and files, claims, ⋮ (Archive, Add to calendar, Make a copy, Delete), Share (Plenty Connect, a phone nearby, details, files)
+- [x] The web page in its details opens with a tap (0.20.4's `openUrl`; back in 0.22.0)
+- [x] Add / Change warranty: every field, Find my product (paste, a shared link, a safe fetch, its picture), Search the web (now with the link box's words, and the way back said: back in 0.22.0)
+- [x] Claims, the claim form, chase-up day, Add to calendar
+- [x] Receipts and files: Scan a receipt, Take a photo, Choose a photo (new), Choose files, the viewer, files shared in
+- [x] Stats; reminders and their notification buttons; the Ending soon widget and three shortcuts (new)
+- [x] Import and export: a Warracker server, the spreadsheet both ways, the backup (with the bin), the list on paper, Transfer between devices; Plenty Connect; sync with another device; sync through a folder
+- [ ] Progress words for long jobs ("Bringing them in…", "Getting it ready…"): bring-in and Send to a phone nearby still run on the screen's thread; moving them off it is round 2's (a big backup can hold the screen for a moment)
+- [ ] Your data's "saves everything as one file too, with your settings" note: left out while the export carries no settings (held below), as the note would promise what isn't there
+- [ ] Choose what to export's Settings and Plenty Connect details ticks: held for Declan (Budget built them; reusing that answer is round 2's)
+- Changed on purpose: Delete goes to the bin with Undo, no question (Standard, answer 36); the credits list each crate (handover §4 #16).
 
 ## Decisions made for Declan
 
