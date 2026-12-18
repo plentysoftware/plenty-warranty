@@ -889,12 +889,18 @@ pub(crate) fn received_code(win: &WarrantyWindow, st: &mut Ui, phone: &dyn AppPh
     });
 }
 
-fn bring_in_files(win: &WarrantyWindow, st: &mut Ui, phone: &dyn AppPhone, files: Vec<Picked>) {
-    let m = st.money(phone);
-    for f in files {
-        let r = warranty_logic::data::bring_in(&st.t(), phone, &f.bytes, &m);
-        say(win, Some(r.unwrap_or_else(|e| e)));
-    }
+fn bring_in_files(win: &WarrantyWindow, _st: &mut Ui, _phone: &dyn AppPhone, files: Vec<Picked>) {
+    // "Bringing them in…" first, then the work once it's on screen (0.20.4 said so; a big backup took a moment)
+    say(win, Some(w("wr_importing")));
+    slint::Timer::single_shot(std::time::Duration::from_millis(120), move || {
+        crate::with_app(move |win, st, phone| {
+            let m = st.money(phone);
+            for f in files {
+                let r = warranty_logic::data::bring_in(&st.t(), phone, &f.bytes, &m);
+                say(win, Some(r.unwrap_or_else(|e| e)));
+            }
+        });
+    });
 }
 
 /// Files handed back from a picker or the scanner.

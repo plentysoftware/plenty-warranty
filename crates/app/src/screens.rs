@@ -755,7 +755,16 @@ pub(crate) fn menu_picked(
             };
             match v {
                 "connect" => open_sheet(win, st, &x.place.share, x.place.phone_only, true, false),
-                "nearby" => crate::files::send_nearby(win, st, phone, &x),
+                // "Getting it ready…" first, then the work once it's on screen (0.20.4 said so)
+                "nearby" => {
+                    say(win, Some(w("wr_preparing")));
+                    let x = x.clone();
+                    slint::Timer::single_shot(std::time::Duration::from_millis(120), move || {
+                        crate::with_app(move |win, st, phone| {
+                            crate::files::send_nearby(win, st, phone, &x)
+                        });
+                    });
+                }
                 "details" => {
                     if let Some(text) = details_text(st, phone) {
                         phone.share_text(&w("wr_share_details"), &text);
