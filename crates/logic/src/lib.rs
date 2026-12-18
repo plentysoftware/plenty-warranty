@@ -51,7 +51,7 @@ pub const APP: &str = "warranty";
 /// The app's ID.
 pub const APP_ID: &str = "org.plentysoftware.warranty";
 /// The version.
-pub const VERSION: &str = "0.21.0";
+pub const VERSION: &str = "0.22.0";
 /// The most one file may be (50 MB).
 pub const MAX_FILE: u64 = 50 * 1024 * 1024;
 

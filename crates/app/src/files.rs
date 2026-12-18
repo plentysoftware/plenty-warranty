@@ -97,6 +97,8 @@ pub(crate) fn offer_ways(win: &WarrantyWindow, st: &mut Ui, _phone: &dyn AppPhon
         items.push((w("wr_scan_receipt"), "scan".to_string(), false));
     }
     items.push((w("wr_take_photo"), "photo".into(), false));
+    // a photo through Android's photo picker, which shows only the photos picked (Plenty Core 0.32.0)
+    items.push((w("wr_choose_photo"), "pick_photo".into(), false));
     items.push((w("wr_choose_file"), "choose".into(), false));
     menu(win, st, "add_file", items);
 }
@@ -1035,6 +1037,17 @@ pub(crate) fn menu_picked(
                                     );
                                 }
                             }));
+                        }),
+                    );
+                }
+                "pick_photo" => {
+                    let weak = win.as_weak();
+                    phone.pick_file(
+                        "image/*",
+                        Box::new(move |got| {
+                            if let Some(p) = got {
+                                hand_in(&weak, "add:", vec![p]);
+                            }
                         }),
                     );
                 }
