@@ -852,9 +852,12 @@ export component WarrantyWindow inherits PlentyWindow {
                 close => { root.select-close(); }
                 for a[i] in root.select-actions: BarAction { label: a; clicked => { root.select-action(i); } }
             }
-            if root.empty-title != "": Rectangle {
+            // scrolls when there's no room (sideways the empty Receipts pushed the bottom bar off the screen: Screens,
+            // 19 Dec 2026), and stays in the middle when there is
+            if root.empty-title != "": esv := ScrollView {
                 vertical-stretch: 1;
                 VerticalLayout {
+                    min-height: esv.visible-height;
                     alignment: center;
                     padding: 24px;
                     spacing: 12px;
