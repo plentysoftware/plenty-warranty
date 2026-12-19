@@ -1,9 +1,9 @@
 # screens-rust-large-text: success
 
-- commit: 468f8c920a816b5c3a691380540dc34584e6a7fb
+- commit: 0bf2e42638670694d14876995ab7bb270641c3ae
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/50394635954
-- time: 2026-12-18T23:10:05Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/50409049536
+- time: 2026-12-19T00:41:50Z
 
 ## Errors
 ```
@@ -100,7 +100,7 @@ walk: large-text: Settings › Language and region › Format › Temperature, R
 walk: large-text: Settings › Language and region › Format › Currency, Region default: AUD
 walk: large-text: Settings › Language and region › Format › Thousands marks, $1,234.00
 walk: large-text: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: large-text: Settings › Language and region › Format › Date format, Region default: 18/12/2026
+walk: large-text: Settings › Language and region › Format › Date format, Region default: 19/12/2026
 walk: large-text: Settings › Language and region › Format › Time format, Region default: 12-hour
 walk: large-text: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: large-text: Settings › Format
