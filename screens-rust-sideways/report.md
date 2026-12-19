@@ -2,7 +2,7 @@
 
 ## Problems
 
-- sideways: the Stats tab wasn't found again on the bottom bar (picture 007.png)
+None.
 
 The app's language: en-AU.
 
@@ -20,7 +20,8 @@ The app's language: en-AU.
   - Claims tab: pictured
 - `006.png` sideways: the Receipts tab
   - Receipts tab: pictured
-  - PROBLEM: sideways: the Stats tab wasn't found again on the bottom bar (picture 007.png)
+- `007.png` sideways: the Stats tab
+  - Stats tab: pictured
 - `008.png` sideways: Settings
 - `009.png` sideways: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
@@ -50,148 +51,141 @@ The app's language: en-AU.
   - Spreadsheet (.csv). In Warracker's columns, so Warracker can read it in too: opened another app or Android's own screen
   - Backup (.zip). Everything, with every file: read back by Plenty Warranty on any phone: opened another app or Android's own screen
   - A list on paper (PDF). For insurance, or to print: what, when, where from, when it ends, and the price: opened another app or Android's own screen
-- `018.png` sideways: Settings › Your data › What's stored (over the page)
-  - What's stored: opened a dialog
+  - What's stored: did nothing on screen
   - (came back to Your data, not Settings)
   - (Back brought the walk to Settings again: carrying on)
-- `019.png` sideways: Settings › Backups
+- `018.png` sideways: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-- `020.png` sideways: Settings › Backups › How often, Off (over the page)
+- `019.png` sideways: Settings › Backups › How often, Off (over the page)
   - How often, Off: opened a dialog
-- `021.png` sideways: Settings › Backups › Keep, The newest 7 (over the page)
+- `020.png` sideways: Settings › Backups › Keep, The newest 7 (over the page)
   - Keep, The newest 7: opened a dialog
-- `022.png` sideways: Settings › Backups › Password for backups (switched)
+- `021.png` sideways: Settings › Backups › Password for backups (switched)
   - Password for backups: switched on, then back
-- `023.png` sideways: Settings › Backups › Cancel (over the page)
+- `022.png` sideways: Settings › Backups › Cancel (over the page)
   - Cancel: changed the page
-  - Back up now, Never: did nothing on screen
-- `024.png` sideways: Settings › Recycle bin
-  - Recycle bin: opened Recycle bin
-- `025.png` sideways: Settings › Recycle bin › Use the recycle bin (switched)
-  - Use the recycle bin: switched on, then back
-- `026.png` sideways: Settings › Recycle bin › Cancel (over the page)
-  - Cancel: changed the page
-- `027.png` sideways: Settings › New warranties
+- `023.png` sideways: Settings › Backups › Back up now, Never (over the page)
+  - Back up now, Never: changed the page
+  - Recycle bin: did nothing on screen
+- `024.png` sideways: Settings › New warranties
   - New warranties: opened New warranties
-- `028.png` sideways: Settings › New warranties › Usual warranty, 1 year (over the page)
+- `025.png` sideways: Settings › New warranties › Usual warranty, 1 year (over the page)
   - Usual warranty, 1 year: opened a dialog
   - Warranty list: did nothing on screen
-- `029.png` sideways: Settings › Receipts
+- `026.png` sideways: Settings › Receipts
   - Receipts: opened Receipts
-- `030.png` sideways: Settings › Receipts › Save scans as, PDF (over the page)
+- `027.png` sideways: Settings › Receipts › Save scans as, PDF (over the page)
   - Save scans as, PDF: opened a dialog
-- `031.png` sideways: Settings › Receipts › Find the edges (switched)
+- `028.png` sideways: Settings › Receipts › Find the edges (switched)
   - Find the edges: switched on, then back
-- `032.png` sideways: Settings › Notifications
+- `029.png` sideways: Settings › Notifications
   - Notifications: opened Notifications
-- `033.png` sideways: Settings › Notifications › Remind me, 30 and 7 days before (over the page)
+- `030.png` sideways: Settings › Notifications › Remind me, 30 and 7 days before (over the page)
   - Remind me, 30 and 7 days before: opened a dialog
   - At about, 9:00 am: did nothing on screen
-- `034.png` sideways: Settings › Notifications › On the day it ends (switched)
+- `031.png` sideways: Settings › Notifications › On the day it ends (switched)
   - On the day it ends: switched on, then back
-- `035.png` sideways: Settings › Notifications › Nudge about open claims, Every 14 days (over the page)
+- `032.png` sideways: Settings › Notifications › Nudge about open claims, Every 14 days (over the page)
   - Nudge about open claims, Every 14 days: opened a dialog
   - Notification settings: opened another app or Android's own screen
-- `036.png` sideways: Settings › Permissions
+- `033.png` sideways: Settings › Permissions
   - Permissions: opened Permissions
   - Notifications, Allowed. To remind you before a warranty ends, and about claims that have been open a while.: opened another app or Android's own screen
   - Camera, Not allowed. To take a photo of a receipt, the thing itself or its serial number label. Only when you tap Take a photo or Scan a receipt.: did nothing on screen
   - App permissions: opened another app or Android's own screen
-- `037.png` sideways: Settings › Make it yours
+- `034.png` sideways: Settings › Make it yours
   - Make it yours: opened Make it yours
   - Add the widget: opened another app or Android's own screen
-- `038.png` sideways: Settings › Make it yours › Widget style, Match the app (over the page)
+- `035.png` sideways: Settings › Make it yours › Widget style, Match the app (over the page)
   - Widget style, Match the app: opened a dialog
-- `039.png` sideways: Settings › Make it yours › Theme, Follow phone (over the page)
+- `036.png` sideways: Settings › Make it yours › Theme, Follow phone (over the page)
   - Theme, Follow phone: opened a dialog
-- `040.png` sideways: Settings › Make it yours › App colour (a list of 10)
+- `037.png` sideways: Settings › Make it yours › App colour (a list of 10)
   - App colour: opened a list of 10 choices
-- `041.png` sideways: Settings › Make it yours › Accent (a list of 10)
+- `038.png` sideways: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `042.png` sideways: Settings › Make it yours › Same colours in every Plenty app (switched)
-  - Same colours in every Plenty app: switched on, then back
-- `043.png` sideways: Settings › Make it yours › Style, Plenty (over the page)
+- `039.png` sideways: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched (no change shown), then back
+- `040.png` sideways: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `044.png` sideways: Settings › Make it yours › Corners, Round (over the page)
-  - Corners, Round: opened a dialog
-- `045.png` sideways: Settings › Make it yours › Spacing, Normal (over the page)
+  - Corners, Round: did nothing on screen
+- `041.png` sideways: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
-- `046.png` sideways: Settings › Make it yours › Names under the tabs, Always (over the page)
+- `042.png` sideways: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
-- `047.png` sideways: Settings › Accessibility
+- `043.png` sideways: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `048.png` sideways: Settings › Accessibility › Text size, Normal (over the page)
+- `044.png` sideways: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `049.png` sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `045.png` sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched (no change shown), then back
-- `050.png` sideways: Settings › Accessibility › Bold text (switched)
+- `046.png` sideways: Settings › Accessibility › Bold text (switched)
   - Bold text: switched (no change shown), then back
-- `051.png` sideways: Settings › Accessibility › High contrast (switched)
+- `047.png` sideways: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `052.png` sideways: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `048.png` sideways: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `053.png` sideways: Settings › Accessibility › Easier reading spacing (switched)
+- `049.png` sideways: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `054.png` sideways: Settings › Accessibility › Show ticks on switches (switched)
+- `050.png` sideways: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `055.png` sideways: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `051.png` sideways: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `056.png` sideways: Settings › Accessibility › Bigger buttons (switched)
+- `052.png` sideways: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `057.png` sideways: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `053.png` sideways: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `058.png` sideways: Settings › Accessibility › No swiping (switched)
+- `054.png` sideways: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `059.png` sideways: Settings › Accessibility › Less motion (switched)
+- `055.png` sideways: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `060.png` sideways: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `056.png` sideways: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `061.png` sideways: Settings › Accessibility › Messages stay longer (switched)
+- `057.png` sideways: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: opened another app or Android's own screen
-- `062.png` sideways: Settings › Language and region
+- `058.png` sideways: Settings › Language and region
   - Language and region: opened Language and region
-- `063.png` sideways: Settings › Language and region › Language, English (over the page)
+- `059.png` sideways: Settings › Language and region › Language, English (over the page)
   - Language, English: opened a dialog
-- `064.png` sideways: Settings › Language and region › Region, As the phone: Australia (over the page)
+- `060.png` sideways: Settings › Language and region › Region, As the phone: Australia (over the page)
   - Region, As the phone: Australia: opened a dialog
-- `065.png` sideways: Settings › Language and region › Format
+- `061.png` sideways: Settings › Language and region › Format
   - Format: opened Format
-- `066.png` sideways: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+- `062.png` sideways: Settings › Language and region › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
   - Temperature, Region default: Celsius (°C): did nothing on screen
-- `067.png` sideways: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+- `063.png` sideways: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
   - Currency, Region default: AUD: opened a dialog
-- `068.png` sideways: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+- `064.png` sideways: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `069.png` sideways: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `065.png` sideways: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `070.png` sideways: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (over the page)
-  - Date format, Region default: 18/12/2026: opened a dialog
-- `071.png` sideways: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
-  - Time format, Region default: 12-hour: opened a dialog
-- `072.png` sideways: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+- `066.png` sideways: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (over the page)
+  - Date format, Region default: 19/12/2026: opened a dialog
+  - Time format, Region default: 12-hour: did nothing on screen
+- `067.png` sideways: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `073.png` sideways: Settings › Format
+- `068.png` sideways: Settings › Format
   - Format: opened Format
-- `074.png` sideways: Settings › Privacy and security
+- `069.png` sideways: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `075.png` sideways: Settings › Privacy and security › App lock, Off (a list of 12)
+- `070.png` sideways: Settings › Privacy and security › App lock, Off (a list of 12)
   - App lock, Off: opened a list of 12 choices
-- `076.png` sideways: Settings › Privacy and security › Hide from screenshots (switched)
+- `071.png` sideways: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-- `077.png` sideways: Settings › Privacy and security › Offline mode (switched)
+- `072.png` sideways: Settings › Privacy and security › Offline mode (switched)
   - Offline mode: switched on, then back
-- `078.png` sideways: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+- `073.png` sideways: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
   - Use a proxy or Tor, Off: opened a dialog
-- `079.png` sideways: Settings › Privacy and security › What this app sent. Nothing this month
+- `074.png` sideways: Settings › Privacy and security › What this app sent. Nothing this month
   - What this app sent. Nothing this month: opened What this app sent
-- `080.png` sideways: Settings › Privacy and security › Share privately (switched)
+- `075.png` sideways: Settings › Privacy and security › Share privately (switched)
   - Share privately: switched on, then back
-- `081.png` sideways: Settings › Privacy and security › Plain file names (switched)
+- `076.png` sideways: Settings › Privacy and security › Plain file names (switched)
   - Plain file names: switched on, then back
-- `082.png` sideways: Settings › Help
+- `077.png` sideways: Settings › Help
   - Help: opened Help
   - How do I add a warranty?: did nothing on screen
   - Where are my receipts kept?: did nothing on screen
@@ -201,5 +195,14 @@ The app's language: en-AU.
   - How do I keep my things safe?: did nothing on screen
   - How do I get updates?: did nothing on screen
   - More help on the web: opened another app or Android's own screen
-  - About: did nothing on screen
+- `078.png` sideways: Settings › About
+  - About: opened About
+- `079.png` sideways: Settings › About › App version, 0.22.0 (over the page)
+  - App version, 0.22.0: changed the page
+- `080.png` sideways: Settings › About › Core version, 0.33.0 (over the page)
+  - Core version, 0.33.0: changed the page
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: opened another app or Android's own screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: opened another app or Android's own screen
   - Plenty Software: opened another app or Android's own screen

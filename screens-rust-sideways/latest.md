@@ -1,16 +1,15 @@
-# screens-rust-sideways: failure
+# screens-rust-sideways: success
 
-- commit: 468f8c920a816b5c3a691380540dc34584e6a7fb
+- commit: 0bf2e42638670694d14876995ab7bb270641c3ae
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/50394635954
-- time: 2026-12-18T22:59:08Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/50409049536
+- time: 2026-12-19T00:57:08Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-warranty/plenty-warranty/android/build/reports/problems/problems-report.html
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
@@ -21,7 +20,6 @@ For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/comman
 BUILD SUCCESSFUL in 1m 7s
 63 actionable tasks: 63 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-PROBLEM: sideways: the Stats tab wasn't found again on the bottom bar (picture 007.png)
 walk: sideways: Settings › Plenty Connect
 walk: sideways: Settings › Plenty Connect › Join Plenty Connect
 walk: sideways: Settings › Other ways to sync
@@ -50,8 +48,6 @@ walk: sideways: Settings › Backups › Password for backups
 walk: sideways: Settings › Backups › Cancel
 walk: sideways: Settings › Backups › Back up now, Never
 walk: sideways: Settings › Recycle bin
-walk: sideways: Settings › Recycle bin › Use the recycle bin
-walk: sideways: Settings › Recycle bin › Cancel
 walk: sideways: Settings › New warranties
 walk: sideways: Settings › New warranties › Usual warranty, 1 year
 walk: sideways: Settings › Warranty list
@@ -104,7 +100,7 @@ walk: sideways: Settings › Language and region › Format › Temperature, Reg
 walk: sideways: Settings › Language and region › Format › Currency, Region default: AUD
 walk: sideways: Settings › Language and region › Format › Thousands marks, $1,234.00
 walk: sideways: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: sideways: Settings › Language and region › Format › Date format, Region default: 18/12/2026
+walk: sideways: Settings › Language and region › Format › Date format, Region default: 19/12/2026
 walk: sideways: Settings › Language and region › Format › Time format, Region default: 12-hour
 walk: sideways: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: sideways: Settings › Format
@@ -126,8 +122,12 @@ walk: sideways: Settings › Help › How do I keep my things safe?
 walk: sideways: Settings › Help › How do I get updates?
 walk: sideways: Settings › Help › More help on the web
 walk: sideways: Settings › About
+walk: sideways: Settings › About › App version, 0.22.0
+walk: sideways: Settings › About › Core version, 0.33.0
+walk: sideways: Settings › About › Made by, Plenty Software
+walk: sideways: Settings › About › What's new
+walk: sideways: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: sideways: Settings › About › Privacy
 walk: sideways: Settings › Plenty Software
-82 screenshots, 1 problems: out/report.md
-Every problem found (1, each printed as PROBLEM when found):
-  1. sideways: the Stats tab wasn't found again on the bottom bar (picture 007.png)
+80 screenshots, 0 problems: out/report.md
 ```
