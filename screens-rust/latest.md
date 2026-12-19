@@ -1,9 +1,9 @@
 # screens-rust: success
 
-- commit: 468f8c920a816b5c3a691380540dc34584e6a7fb
+- commit: 0bf2e42638670694d14876995ab7bb270641c3ae
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/50394635954
-- time: 2026-12-18T22:54:22Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/50409049536
+- time: 2026-12-19T00:52:16Z
 
 ## Errors
 ```
@@ -100,7 +100,7 @@ walk: normal: Settings › Language and region › Format › Temperature, Regio
 walk: normal: Settings › Language and region › Format › Currency, Region default: AUD
 walk: normal: Settings › Language and region › Format › Thousands marks, $1,234.00
 walk: normal: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: normal: Settings › Language and region › Format › Date format, Region default: 18/12/2026
+walk: normal: Settings › Language and region › Format › Date format, Region default: 19/12/2026
 walk: normal: Settings › Language and region › Format › Time format, Region default: 12-hour
 walk: normal: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: normal: Settings › Format
@@ -129,5 +129,5 @@ walk: normal: Settings › About › What's new
 walk: normal: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: normal: Settings › About › Privacy
 walk: normal: Settings › Plenty Software
-96 screenshots, 0 problems: out/report.md
+95 screenshots, 0 problems: out/report.md
 ```
