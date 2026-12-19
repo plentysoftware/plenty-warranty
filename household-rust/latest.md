@@ -1,15 +1,16 @@
 # household-rust: success
 
-- commit: f765bbba64c474b15b14d9a4d04339be31ac30c1
+- commit: e2fc3e396cf70c2db5a940ade3078bc1410ed36a
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/50250705935
-- time: 2026-12-18T09:15:05Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/50446566818
+- time: 2026-12-19T05:20:05Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:28 'static field PROTOCOL_AIM: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:28 'static field PROTOCOL_YAHOO: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
@@ -83,7 +84,7 @@ w: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-co
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797584441980.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797656875757.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-warranty/plenty-warranty/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -93,7 +94,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 55s
+BUILD SUCCESSFUL in 1m 38s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 - screenshots allowed in org.plentysoftware.warranty.debug before its first start (run-as)
@@ -106,28 +107,27 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## light
 
-- light: main screen: opened From your old phone (warranty), Bosch, Covered, Ends in 21 months
-- light: main screen: opened From your other phone (warranty), Bosch, Covered, Ends in 21 months
-- light: tab Warranties: opened From your old phone (warranty), Bosch, Covered, Ends in 21 months
 - Settings > Plenty Connect: opened a new screen
-- Settings > Plenty Connect > Sync now: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a new screen
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes: **nothing happened**
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Warranties with their receipts, photos and claims: opened a new screen
+- Settings > Plenty Connect > Join Plenty Connect: opened a new screen
+- Settings > Plenty Connect > Join Plenty Connect > Scan the QR code: opened a dialog
+- Settings > Plenty Connect > Join Plenty Connect > Paste: changed something on the page
+- Settings > Plenty Connect > Join Plenty Connect > Join: changed something on the page
+- Settings > Other ways to sync: opened a new screen
+- Settings > Other ways to sync > Sync with another device, Off: opened a new screen
+- Settings > Other ways to sync > Sync with another device, Off > Pair a device: opened a new screen
+- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen
+- Settings > Other ways to sync > Sync through a folder, Off > Choose folder, None: opened another app (com.google.android.documentsui)
+- Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, With the backup password: changed something on the page
+- Settings > Your data: opened a new screen
+- Settings > Your data > Choose what to export: changed something on the page
+- Settings > Backups: opened a new screen
+- Settings > Backups > Backup folder, Not chosen: opened another app (com.google.android.documentsui)
+- Settings > Backups > How often, Off: changed something on the page
+- Settings > Backups > Keep, The newest 7: opened a new screen
+- Settings > Backups > Keep, The newest 7 > The newest 2: opened a new screen
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:aivc-dXgMIT9OT9w9rYlKOz_MgNY2r7a3YC1h_cJUCLeNihQDQ", "dev_oMX34YBv.", "removed", null], ["s1:wSUY3HJNCGNvxhP3QYNpNYx6l4M7UOYaEbJg4kDvLkrYmyoyLG8", "dev_VVLFVuPk.", "on", null], ["s1:HpvPy0Ph0P5gilEFFZBVOXm96ZUuVezLy73T_4Z3RxmVojQiHn6JpxUp4lhnwhHa-AxBKHsQ", "dev_WDc6MHcf.", "on", null]], "records": {"warranties": {"dev_VVLFVuPk.": 1, "dev_oMX34YBv.": 1}}}
-- screenshots allowed in org.plentysoftware.warranty.debug before its first start (run-as)
-- uninstalled and installed again: {"devices": [["s1:aivc-dXgMIT9OT9w9rYlKOz_MgNY2r7a3YC1h_cJUCLeNihQDQ", "dev_oMX34YBv.", "removed", null], ["s1:wSUY3HJNCGNvxhP3QYNpNYx6l4M7UOYaEbJg4kDvLkrYmyoyLG8", "dev_VVLFVuPk.", "on", null], ["s1:HpvPy0Ph0P5gilEFFZBVOXm96ZUuVezLy73T_4Z3RxmVojQiHn6JpxUp4lhnwhHa-AxBKHsQ", "dev_WDc6MHcf.", "on", null]], "records": {"warranties": {"dev_VVLFVuPk.": 1, "dev_oMX34YBv.": 1}}}
-4 problems
+- first install, after the Plenty Connect app: {"devices": [["s1:gsKR_bk0QVhpU1Pj-PdvWMJDU4lawl1E9zsOS1-1c6bhS4uwUQ", "dev_xWtZ0-Ds.", "removed", null], ["s1:bGhgmOEJK2xRZgeIWRFvQRpvznIkm_DlZw-8c5-eNCF4cdZwLDY", "dev_VrLGp68o.", "on", null]], "records": {"warranties": {"dev_VrLGp68o.": 1, "dev_xWtZ0-Ds.": 1}}}
+1 problems
 ```

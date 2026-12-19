@@ -2,10 +2,7 @@
 
 ## Problems
 
-- Nothing happened after tapping **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes**
-- Fresh install: 1 things from Declan's old phone didn't come back (still on the old phone's name: the app doesn't take them over with ConnectRestore yet)
-- Reinstall: the new install didn't get a device of its own (it would write over the old install's things)
-- Leave and join again: the app wasn't joined to Plenty Connect after the reinstall (its Plenty Connect page offers to join)
+- Fresh install after Plenty Connect was joined: the app didn't join through Use Plenty Connect?
 - screenshots allowed in org.plentysoftware.warranty.debug before its first start (run-as)
 
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
@@ -28,148 +25,110 @@ Plenty Connect app: joined
 ![light: main screen](shots/002-light-main-screen.png)  
 light: main screen
 
-![light: main screen: From your old phone (warranty), Bosch, Covered, Ends in 21 months](shots/003-light-main-screen-from-your-old-phone-warranty-bosch-covered.png)  
-light: main screen: From your old phone (warranty), Bosch, Covered, Ends in 21 months
-
-- light: main screen: opened From your old phone (warranty), Bosch, Covered, Ends in 21 months
-
-![light: main screen: From your old phone (warranty), Bosch, Covered, Ends in 21 months > Change (changed)](shots/004-light-main-screen-from-your-old-phone-warranty-bosch-covered.png)  
-light: main screen: From your old phone (warranty), Bosch, Covered, Ends in 21 months > Change (changed)
-
-![light: main screen: From your old phone (warranty), Bosch, Covered, Ends in 21 months > Share (changed)](shots/005-light-main-screen-from-your-old-phone-warranty-bosch-covered.png)  
-light: main screen: From your old phone (warranty), Bosch, Covered, Ends in 21 months > Share (changed)
-
-![light: main screen: From your old phone (warranty), Bosch, Covered, Ends in 21 months > More (changed)](shots/006-light-main-screen-from-your-old-phone-warranty-bosch-covered.png)  
-light: main screen: From your old phone (warranty), Bosch, Covered, Ends in 21 months > More (changed)
-
-![light: main screen: From your other phone (warranty), Bosch, Covered, Ends in 21 months](shots/007-light-main-screen-from-your-other-phone-warranty-bosch-cover.png)  
-light: main screen: From your other phone (warranty), Bosch, Covered, Ends in 21 months
-
-- light: main screen: opened From your other phone (warranty), Bosch, Covered, Ends in 21 months
-
-![light: main screen: From your other phone (warranty), Bosch, Covered, Ends in 21 months > Change (changed)](shots/008-light-main-screen-from-your-other-phone-warranty-bosch-cover.png)  
-light: main screen: From your other phone (warranty), Bosch, Covered, Ends in 21 months > Change (changed)
-
-![light: main screen: From your other phone (warranty), Bosch, Covered, Ends in 21 months > Share (changed)](shots/009-light-main-screen-from-your-other-phone-warranty-bosch-cover.png)  
-light: main screen: From your other phone (warranty), Bosch, Covered, Ends in 21 months > Share (changed)
-
-![light: main screen: From your other phone (warranty), Bosch, Covered, Ends in 21 months > More (changed)](shots/010-light-main-screen-from-your-other-phone-warranty-bosch-cover.png)  
-light: main screen: From your other phone (warranty), Bosch, Covered, Ends in 21 months > More (changed)
-
-![light: tab Warranties](shots/011-light-tab-warranties.png)  
+![light: tab Warranties](shots/003-light-tab-warranties.png)  
 light: tab Warranties
 
-![light: tab Warranties: From your old phone (warranty), Bosch, Covered, Ends in 21 months](shots/012-light-tab-warranties-from-your-old-phone-warranty-bosch-cove.png)  
-light: tab Warranties: From your old phone (warranty), Bosch, Covered, Ends in 21 months
-
-- light: tab Warranties: opened From your old phone (warranty), Bosch, Covered, Ends in 21 months
-
-![light: tab Warranties: From your old phone (warranty), Bosch, Covered, Ends in 21 months > Change (changed)](shots/013-light-tab-warranties-from-your-old-phone-warranty-bosch-cove.png)  
-light: tab Warranties: From your old phone (warranty), Bosch, Covered, Ends in 21 months > Change (changed)
-
-![light: tab Warranties: From your old phone (warranty), Bosch, Covered, Ends in 21 months > Share (changed)](shots/014-light-tab-warranties-from-your-old-phone-warranty-bosch-cove.png)  
-light: tab Warranties: From your old phone (warranty), Bosch, Covered, Ends in 21 months > Share (changed)
-
-![light: tab Warranties: From your old phone (warranty), Bosch, Covered, Ends in 21 months > More (changed)](shots/015-light-tab-warranties-from-your-old-phone-warranty-bosch-cove.png)  
-light: tab Warranties: From your old phone (warranty), Bosch, Covered, Ends in 21 months > More (changed)
-
-![light: tab Claims](shots/016-light-tab-claims.png)  
+![light: tab Claims](shots/004-light-tab-claims.png)  
 light: tab Claims
 
-![light: tab Receipts](shots/017-light-tab-receipts.png)  
+![light: tab Receipts](shots/005-light-tab-receipts.png)  
 light: tab Receipts
 
-![light: tab Stats](shots/018-light-tab-stats.png)  
+![light: tab Stats](shots/006-light-tab-stats.png)  
 light: tab Stats
 
-![light: settings](shots/019-light-settings.png)  
+![light: settings](shots/007-light-settings.png)  
 light: settings
 
-![Settings > Plenty Connect](shots/020-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/008-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen
 
-- Settings > Plenty Connect > Sync now: changed something on the page
+![Settings > Plenty Connect > Join Plenty Connect](shots/009-settings-plenty-connect-join-plenty-connect.png)  
+Settings > Plenty Connect > Join Plenty Connect
 
-![Settings > Plenty Connect > Sync now (changed)](shots/021-settings-plenty-connect-sync-now-changed.png)  
-Settings > Plenty Connect > Sync now (changed)
+- Settings > Plenty Connect > Join Plenty Connect: opened a new screen
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes](shots/022-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes
+![Settings > Plenty Connect > Join Plenty Connect > Scan the QR code](shots/010-settings-plenty-connect-join-plenty-connect-scan-the-qr-code.png)  
+Settings > Plenty Connect > Join Plenty Connect > Scan the QR code
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a new screen
+- Settings > Plenty Connect > Join Plenty Connect > Scan the QR code: opened a dialog
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes: **nothing happened**
+- Settings > Plenty Connect > Join Plenty Connect > Paste: changed something on the page
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes: changed something on the page
+![Settings > Plenty Connect > Join Plenty Connect > Paste (changed)](shots/011-settings-plenty-connect-join-plenty-connect-paste-changed.png)  
+Settings > Plenty Connect > Join Plenty Connect > Paste (changed)
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes (changed)](shots/023-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes (changed)
+- Settings > Plenty Connect > Join Plenty Connect > Join: changed something on the page
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour: changed something on the page
+![Settings > Plenty Connect > Join Plenty Connect > Join (changed)](shots/012-settings-plenty-connect-join-plenty-connect-join-changed.png)  
+Settings > Plenty Connect > Join Plenty Connect > Join (changed)
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour (changed)](shots/024-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour (changed)
+![Settings > Other ways to sync](shots/013-settings-other-ways-to-sync.png)  
+Settings > Other ways to sync
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours: changed something on the page
+- Settings > Other ways to sync: opened a new screen
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours (changed)](shots/025-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours (changed)
+![Settings > Other ways to sync > Sync with another device, Off](shots/014-settings-other-ways-to-sync-sync-with-another-device-off.png)  
+Settings > Other ways to sync > Sync with another device, Off
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced: changed something on the page
+- Settings > Other ways to sync > Sync with another device, Off: opened a new screen
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced (changed)](shots/026-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced (changed)
+![Settings > Other ways to sync > Sync with another device, Off > Pair a device](shots/015-settings-other-ways-to-sync-sync-with-another-device-off-pai.png)  
+Settings > Other ways to sync > Sync with another device, Off > Pair a device
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours: changed something on the page
+- Settings > Other ways to sync > Sync with another device, Off > Pair a device: opened a new screen
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours (changed)](shots/027-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours (changed)
+![Settings > Other ways to sync > Sync through a folder, Off](shots/016-settings-other-ways-to-sync-sync-through-a-folder-off.png)  
+Settings > Other ways to sync > Sync through a folder, Off
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day: changed something on the page
+- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day (changed)](shots/028-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day (changed)
+- Settings > Other ways to sync > Sync through a folder, Off > Choose folder, None: opened another app (com.google.android.documentsui)
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On: changed something on the page
+- Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, With the backup password: changed something on the page
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On (changed)](shots/029-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On (changed)
+![Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, With the backup password (changed)](shots/017-settings-other-ways-to-sync-sync-through-a-folder-off-lock-t.png)  
+Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, With the backup password (changed)
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel: changed something on the page
+![Settings > Your data](shots/018-settings-your-data.png)  
+Settings > Your data
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel (changed)](shots/030-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel (changed)
+- Settings > Your data: opened a new screen
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use: changed something on the page
+- Settings > Your data > Choose what to export: changed something on the page
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use (changed)](shots/031-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use (changed)
+![Settings > Your data > Choose what to export (changed)](shots/019-settings-your-data-choose-what-to-export-changed.png)  
+Settings > Your data > Choose what to export (changed)
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Warranties with their receipts, photos and claims](shots/032-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Warranties with their receipts, photos and claims
+![Settings > Backups](shots/020-settings-backups.png)  
+Settings > Backups
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Warranties with their receipts, photos and claims: opened a new screen
+- Settings > Backups: opened a new screen
+
+- Settings > Backups > Backup folder, Not chosen: opened another app (com.google.android.documentsui)
+
+- Settings > Backups > How often, Off: changed something on the page
+
+![Settings > Backups > How often, Off (changed)](shots/021-settings-backups-how-often-off-changed.png)  
+Settings > Backups > How often, Off (changed)
+
+![Settings > Backups > Keep, The newest 7](shots/022-settings-backups-keep-the-newest-7.png)  
+Settings > Backups > Keep, The newest 7
+
+- Settings > Backups > Keep, The newest 7: opened a new screen
+
+![Settings > Backups > Keep, The newest 7 > The newest 2](shots/023-settings-backups-keep-the-newest-7-the-newest-2.png)  
+Settings > Backups > Keep, The newest 7 > The newest 2
+
+- Settings > Backups > Keep, The newest 7 > The newest 2: opened a new screen
 
 
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:aivc-dXgMIT9OT9w9rYlKOz_MgNY2r7a3YC1h_cJUCLeNihQDQ", "dev_oMX34YBv.", "removed", null], ["s1:wSUY3HJNCGNvxhP3QYNpNYx6l4M7UOYaEbJg4kDvLkrYmyoyLG8", "dev_VVLFVuPk.", "on", null], ["s1:HpvPy0Ph0P5gilEFFZBVOXm96ZUuVezLy73T_4Z3RxmVojQiHn6JpxUp4lhnwhHa-AxBKHsQ", "dev_WDc6MHcf.", "on", null]], "records": {"warranties": {"dev_VVLFVuPk.": 1, "dev_oMX34YBv.": 1}}}
-
-- screenshots allowed in org.plentysoftware.warranty.debug before its first start (run-as)
-
-- uninstalled and installed again: {"devices": [["s1:aivc-dXgMIT9OT9w9rYlKOz_MgNY2r7a3YC1h_cJUCLeNihQDQ", "dev_oMX34YBv.", "removed", null], ["s1:wSUY3HJNCGNvxhP3QYNpNYx6l4M7UOYaEbJg4kDvLkrYmyoyLG8", "dev_VVLFVuPk.", "on", null], ["s1:HpvPy0Ph0P5gilEFFZBVOXm96ZUuVezLy73T_4Z3RxmVojQiHn6JpxUp4lhnwhHa-AxBKHsQ", "dev_WDc6MHcf.", "on", null]], "records": {"warranties": {"dev_VVLFVuPk.": 1, "dev_oMX34YBv.": 1}}}
-
-![reinstalled: main screen](shots/033-reinstalled-main-screen.png)  
-reinstalled: main screen
-
-![Plenty Connect page](shots/034-plenty-connect-page.png)  
-Plenty Connect page
-
-![Plenty Connect page: no Disconnect this app](shots/035-plenty-connect-page-no-disconnect-this-app.png)  
-Plenty Connect page: no Disconnect this app
+- first install, after the Plenty Connect app: {"devices": [["s1:gsKR_bk0QVhpU1Pj-PdvWMJDU4lawl1E9zsOS1-1c6bhS4uwUQ", "dev_xWtZ0-Ds.", "removed", null], ["s1:bGhgmOEJK2xRZgeIWRFvQRpvznIkm_DlZw-8c5-eNCF4cdZwLDY", "dev_VrLGp68o.", "on", null]], "records": {"warranties": {"dev_VrLGp68o.": 1, "dev_xWtZ0-Ds.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -187,5 +146,5 @@ Plenty Connect page: no Disconnect this app
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.34.0 on port 8787, data in /tmp/household-UBcMs9
+Plenty Connect 0.34.0 on port 8787, data in /tmp/household-hJhbEl
 ```
