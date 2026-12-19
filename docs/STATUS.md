@@ -1,8 +1,16 @@
 # Plenty Warranty: status
 
+## 0.22.0 released (19 Dec 2026)
+
+- **Released:** https://github.com/plentysoftware/plenty-warranty/releases/tag/v0.22.0 (pre-release, beta), from `main` e2fc3e3, Release run 50452826863, on Plenty Core 0.33.0 (b75dbcd).
+- **Signing:** all three APKs (arm64, armv7, x86_64) checked with `apksigner verify --print-certs`: SHA-256 `1a5e1a45d5a311f2806e65d273ced968aea737f7d70c9c5c8eb4bfe62a45d83b`, the family key.
+- **F-Droid:** plenty-fdroid repo.yml 50454020857 green; https://apps.plentysoftware.org/repo/index-v1.json lists 0.22.0.
+- **Website:** plentysoftware.org deploy.yml 50455720270 green; plentysoftware.org/apps/warranty/ shows 0.22.0.
+- **Old releases:** 0.21.0 deleted; 0.21.1 kept as the fallback. Tags kept.
+
 ## Version
 
-Next: **0.22.0** on branch `rust` (below). Released: **0.21.1 (beta)** (15 Dec 2026, `v0.21.1 at 9c5f4e2`), VERSION_CODE 9 (APKs 91, 92, 93), on Plenty Core 0.16.1 (b3b67c8): four words that showed as their code names (Permissions, Allow notifications, a Your data line, Back) now use Plenty Core's words. Before it: **0.21.0 (beta), rewritten in Rust** (`v0.21.0 at 8326969`), on Plenty Core 0.16.0. Before it: 0.20.4 (beta), Kotlin.
+Released: **0.22.0 (beta)** (19 Dec 2026, `v0.22.0 at e2fc3e3`), on Plenty Core 0.33.0 (above). Before it: **0.21.1 (beta)** (15 Dec 2026, `v0.21.1 at 9c5f4e2`), VERSION_CODE 9 (APKs 91, 92, 93), on Plenty Core 0.16.1 (b3b67c8): four words that showed as their code names (Permissions, Allow notifications, a Your data line, Back) now use Plenty Core's words. Before it: **0.21.0 (beta), rewritten in Rust** (`v0.21.0 at 8326969`), on Plenty Core 0.16.0. Before it: 0.20.4 (beta), Kotlin.
 
 ## The Rust rewrite (branch `rust`)
 
