@@ -183,8 +183,8 @@ The app's language: en-AU.
   - Thousands marks, $1,234.00: opened a dialog
 - `079.png` dark: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `080.png` dark: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (over the page)
-  - Date format, Region default: 18/12/2026: opened a dialog
+- `080.png` dark: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (over the page)
+  - Date format, Region default: 19/12/2026: opened a dialog
 - `081.png` dark: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
 - `082.png` dark: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
@@ -204,7 +204,7 @@ The app's language: en-AU.
 - `089.png` dark: Settings › Privacy and security › What this app sent. Nothing this month
   - What this app sent. Nothing this month: opened What this app sent
 - `090.png` dark: Settings › Privacy and security › Share privately (switched)
-  - Share privately: switched on, then back
+  - Share privately: switched (no change shown), then back
 - `091.png` dark: Settings › Privacy and security › Plain file names (switched)
   - Plain file names: switched on, then back
 - `092.png` dark: Settings › Help
@@ -224,7 +224,7 @@ The app's language: en-AU.
 - `095.png` dark: Settings › About › Core version, 0.33.0 (over the page)
   - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
-  - What's new: opened another app or Android's own screen
+  - What's new: did nothing on screen
   - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
   - Privacy: did nothing on screen
   - Plenty Software: opened another app or Android's own screen
