@@ -2,7 +2,6 @@
 
 ## Problems
 
-- Nothing happened after tapping **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes**
 - Fresh install: 1 things from Declan's old phone didn't come back (still on the old phone's name: the app doesn't take them over with ConnectRestore yet)
 - Reinstall: the new install didn't get a device of its own (it would write over the old install's things)
 - Leave and join again: the app wasn't joined to Plenty Connect after the reinstall (its Plenty Connect page offers to join)
@@ -100,75 +99,33 @@ Settings > Plenty Connect > Sync in the background, Every 15 minutes
 
 - Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a new screen
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes: **nothing happened**
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes: changed something on the page
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes: changed something on the page
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes (changed)](shots/023-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes (changed)
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes (changed)](shots/023-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes (changed)
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes](shots/024-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour: changed something on the page
-
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour (changed)](shots/024-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour (changed)
-
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours: changed something on the page
-
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours (changed)](shots/025-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours (changed)
-
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced: changed something on the page
-
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced (changed)](shots/026-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced (changed)
-
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours: changed something on the page
-
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours (changed)](shots/027-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours (changed)
-
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day: changed something on the page
-
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day (changed)](shots/028-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day (changed)
-
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On: changed something on the page
-
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On (changed)](shots/029-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On (changed)
-
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel: changed something on the page
-
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel (changed)](shots/030-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel (changed)
-
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use: changed something on the page
-
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use (changed)](shots/031-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use (changed)
-
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Warranties with their receipts, photos and claims](shots/032-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Warranties with their receipts, photos and claims
-
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Warranties with their receipts, photos and claims: opened a new screen
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes: opened a new screen
 
 
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:ZG9SkuE3UdlQ1uH5_hQRZL06IPbQ8OATbxNg2LIVz2jsfCv-jg", "dev_XSpOYEp3.", "removed", null], ["s1:echdPsHoe4HrB_VtK1HpIj1-CGr7D4JR85CSPTTUSGXVmvk3d_A", "dev_z_ViqhnF.", "on", null], ["s1:-kWEKNivGM54HYMI-Om75S4Ot1IN__mVQpRJkXuoKqVp-VdqQdeq1mVR8RgA7mJvegrWo7ii", "dev_-Jlsejpw.", "on", null]], "records": {"warranties": {"dev_XSpOYEp3.": 1, "dev_z_ViqhnF.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:NuSHUn1wdVdyEMtNVzNU6kcX6Gglyo9gW0zYNXqpWfs20LfBxg", "dev_uh5RfI4L.", "removed", null], ["s1:UGdxeJk9xTM1qQkLxddicKIHOzZDceoCzyDDrA5icSbLDsB0cJs", "dev_Q5AWbX-y.", "on", null], ["s1:U_sl4PYHosoJWtFUCeIu9MXogmghp3DAmxqJQXcALpjccni6zqxgyoWVl1hq8TFhuYV6OKBJ", "dev_o8ocit1C.", "on", null]], "records": {"warranties": {"dev_Q5AWbX-y.": 1, "dev_uh5RfI4L.": 1}}}
 
 - screenshots allowed in org.plentysoftware.warranty before its first start (su)
 
-- uninstalled and installed again: {"devices": [["s1:ZG9SkuE3UdlQ1uH5_hQRZL06IPbQ8OATbxNg2LIVz2jsfCv-jg", "dev_XSpOYEp3.", "removed", null], ["s1:echdPsHoe4HrB_VtK1HpIj1-CGr7D4JR85CSPTTUSGXVmvk3d_A", "dev_z_ViqhnF.", "on", null], ["s1:-kWEKNivGM54HYMI-Om75S4Ot1IN__mVQpRJkXuoKqVp-VdqQdeq1mVR8RgA7mJvegrWo7ii", "dev_-Jlsejpw.", "on", null]], "records": {"warranties": {"dev_XSpOYEp3.": 1, "dev_z_ViqhnF.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:NuSHUn1wdVdyEMtNVzNU6kcX6Gglyo9gW0zYNXqpWfs20LfBxg", "dev_uh5RfI4L.", "removed", null], ["s1:UGdxeJk9xTM1qQkLxddicKIHOzZDceoCzyDDrA5icSbLDsB0cJs", "dev_Q5AWbX-y.", "on", null], ["s1:U_sl4PYHosoJWtFUCeIu9MXogmghp3DAmxqJQXcALpjccni6zqxgyoWVl1hq8TFhuYV6OKBJ", "dev_o8ocit1C.", "on", null]], "records": {"warranties": {"dev_Q5AWbX-y.": 1, "dev_uh5RfI4L.": 1}}}
 
-![reinstalled: main screen](shots/033-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/025-reinstalled-main-screen.png)  
 reinstalled: main screen
 
-![Plenty Connect page](shots/034-plenty-connect-page.png)  
+![Plenty Connect page](shots/026-plenty-connect-page.png)  
 Plenty Connect page
 
-![Plenty Connect page: no Disconnect this app](shots/035-plenty-connect-page-no-disconnect-this-app.png)  
+![Plenty Connect page: no Disconnect this app](shots/027-plenty-connect-page-no-disconnect-this-app.png)  
 Plenty Connect page: no Disconnect this app
 # The test household
 
@@ -187,5 +144,5 @@ Plenty Connect page: no Disconnect this app
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.34.0 on port 8787, data in /tmp/household-vRQvNQ
+Plenty Connect 0.34.0 on port 8787, data in /tmp/household-nMMA6Y
 ```
