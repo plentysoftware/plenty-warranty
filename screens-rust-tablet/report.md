@@ -135,96 +135,86 @@ The app's language: en-AU.
   - Corners, Round: opened a dialog
 - `056.png` tablet: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
-- `057.png` tablet: Settings › Make it yours › Names under the tabs, Always (over the page)
-  - Names under the tabs, Always: opened a dialog
-- `058.png` tablet: Settings › Accessibility
+  - Names under the tabs, Always: did nothing on screen
+- `057.png` tablet: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `059.png` tablet: Settings › Accessibility › Text size, Normal (over the page)
+- `058.png` tablet: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `060.png` tablet: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `059.png` tablet: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
-- `061.png` tablet: Settings › Accessibility › Bold text (switched)
+- `060.png` tablet: Settings › Accessibility › Bold text (switched)
   - Bold text: switched on, then back
-- `062.png` tablet: Settings › Accessibility › High contrast (switched)
+- `061.png` tablet: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `063.png` tablet: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `062.png` tablet: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `064.png` tablet: Settings › Accessibility › Easier reading spacing (switched)
+- `063.png` tablet: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `065.png` tablet: Settings › Accessibility › Show ticks on switches (switched)
+- `064.png` tablet: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `066.png` tablet: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `065.png` tablet: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `067.png` tablet: Settings › Accessibility › Bigger buttons (switched)
+- `066.png` tablet: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `068.png` tablet: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `067.png` tablet: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `069.png` tablet: Settings › Accessibility › No swiping (switched)
+- `068.png` tablet: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `070.png` tablet: Settings › Accessibility › Less motion (switched)
+- `069.png` tablet: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `071.png` tablet: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `070.png` tablet: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `072.png` tablet: Settings › Accessibility › Messages stay longer (switched)
+- `071.png` tablet: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: opened another app or Android's own screen
-- `073.png` tablet: Settings › Language and region
+- `072.png` tablet: Settings › Language and region
   - Language and region: opened Language and region
-- `074.png` tablet: Settings › Language and region › Language, English (over the page)
+- `073.png` tablet: Settings › Language and region › Language, English (over the page)
   - Language, English: opened a dialog
-- `075.png` tablet: Settings › Language and region › Region, As the phone: Australia (a list of 13)
+- `074.png` tablet: Settings › Language and region › Region, As the phone: Australia (a list of 13)
   - Region, As the phone: Australia: opened a list of 13 choices
-- `076.png` tablet: Settings › Language and region › Format
+- `075.png` tablet: Settings › Language and region › Format
   - Format: opened Format
-- `077.png` tablet: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+- `076.png` tablet: Settings › Language and region › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-- `078.png` tablet: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+- `077.png` tablet: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
   - Temperature, Region default: Celsius (°C): opened a dialog
-- `079.png` tablet: Settings › Language and region › Format › Currency, Region default: AUD (a list of 13)
+- `078.png` tablet: Settings › Language and region › Format › Currency, Region default: AUD (a list of 13)
   - Currency, Region default: AUD: opened a list of 13 choices
-- `080.png` tablet: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+- `079.png` tablet: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `081.png` tablet: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `080.png` tablet: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `082.png` tablet: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (a list of 9)
+- `081.png` tablet: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (a list of 9)
   - Date format, Region default: 19/12/2026: opened a list of 9 choices
-- `083.png` tablet: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+- `082.png` tablet: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `084.png` tablet: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+- `083.png` tablet: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `085.png` tablet: Settings › Format
+- `084.png` tablet: Settings › Format
   - Format: opened Format
-- `086.png` tablet: Settings › Privacy and security
+- `085.png` tablet: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `087.png` tablet: Settings › Privacy and security › App lock, Off (a list of 16)
+- `086.png` tablet: Settings › Privacy and security › App lock, Off (a list of 16)
   - App lock, Off: opened a list of 16 choices
-- `088.png` tablet: Settings › Privacy and security › Hide from screenshots (switched)
+- `087.png` tablet: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-- `089.png` tablet: Settings › Privacy and security › Offline mode (switched)
+- `088.png` tablet: Settings › Privacy and security › Offline mode (switched)
   - Offline mode: switched on, then back
-- `090.png` tablet: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+- `089.png` tablet: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
   - Use a proxy or Tor, Off: opened a dialog
-- `091.png` tablet: Settings › Privacy and security › What this app sent. Nothing this month
+- `090.png` tablet: Settings › Privacy and security › What this app sent. Nothing this month
   - What this app sent. Nothing this month: opened What this app sent
-- `092.png` tablet: Settings › Privacy and security › Share privately (switched)
+- `091.png` tablet: Settings › Privacy and security › Share privately (switched)
   - Share privately: switched (no change shown), then back
-- `093.png` tablet: Settings › Privacy and security › Plain file names (switched)
+- `092.png` tablet: Settings › Privacy and security › Plain file names (switched)
   - Plain file names: switched on, then back
-- `094.png` tablet: Settings › Help
-  - Help: opened Help
-  - How do I add a warranty?: did nothing on screen
-  - Where are my receipts kept?: did nothing on screen
-  - When will I be reminded?: did nothing on screen
-  - Is it really free? What's the catch?: did nothing on screen
-  - Do I need a server or an account?: did nothing on screen
-  - How do I keep my things safe?: did nothing on screen
-  - How do I get updates?: did nothing on screen
-  - More help on the web: opened another app or Android's own screen
-- `095.png` tablet: Settings › About
+  - Help: did nothing on screen
+- `093.png` tablet: Settings › About
   - About: opened About
-- `096.png` tablet: Settings › About › App version, 0.22.0 (over the page)
+- `094.png` tablet: Settings › About › App version, 0.22.0 (over the page)
   - App version, 0.22.0: changed the page
-- `097.png` tablet: Settings › About › Core version, 0.33.0 (over the page)
+- `095.png` tablet: Settings › About › Core version, 0.33.0 (over the page)
   - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: opened another app or Android's own screen
