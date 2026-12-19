@@ -1,9 +1,9 @@
 # screens-rust: success
 
-- commit: 0bf2e42638670694d14876995ab7bb270641c3ae
+- commit: 9b0b92b224853c607d08c0ac61e2693c0433f708
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/50409049536
-- time: 2026-12-19T00:52:16Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/50425293813
+- time: 2026-12-19T02:29:49Z
 
 ## Errors
 ```
