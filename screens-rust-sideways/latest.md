@@ -1,9 +1,9 @@
 # screens-rust-sideways: success
 
-- commit: 0bf2e42638670694d14876995ab7bb270641c3ae
+- commit: 9b0b92b224853c607d08c0ac61e2693c0433f708
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/50409049536
-- time: 2026-12-19T00:57:08Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/50425293813
+- time: 2026-12-19T02:24:44Z
 
 ## Errors
 ```
@@ -11,13 +11,9 @@
 ## End of the log
 ```
 
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 7s
+BUILD SUCCESSFUL in 1m 22s
 63 actionable tasks: 63 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 walk: sideways: Settings › Plenty Connect
@@ -32,6 +28,10 @@ walk: sideways: Settings › Your data
 walk: sideways: Settings › Your data › Choose what to export
 walk: sideways: Settings › Your data › Choose what to import
 walk: sideways: Settings › Your data › Transfer between devices
+walk: sideways: Settings › Your data › Transfer between devices › Save to a folder
+walk: sideways: Settings › Your data › Transfer between devices › Share
+walk: sideways: Settings › Your data › Transfer between devices › Send to a device nearby
+walk: sideways: Settings › Your data › Transfer between devices › From a file
 walk: sideways: Settings › Your data › From a Warracker server. Every warranty, with its claims, receipts, photos, manuals and other documents
 walk: sideways: Settings › Your data › From a Warracker server. Every warranty, with its claims, receipts, photos, manuals and other documents › Bring them across
 walk: sideways: Settings › Your data › A spreadsheet (.csv). Warracker's export, or any list of warranties: the columns are matched by their names
@@ -129,5 +129,5 @@ walk: sideways: Settings › About › What's new
 walk: sideways: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: sideways: Settings › About › Privacy
 walk: sideways: Settings › Plenty Software
-80 screenshots, 0 problems: out/report.md
+85 screenshots, 0 problems: out/report.md
 ```
