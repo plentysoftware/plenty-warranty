@@ -1,23 +1,15 @@
 # screens-rust-small-phone: success
 
-- commit: 468f8c920a816b5c3a691380540dc34584e6a7fb
+- commit: 0bf2e42638670694d14876995ab7bb270641c3ae
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/50394635954
-- time: 2026-12-18T22:50:05Z
+- run: https://github.com/plentysoftware/plenty-warranty/actions/runs/50409049536
+- time: 2026-12-19T00:43:34Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD SUCCESSFUL in 1m 7s
 63 actionable tasks: 63 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 walk: small-phone: Settings › Plenty Connect
@@ -108,7 +100,7 @@ walk: small-phone: Settings › Language and region › Format › Temperature, 
 walk: small-phone: Settings › Language and region › Format › Currency, Region default: AUD
 walk: small-phone: Settings › Language and region › Format › Thousands marks, $1,234.00
 walk: small-phone: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: small-phone: Settings › Language and region › Format › Date format, Region default: 18/12/2026
+walk: small-phone: Settings › Language and region › Format › Date format, Region default: 19/12/2026
 walk: small-phone: Settings › Language and region › Format › Time format, Region default: 12-hour
 walk: small-phone: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: small-phone: Settings › Format
@@ -121,6 +113,14 @@ walk: small-phone: Settings › Privacy and security › What this app sent. Not
 walk: small-phone: Settings › Privacy and security › Share privately
 walk: small-phone: Settings › Privacy and security › Plain file names
 walk: small-phone: Settings › Help
+walk: small-phone: Settings › Help › How do I add a warranty?
+walk: small-phone: Settings › Help › Where are my receipts kept?
+walk: small-phone: Settings › Help › When will I be reminded?
+walk: small-phone: Settings › Help › Is it really free? What's the catch?
+walk: small-phone: Settings › Help › Do I need a server or an account?
+walk: small-phone: Settings › Help › How do I keep my things safe?
+walk: small-phone: Settings › Help › How do I get updates?
+walk: small-phone: Settings › Help › More help on the web
 walk: small-phone: Settings › About
 walk: small-phone: Settings › About › App version, 0.22.0
 walk: small-phone: Settings › About › Core version, 0.33.0
@@ -129,5 +129,5 @@ walk: small-phone: Settings › About › What's new
 walk: small-phone: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: small-phone: Settings › About › Privacy
 walk: small-phone: Settings › Plenty Software
-94 screenshots, 0 problems: out/report.md
+95 screenshots, 0 problems: out/report.md
 ```

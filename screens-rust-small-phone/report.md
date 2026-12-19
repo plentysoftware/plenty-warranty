@@ -123,13 +123,13 @@ The app's language: en-AU.
   - Theme, Follow phone: opened a dialog
 - `050.png` small-phone: Settings › Make it yours › App colour (a list of 10)
   - App colour: opened a list of 10 choices
-- `051.png` small-phone: Settings › Make it yours › Accent (a list of 10)
-  - Accent: opened a list of 10 choices
-- `052.png` small-phone: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Accent: did nothing on screen
+- `051.png` small-phone: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-- `053.png` small-phone: Settings › Make it yours › Style, Plenty (over the page)
+- `052.png` small-phone: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-  - Corners, Round: did nothing on screen
+- `053.png` small-phone: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
 - `054.png` small-phone: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
 - `055.png` small-phone: Settings › Make it yours › Names under the tabs, Always (over the page)
@@ -183,8 +183,8 @@ The app's language: en-AU.
   - Thousands marks, $1,234.00: opened a dialog
 - `079.png` small-phone: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `080.png` small-phone: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (over the page)
-  - Date format, Region default: 18/12/2026: opened a dialog
+- `080.png` small-phone: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (over the page)
+  - Date format, Region default: 19/12/2026: opened a dialog
 - `081.png` small-phone: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
 - `082.png` small-phone: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
@@ -207,12 +207,21 @@ The app's language: en-AU.
   - Share privately: switched on, then back
 - `091.png` small-phone: Settings › Privacy and security › Plain file names (switched)
   - Plain file names: switched (no change shown), then back
-  - Help: did nothing on screen
-- `092.png` small-phone: Settings › About
+- `092.png` small-phone: Settings › Help
+  - Help: opened Help
+  - How do I add a warranty?: did nothing on screen
+  - Where are my receipts kept?: did nothing on screen
+  - When will I be reminded?: did nothing on screen
+  - Is it really free? What's the catch?: did nothing on screen
+  - Do I need a server or an account?: did nothing on screen
+  - How do I keep my things safe?: did nothing on screen
+  - How do I get updates?: did nothing on screen
+  - More help on the web: opened another app or Android's own screen
+- `093.png` small-phone: Settings › About
   - About: opened About
-- `093.png` small-phone: Settings › About › App version, 0.22.0 (over the page)
+- `094.png` small-phone: Settings › About › App version, 0.22.0 (over the page)
   - App version, 0.22.0: changed the page
-- `094.png` small-phone: Settings › About › Core version, 0.33.0 (over the page)
+- `095.png` small-phone: Settings › About › Core version, 0.33.0 (over the page)
   - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: opened another app or Android's own screen
